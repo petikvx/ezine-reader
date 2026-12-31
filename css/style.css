@@ -62,6 +62,7 @@ h2.ezhead { font-size: 1.6em; color: var(--hi); margin-top: 1.4em; }
 .toc .tr a:hover { color: var(--bg); background: var(--acc); }
 .actions button.btn { color: var(--acc); margin-left: 0; }
 .actions button.btn:hover { color: var(--bg); background: var(--acc); }
+.actions-bottom { border-top: 1px dotted var(--dim); margin-top: 1.2em; padding-top: .6em; }
 pre.txt.hit.cur { outline: 1px solid var(--acc); background: #ffffff1c; }
 .theme-wrap { position: relative; display: inline-block; }
 #theme-menu { display: none; position: absolute; right: 0; top: 100%; min-width: 7.5em; background: var(--bg); border: 1px solid var(--acc); padding: .2em 0; z-index: 30; }

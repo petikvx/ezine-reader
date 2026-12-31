@@ -451,42 +451,50 @@ async function pageRead(path, params) {
   const fileDir = path.split("/").slice(0, -1).join("/");
   let body = await renderBytes(name, u8, params, { baseDir: fileDir });
   if (!body) body = await renderZip(path, u8.buffer, params);
-  const act = h("div", { class: "actions" },
-    h("a", { class: "btn", href: folderIssue ? `#/files/${folderIssue.id}/${enc(fileDir.slice(folderIssue.folder.length + 1))}` : "#/" }, "▒ " + t("fileTree")),
-    h("a", { class: "btn", href: rawUrl(path), download: name, onclick: e => { if (!confirm(t("warn"))) e.preventDefault(); } }, "↓ " + t("download") + " (" + fmtSize(u8.length) + ")"));
-  if (body._text != null) {
-    const cpBtn = h("button", { class: "btn", type: "button", onclick: async () => {
-      try { await navigator.clipboard.writeText(body._text); cpBtn.textContent = "✓ " + t("copied"); setTimeout(() => cpBtn.textContent = "⧉ " + t("copy"), 1500); } catch {}
-    } }, "⧉ " + t("copy"));
-    const wrBtn = h("button", { class: "btn", type: "button", onclick: () => {
-      S.wrap = !S.wrap; localStorage.wrap = S.wrap ? "1" : "0";
-      wrBtn.textContent = S.wrap ? t("wrapOn") : t("wrapOff");
-      body.querySelectorAll("pre.txt:not(.hex):not(.ans)").forEach(p => p.classList.toggle("wrap", S.wrap));
-    } }, S.wrap ? t("wrapOn") : t("wrapOff"));
-    act.append(cpBtn, wrBtn);
-  }
-  if (body._hasImgs) {
-    const imgBtn = h("button", { class: "btn", type: "button", onclick: () => {
-      S.showImgs = !S.showImgs; localStorage.showImgs = S.showImgs ? "1" : "0";
-      route();
-    } }, S.showImgs ? t("imgsOn") : t("imgsOff"));
-    act.append(imgBtn);
-  }
-  if (item && item.tr) {
-    const qSuffix = `?i=${is.id}&s=${encodeURIComponent(skey)}&n=${n}`;
-    if (path !== item.p) act.append(h("a", { class: "btn", href: `#/read/${enc(item.p)}${qSuffix}` }, "[" + t("original") + "]"));
-    for (const [lg, tp] of Object.entries(item.tr)) {
-      if (tp === path) continue;
-      act.append(h("a", { class: "btn", href: `#/read/${enc(tp)}${qSuffix}` }, "[" + lg.toUpperCase() + "]"));
+  const makeActions = (isBottom) => {
+    const a = h("div", { class: isBottom ? "actions actions-bottom" : "actions" },
+      h("a", { class: "btn", href: folderIssue ? `#/files/${folderIssue.id}/${enc(fileDir.slice(folderIssue.folder.length + 1))}` : "#/" }, "▒ " + t("fileTree")),
+      h("a", { class: "btn", href: rawUrl(path), download: name, onclick: e => { if (!confirm(t("warn"))) e.preventDefault(); } }, "↓ " + t("download") + " (" + fmtSize(u8.length) + ")"));
+    if (body._text != null) {
+      const cpBtn = h("button", { class: "btn", type: "button", onclick: async () => {
+        try { await navigator.clipboard.writeText(body._text); cpBtn.textContent = "✓ " + t("copied"); setTimeout(() => cpBtn.textContent = "⧉ " + t("copy"), 1500); } catch {}
+      } }, "⧉ " + t("copy"));
+      const wrBtn = h("button", { class: "btn", type: "button", onclick: () => {
+        S.wrap = !S.wrap; localStorage.wrap = S.wrap ? "1" : "0";
+        document.querySelectorAll(".btn-wrap").forEach(b => b.textContent = S.wrap ? t("wrapOn") : t("wrapOff"));
+        body.querySelectorAll("pre.txt:not(.hex):not(.ans)").forEach(p => p.classList.toggle("wrap", S.wrap));
+      } }, S.wrap ? t("wrapOn") : t("wrapOff"));
+      wrBtn.classList.add("btn-wrap");
+      a.append(cpBtn, wrBtn);
     }
-  }
+    if (body._hasImgs) {
+      a.append(h("button", { class: "btn", type: "button", onclick: () => {
+        S.showImgs = !S.showImgs; localStorage.showImgs = S.showImgs ? "1" : "0";
+        route();
+      } }, S.showImgs ? t("imgsOn") : t("imgsOff")));
+    }
+    if (item && item.tr) {
+      const qSuffix = `?i=${is.id}&s=${encodeURIComponent(skey)}&n=${n}`;
+      if (path !== item.p) a.append(h("a", { class: "btn", href: `#/read/${enc(item.p)}${qSuffix}` }, "[" + t("original") + "]"));
+      for (const [lg, tp] of Object.entries(item.tr)) {
+        if (tp === path) continue;
+        a.append(h("a", { class: "btn", href: `#/read/${enc(tp)}${qSuffix}` }, "[" + lg.toUpperCase() + "]"));
+      }
+    }
+    if (sec && n != null) {
+      const mk = (d, lbl) => { const j = n + d; const o = sec.items[j]; return o ? h("a", { class: "btn", href: itemHref(is, sec, o, j) }, lbl) : null; };
+      a.prepend(mk(-1, "◄ " + t("prev")), mk(1, t("next") + " ►"));
+    }
+    if (isBottom) {
+      a.append(h("button", { class: "btn", type: "button", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) }, "↑ " + t("up")));
+    }
+    return a;
+  };
   if (sec && n != null) {
-    const mk = (d, lbl) => { const j = n + d; const o = sec.items[j]; return o ? h("a", { class: "btn", href: itemHref(is, sec, o, j) }, lbl) : null; };
-    act.prepend(mk(-1, "◄ " + t("prev")), mk(1, t("next") + " ►"));
     window._nav = { prev: sec.items[n - 1] && itemHref(is, sec, sec.items[n - 1], n - 1), next: sec.items[n + 1] && itemHref(is, sec, sec.items[n + 1], n + 1) };
   } else window._nav = {};
-  const head = [bar, h("h2", { class: "doc" }, title, item && item.a ? h("span", { class: "au" }, " — " + item.a) : null), act];
-  view.replaceChildren(...head, body);
+  const head = [bar, h("h2", { class: "doc" }, title, item && item.a ? h("span", { class: "au" }, " — " + item.a) : null), makeActions(false)];
+  view.replaceChildren(...head, body, makeActions(true));
   markRead(path, title, location.hash, is ? issueName(is.id) : "");
   const hits = [...body.querySelectorAll("pre.txt.hit")];
   window._hits = hits; window._hitIdx = 0;
