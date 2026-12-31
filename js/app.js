@@ -262,13 +262,35 @@ async function pageLibrary() {
 
   if (!matched.length) frag.push(h("p", { class: "dim" }, t("noresults")));
   view.replaceChildren(...frag);
+  if (S._jumpEz) {
+    const el = document.getElementById("ez-" + S._jumpEz);
+    S._jumpEz = null;
+    if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth" }); }
+  }
   setStatus(`${shownIssues}/${cat.issues.length} ${t("issue").toLowerCase()}s · ${matched.length} ezines`);
 }
+
+const ezName = (cat, is) => {
+  const ez = is && cat.ezines.find(e => e.id === is.ezine);
+  return ez ? ez.name : (is ? is.ezine : "");
+};
+const ezCrumbLink = (cat, is) => h("a", {
+  href: "#/",
+  onclick: e => {
+    e.preventDefault();
+    S.libFilter = ""; S.libEra = "";
+    const cur = getEzOpen() || {};
+    cur[is.ezine] = true; saveEzOpen(cur);
+    S._jumpEz = is.ezine;
+    location.hash = "#/";
+    if (!location.hash || location.hash === "#/") route();
+  }
+}, ezName(cat, is));
 
 async function pageIssue(id) {
   const cat = await getCat(); const is = cat.issues.find(i => i.id === id);
   if (!is) return notFound();
-  const frag = [h("div", { class: "crumb" }, h("a", { href: "#/" }, t("library")), " ▸ ", issueName(id)),
+  const frag = [h("div", { class: "crumb" }, h("a", { href: "#/" }, t("library")), " ▸ ", ezCrumbLink(cat, is), " ▸ ", issueName(id)),
     h("pre", { class: "art" }, is.diz.replace(/\s+$/, "")),
     h("p", {}, h("a", { class: "btn", href: `#/files/${id}/` }, "▒ " + t("files") + " (" + is.fileCount + ")"))];
   for (const s of is.sections) {
@@ -444,7 +466,7 @@ async function pageRead(path, params) {
   const u8 = new Uint8Array(await res.arrayBuffer());
   const bar = h("div", { class: "crumb" });
   bar.append(h("a", { href: "#/" }, t("library")));
-  if (is) bar.append(" ▸ ", h("a", { href: "#/issue/" + is.id }, issueName(is.id)));
+  if (is) bar.append(" ▸ ", ezCrumbLink(cat, is), " ▸ ", h("a", { href: "#/issue/" + is.id }, issueName(is.id)));
   if (sec) bar.append(" ▸ ", secLabel(sec));
   const item = sec && n != null ? sec.items[n] : null;
   const title = item ? item.t : name;
@@ -543,7 +565,7 @@ async function pageFiles(id, dir) {
     const rest = p.slice(prefix.length); const i = rest.indexOf("/");
     if (i < 0) here.push({ name: rest, p, size, ty }); else { const d = rest.slice(0, i); const o = dirs.get(d) || { n: 0, size: 0 }; o.n++; o.size += size; dirs.set(d, o); }
   }
-  const crumb = h("div", { class: "crumb" }, h("a", { href: "#/" }, t("library")), " ▸ ", h("a", { href: "#/issue/" + id }, issueName(id)), " ▸ ", h("a", { href: `#/files/${id}/` }, is.folder));
+  const crumb = h("div", { class: "crumb" }, h("a", { href: "#/" }, t("library")), " ▸ ", ezCrumbLink(cat, is), " ▸ ", h("a", { href: "#/issue/" + id }, issueName(id)), " ▸ ", h("a", { href: `#/files/${id}/` }, is.folder));
   let acc = ""; for (const seg of dir.split("/").filter(Boolean)) { acc += seg + "/"; crumb.append(" / ", h("a", { href: `#/files/${id}/${enc(acc)}` }, seg)); }
   const ul = h("ul", { class: "files" });
   if (dir) { const up = dir.replace(/\/?[^/]*\/?$/, ""); ul.append(h("li", { class: "dirent" }, h("a", { href: `#/files/${id}/${enc(up ? up + "/" : "")}` }, "↰ .."))); }
