@@ -63,3 +63,28 @@ h2.ezhead { font-size: 1.6em; color: var(--hi); margin-top: 1.4em; }
 .actions button.btn { color: var(--acc); margin-left: 0; }
 .actions button.btn:hover { color: var(--bg); background: var(--acc); }
 pre.txt.hit.cur { outline: 1px solid var(--acc); background: #ffffff1c; }
+.theme-wrap { position: relative; display: inline-block; }
+#theme-menu { display: none; position: absolute; right: 0; top: 100%; min-width: 7.5em; background: var(--bg); border: 1px solid var(--acc); padding: .2em 0; z-index: 30; }
+.theme-wrap:hover #theme-menu, .theme-wrap:focus-within #theme-menu { display: block; }
+#theme-menu button { display: flex; align-items: center; gap: .5em; width: 100%; margin: 0; border: none; padding: .2em .6em; text-align: left; color: var(--fg); background: transparent; }
+#theme-menu button:hover, #theme-menu button.cur { background: var(--acc); color: var(--bg); }
+.sw { display: inline-block; width: .75em; height: .75em; border: 1px solid currentColor; flex-shrink: 0; }
+.libbar { margin: .5em 0 .3em; }
+.libfilter { width: 100%; max-width: 28em; font: inherit; background: var(--bg); color: var(--hi); border: 1px solid var(--dim); padding: .2em .5em; }
+.libfilter:focus { border-color: var(--acc); outline: none; }
+.filters button.chip { font: inherit; background: transparent; color: var(--fg); margin-left: 0; cursor: pointer; }
+.filters button.chip.on, .filters button.chip:hover { background: var(--acc); color: var(--bg); border-color: var(--acc); }
+details.ezsec { margin: .8em 0; }
+summary.ezsum { display: flex; align-items: baseline; gap: .4em; cursor: pointer; list-style: none; padding: .2em 0; border-bottom: 1px dotted var(--dim); margin-bottom: .6em; user-select: none; }
+summary.ezsum::-webkit-details-marker { display: none; }
+summary.ezsum:hover .eztitle { color: var(--acc); }
+.eztitle { font-size: 1.35em; color: var(--hi); }
+.star { margin-left: auto; border: none; color: var(--dim); padding: 0 .3em; font-size: 1.1em; background: transparent; }
+.star.on { color: #ffff55; }
+.star:hover { background: transparent; color: var(--acc); }
+.favhead { margin-top: .8em; color: #ffff55; font-size: 1.2em; }
+.pills { display: flex; flex-wrap: wrap; gap: .4em; margin: .3em 0 .6em; }
+.pill { display: inline-block; border: 1px solid var(--dim); padding: .15em .5em; color: var(--fg); }
+.pill b { color: var(--acc); }
+.pill:hover { border-color: var(--acc); background: var(--acc); color: var(--bg); }
+.pill:hover b, .pill:hover .dim { color: var(--bg); }

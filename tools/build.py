@@ -13,6 +13,9 @@ XINE = os.path.join(ROOT, 'xine')
 VLAD = os.path.join(ROOT, 'vlad')
 HEX40 = os.path.join(ROOT, '40hex')
 PHRACK = os.path.join(ROOT, 'phrack')
+RRLF = os.path.join(ROOT, 'rrlf')
+EOF_Z = os.path.join(ROOT, 'eof')
+VALHALLA = os.path.join(ROOT, 'valhalla')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -61,11 +64,11 @@ def parse_idx(path):
     return secs
 
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA)):
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA)):
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -718,6 +721,141 @@ if os.path.isdir(PHRACK):
                 if is_text(fp) and os.path.getsize(fp) < 400000:
                     search.append({'i': iid, 's': sec['key'], 'p': it['p'], 't': it['t'], 'x': search_text(fp)})
 
+# ---------------- Folder-based zines: rRlf, EOF, Valhalla ----------------
+def html_title(path):
+    try:
+        raw = open(path, 'rb').read(16384).decode('utf-8', 'replace')
+    except OSError:
+        return ''
+    m = re.search(r'<title[^>]*>(.*?)</title>', raw, re.I | re.S)
+    if m:
+        t = clean_title(_html.unescape(re.sub(r'<[^>]+>', ' ', m.group(1))))
+        if t and len(t) >= 2 and not re.fullmatch(r'(index|untitled|document|new page.*)', t, re.I):
+            return t[:90]
+    m2 = re.search(r'<h[12][^>]*>(.*?)</h[12]>', raw, re.I | re.S)
+    if m2:
+        t = clean_title(_html.unescape(re.sub(r'<[^>]+>', ' ', m2.group(1))))
+        if t and len(t) >= 2: return t[:90]
+    return ''
+
+def smart_title(path):
+    lo = path.lower()
+    if lo.endswith(('.html', '.htm')):
+        t = html_title(path)
+        if t: return t
+    return os.path.splitext(os.path.basename(path))[0].replace('_', ' ')
+
+def scan_section_dirs(base, mapping):
+    """mapping: list of (key, name, [candidate_dir_names])"""
+    secs, used = [], set()
+    for key, name, cands in mapping:
+        items = []
+        for dn in cands:
+            dp = ci_resolve(base, dn)
+            if not dp or not os.path.isdir(dp) or dp in used: continue
+            used.add(dp)
+            for entry in sorted_leaf(dp):
+                fp = os.path.join(dp, entry)
+                if os.path.isdir(fp):
+                    items.append(mk_item(fp, entry.replace('_', ' ')))
+                elif is_text(fp) and not entry.lower().endswith('.css'):
+                    items.append(mk_item(fp, smart_title(fp)))
+        if items:
+            secs.append({'key': key, 'name': name, 'items': items})
+    return secs
+
+def index_issue_search(iid, secs):
+    for sec in secs:
+        if sec['key'] not in ('editorial','articles','interviews','utilities'): continue
+        for it in sec['items']:
+            for pp in ([it['p']] if it['k'] != 'dir' else [x for x in [it.get('main')] if x]):
+                full = absp(pp)
+                if is_text(full) and os.path.getsize(full) < 400000:
+                    search.append({'i': iid, 's': sec['key'], 'p': pp, 't': it['t'], 'x': search_text(full)})
+
+# --- rRlf ---
+RRLF_ART = [
+    "      ____  _  __ ",
+    " _ __|  _ \\| |/ _|",
+    "| '__| |_) | | |_ ",
+    "| |  |  _ <| |  _|",
+    "|_|  |_| \\_\\_|_|  ",
+]
+RRLF_ISSUES = [('r1',1,'2002'),('r2',2,'2002'),('r3',3,'2003'),('r4',4,'2003'),('r5',5,'2004'),('r6',6,'2005'),('r7',7,'2006')]
+if os.path.isdir(RRLF):
+    for iid, n, year in RRLF_ISSUES:
+        base = os.path.join(RRLF, f'rrlf{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        if n <= 4:
+            htmls = sorted(
+                (os.path.join(base, f) for f in os.listdir(base) if re.fullmatch(r'(?:rRlf\.)?\d+\.html?', f, re.I)),
+                key=lambda x: os.path.basename(x).lower()
+            )
+            items = [mk_item(p, smart_title(p)) for p in htmls]
+            secs = [{'key': 'articles', 'name': 'Articles', 'items': items}] if items else []
+        else:
+            secs = scan_section_dirs(base, [
+                ('editorial', 'Editorial', ['editorial']),
+                ('articles', 'Articles', ['articles', 'tutorials']),
+                ('utilities', 'Utilities', ['utilities']),
+                ('viruses', 'Viruses & Sources', ['viruses', 'sources']),
+            ])
+        diz = read_diz(base, '\n'.join(RRLF_ART) + f'\n\n  [ rRlf ezine #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'rrlf', 'name': f'rRlf #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- EOF ---
+EOF_ART = [
+    " _____ ___  _____ ",
+    "| ____/ _ \\|  ___|",
+    "|  _|| | | | |_   ",
+    "| |__| |_| |  _|  ",
+    "|_____\\___/|_|    ",
+]
+EOF_ISSUES = [('e1',1,'2007'),('e2',2,'2008'),('e3',3,'2010')]
+if os.path.isdir(EOF_Z):
+    for iid, n, year in EOF_ISSUES:
+        base = os.path.join(EOF_Z, f'eof{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        secs = scan_section_dirs(base, [
+            ('editorial', 'Editorial', ['Editorial']),
+            ('interviews', 'Interviews', ['Interview', 'Interviews']),
+            ('articles', 'Articles', ['Articles']),
+            ('viruses', 'Sources & Codes', ['Sources', 'Codes']),
+        ])
+        diz = read_diz(base, '\n'.join(EOF_ART) + f'\n\n  [ EOF project #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'eof', 'name': f'EOF #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- Valhalla ---
+VH_ART = [
+    "__     __    _ _           _ _       ",
+    "\\ \\   / /_ _| | |__   __ _| | | __ _ ",
+    " \\ \\ / / _` | | '_ \\ / _` | | |/ _` |",
+    "  \\ V / (_| | | | | | (_| | | | (_| |",
+    "   \\_/ \\__,_|_|_| |_|\\__,_|_|_|\\__,_|",
+]
+VH_ISSUES = [('vh1',1,'2011'),('vh2',2,'2012'),('vh3',3,'2012'),('vh4',4,'2013')]
+if os.path.isdir(VALHALLA):
+    for iid, n, year in VH_ISSUES:
+        base = os.path.join(VALHALLA, f'valhalla{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        secs = scan_section_dirs(base, [
+            ('editorial', 'Editorial', ['editorial', 'editional']),
+            ('interviews', 'Interviews', ['interviews', 'interview']),
+            ('articles', 'Articles', ['articles']),
+            ('viruses', 'Sources & Viruses', ['sources', 'codes', 'viruses']),
+        ])
+        diz = read_diz(base, '\n'.join(VH_ART) + f'\n\n  [ Valhalla #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'valhalla', 'name': f'Valhalla #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -725,6 +863,9 @@ ezines = [
     {'id':'vlad','name':'VLAD'},
     {'id':'40hex','name':'40Hex'},
     {'id':'phrack','name':'Phrack'},
+    {'id':'rrlf','name':'rRlf'},
+    {'id':'eof','name':'EOF'},
+    {'id':'valhalla','name':'Valhalla'},
     {'id':'tmpout','name':'tmp.0ut'},
 ]
 json.dump({'ezines': ezines, 'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)

@@ -12,6 +12,7 @@ const S = {
   theme: localStorage.theme || "vga", crt: localStorage.crt !== "0",
   font: +(localStorage.font || 16),
   wrap: localStorage.wrap !== "0", showImgs: localStorage.showImgs !== "0",
+  libView: localStorage.libView || "cards", libFilter: "", libEra: "",
 };
 if (localStorage.lang) S.lang = localStorage.lang;
 const t = k => STR[S.lang][k] || STR.en[k] || k;
@@ -68,9 +69,26 @@ function applyChrome() {
   $("#btn-crt").textContent = S.crt ? t("crtOn") : t("crtOff");
   localStorage.lang = S.lang; localStorage.theme = S.theme; localStorage.crt = S.crt ? "1" : "0"; localStorage.font = S.font;
 }
+const THEMES = [
+  { id: "vga", bg: "#000", fg: "#aaa" },
+  { id: "green", bg: "#000", fg: "#33ff33" },
+  { id: "amber", bg: "#000", fg: "#ffb000" },
+  { id: "blue", bg: "#0000aa", fg: "#ffff55" },
+];
+function buildThemeMenu() {
+  const menu = $("#theme-menu");
+  if (!menu) return;
+  menu.replaceChildren(...THEMES.map(th => h("button", {
+    type: "button",
+    role: "menuitem",
+    class: S.theme === th.id ? "cur" : "",
+    onclick: () => { S.theme = th.id; applyChrome(); buildThemeMenu(); },
+  }, h("span", { class: "sw", style: `background:${th.fg};box-shadow:inset 0 0 0 2px ${th.bg}` }), th.id)));
+}
 $("#btn-intro").onclick = () => runIntro(S.lang);
 $("#btn-lang").onclick = () => { S.lang = S.lang === "fr" ? "en" : "fr"; applyChrome(); route(); };
-$("#btn-theme").onclick = () => { const T = ["vga", "green", "amber", "blue"]; S.theme = T[(T.indexOf(S.theme) + 1) % T.length]; applyChrome(); };
+$("#btn-theme").onclick = () => { const ids = THEMES.map(x => x.id); S.theme = ids[(ids.indexOf(S.theme) + 1) % ids.length]; applyChrome(); buildThemeMenu(); };
+buildThemeMenu();
 $("#btn-crt").onclick = () => { S.crt = !S.crt; applyChrome(); };
 $("#btn-font-").onclick = () => { S.font = Math.max(9, S.font - 1); applyChrome(); };
 $("#btn-font\\+").onclick = () => { S.font = Math.min(32, S.font + 1); applyChrome(); };
@@ -84,7 +102,7 @@ const LOGO = ` _______   _______   _______
 |   |   | |   |   | |   |   |
 |_______| |_______| |___|___|`;
 
-// The original FILE_ID.DIZ art of #3 is hard to read at card size; use a clean banner on the card only (the issue page keeps the original).
+// The original FILE_ID.DIZ art of #3 / rRlf #4 is hard to read at card size; use a clean banner on the card only (the issue page keeps the original).
 const CARD_ART = { "3": ` _______   _______   _______
 |   _   | |   _   | |   _   |
 |___|   | |   |   | |   |   |
@@ -94,33 +112,157 @@ const CARD_ART = { "3": ` _______   _______   _______
 
  [twenty nine a - issue three]
  DOS, Win9x, Win32, UNIX, VxD,
- polymorphic, metamorphic, ECC...` };
+ polymorphic, metamorphic, ECC...`,
+"r4": `      ____  _  __ 
+ _ __|  _ \\| |/ _|
+| '__| |_) | | |_ 
+| |  |  _ <| |  _|
+|_|  |_| \\_\\_|_|  
+
+ [ rRlf ezine #4 - Redemption ]
+          - 2003 -` };
+
+function getFavs() { try { return new Set(JSON.parse(localStorage.favEzines || "[]")); } catch { return new Set(); } }
+function saveFavs(s) { try { localStorage.favEzines = JSON.stringify([...s]); } catch {} }
+function getEzOpen() { try { return JSON.parse(localStorage.ezOpen || "null"); } catch { return null; } }
+function saveEzOpen(m) { try { localStorage.ezOpen = JSON.stringify(m); } catch {} }
+const ERAS = [
+  { id: "", label: null, test: () => true },
+  { id: "85", label: "1985–1995", test: y => y >= 1985 && y <= 1995 },
+  { id: "96", label: "1996–2005", test: y => y >= 1996 && y <= 2005 },
+  { id: "06", label: "2006–2015", test: y => y >= 2006 && y <= 2015 },
+  { id: "20", label: "2020+", test: y => y >= 2020 },
+];
+
+function renderIssueList(items, mode) {
+  if (mode === "compact") {
+    const grid = h("div", { class: "pills" });
+    for (const is of items) {
+      const n = is.sections.filter(s => ["editorial", "articles", "interviews"].includes(s.key)).reduce((a, s) => a + s.items.length, 0);
+      grid.append(h("a", { class: "pill", href: "#/issue/" + is.id, title: `${is.name} (${is.year}) · ${n} ${t("items")} · ${is.fileCount} ${t("filesN")}` },
+        h("b", {}, is.name), h("span", { class: "dim" }, " " + is.year)));
+    }
+    return grid;
+  }
+  const list = h("div", { class: "issues" });
+  for (const is of items) {
+    const n = is.sections.filter(s => ["editorial", "articles", "interviews"].includes(s.key)).reduce((a, s) => a + s.items.length, 0);
+    list.append(h("a", { class: "card", href: "#/issue/" + is.id },
+      h("pre", { class: "art" }, CARD_ART[is.id] || is.diz.split("\n").slice(0, 10).join("\n").replace(/\s+$/, "") || is.name),
+      h("div", { class: "meta" }, h("b", {}, is.name), " · " + is.year, h("br"), n + " " + t("items") + " · " + is.fileCount + " " + t("filesN"))));
+  }
+  return list;
+}
 
 async function pageLibrary() {
   const cat = await getCat();
+  const favs = getFavs();
+  const openMap = getEzOpen() || {};
+  const hasSavedOpen = getEzOpen() !== null;
+  const eraObj = ERAS.find(e => e.id === S.libEra) || ERAS[0];
+  const fq = S.libFilter.trim().toLowerCase();
+
   const frag = [h("p", { class: "tag" }, t("tagline"))];
   const last = getLastRead();
   if (last && last.href) {
     frag.push(h("div", { class: "resume" }, h("span", { class: "dim" }, t("resume") + ": "), h("a", { href: last.href }, last.title), last.issue ? h("span", { class: "dim" }, " · " + last.issue) : null));
   }
-  const jump = h("nav", { class: "jumpbar" });
+
+  // Filter / view toolbar
+  const filterInput = h("input", {
+    class: "libfilter", type: "search", value: S.libFilter, placeholder: t("filterLib"),
+    oninput: e => { S.libFilter = e.target.value; pageLibrary().then(() => { const el = document.querySelector(".libfilter"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }); },
+  });
+  const viewBtn = h("button", {
+    class: "chip", type: "button",
+    onclick: () => { S.libView = S.libView === "compact" ? "cards" : "compact"; localStorage.libView = S.libView; pageLibrary(); },
+  }, S.libView === "compact" ? t("compactView") : t("cardsView"));
+  const allOpen = cat.ezines.every(ez => hasSavedOpen ? openMap[ez.id] !== false : ez.id !== "phrack");
+  const foldBtn = h("button", {
+    class: "chip", type: "button",
+    onclick: () => {
+      const m = {};
+      cat.ezines.forEach(ez => m[ez.id] = !allOpen);
+      saveEzOpen(m); pageLibrary();
+    },
+  }, allOpen ? t("collapseAll") : t("expandAll"));
+  const eraBar = h("div", { class: "filters" },
+    ...ERAS.map(er => h("button", {
+      class: "chip" + (S.libEra === er.id ? " on" : ""), type: "button",
+      onclick: () => { S.libEra = er.id; pageLibrary(); },
+    }, er.label || t("filterAll"))),
+    viewBtn, foldBtn);
+  frag.push(h("div", { class: "libbar" }, filterInput), eraBar);
+
+  // Filter issues per ezine
+  const matched = [];
+  let shownIssues = 0;
   for (const ez of cat.ezines) {
-    const cnt = cat.issues.filter(i => i.ezine === ez.id).length;
-    jump.append(h("a", { class: "chip", href: "#/", onclick: e => { e.preventDefault(); const el = document.getElementById("ez-" + ez.id); if (el) el.scrollIntoView({ behavior: "smooth" }); } }, ez.name + " [" + cnt + "]"));
+    const items = cat.issues.filter(i => {
+      if (i.ezine !== ez.id) return false;
+      const y = parseInt(i.year, 10) || 0;
+      if (!eraObj.test(y)) return false;
+      if (fq && !(ez.name.toLowerCase().includes(fq) || ez.id.includes(fq) || i.name.toLowerCase().includes(fq) || String(i.year).includes(fq))) return false;
+      return true;
+    });
+    if (items.length) { matched.push({ ez, items }); shownIssues += items.length; }
+  }
+
+  // Quick jump bar
+  const jump = h("nav", { class: "jumpbar" });
+  for (const { ez, items } of matched) {
+    jump.append(h("a", { class: "chip", href: "#/", onclick: e => {
+      e.preventDefault();
+      const el = document.getElementById("ez-" + ez.id);
+      if (el) { if (el.tagName === "DETAILS") el.open = true; el.scrollIntoView({ behavior: "smooth" }); }
+    } }, (favs.has(ez.id) ? "★ " : "") + ez.name + " [" + items.length + "]"));
   }
   frag.push(jump);
-  for (const ez of cat.ezines) {
-    const list = h("div", { class: "issues" });
-    for (const is of cat.issues.filter(i => i.ezine === ez.id)) {
-      const n = is.sections.filter(s => ["editorial", "articles", "interviews"].includes(s.key)).reduce((a, s) => a + s.items.length, 0);
-      list.append(h("a", { class: "card", href: "#/issue/" + is.id },
-        h("pre", { class: "art" }, CARD_ART[is.id] || is.diz.split("\n").slice(0, 10).join("\n").replace(/\s+$/, "") || is.name),
-        h("div", { class: "meta" }, h("b", {}, is.name), " · " + is.year, h("br"), n + " " + t("items") + " · " + is.fileCount + " " + t("filesN"))));
-    }
-    frag.push(ez.id === "29a" ? h("pre", { class: "logo", id: "ez-" + ez.id }, LOGO) : h("h2", { class: "ezhead", id: "ez-" + ez.id }, "░▒▓ " + ez.name), list);
+
+  const mkSection = ({ ez, items }, isFavSection) => {
+    const years = items.map(i => parseInt(i.year, 10)).filter(Boolean);
+    const span = years.length ? (Math.min(...years) === Math.max(...years) ? "" + years[0] : `${Math.min(...years)}–${Math.max(...years)}`) : "";
+    const isFav = favs.has(ez.id);
+    const star = h("button", {
+      class: "star" + (isFav ? " on" : ""), type: "button",
+      title: isFav ? t("unpin") : t("pin"),
+      onclick: e => {
+        e.preventDefault(); e.stopPropagation();
+        if (favs.has(ez.id)) favs.delete(ez.id); else favs.add(ez.id);
+        saveFavs(favs); pageLibrary();
+      },
+    }, isFav ? "★" : "☆");
+    const defaultOpen = isFavSection || fq || S.libEra || (hasSavedOpen ? openMap[ez.id] !== false : ez.id !== "phrack");
+    const det = h("details", { class: "ezsec", id: isFavSection ? undefined : "ez-" + ez.id, ontoggle: e => {
+      if (isFavSection || fq || S.libEra) return;
+      const cur = getEzOpen() || {};
+      cat.ezines.forEach(x => { if (cur[x.id] === undefined) cur[x.id] = x.id !== "phrack"; });
+      cur[ez.id] = e.target.open; saveEzOpen(cur);
+    } },
+      h("summary", { class: "ezsum" },
+        h("span", { class: "eztitle" }, "░▒▓ " + ez.name),
+        h("span", { class: "dim" }, ` [${items.length}]${span ? " · " + span : ""}`),
+        star),
+      renderIssueList(items, S.libView));
+    if (defaultOpen) det.open = true;
+    return det;
+  };
+
+  // Favorites section at top
+  const favMatched = matched.filter(m => favs.has(m.ez.id));
+  if (favMatched.length) {
+    frag.push(h("h2", { class: "ezhead favhead" }, "★ " + t("favorites")));
+    for (const m of favMatched) frag.push(mkSection(m, true));
   }
+
+  for (const m of matched) {
+    if (favs.has(m.ez.id) && !fq && !S.libEra) continue;
+    frag.push(mkSection(m, false));
+  }
+
+  if (!matched.length) frag.push(h("p", { class: "dim" }, t("noresults")));
   view.replaceChildren(...frag);
-  setStatus(cat.issues.length + " " + t("issue").toLowerCase() + "s");
+  setStatus(`${shownIssues}/${cat.issues.length} ${t("issue").toLowerCase()}s · ${matched.length} ezines`);
 }
 
 async function pageIssue(id) {
