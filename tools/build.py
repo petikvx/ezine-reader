@@ -1282,7 +1282,14 @@ LZ0_2_OVERRIDES = {
     'ezine121': ('32-bit Assembler Patch (Borland)', ''),
     'ezine122': ('DOS Assembly Patch (source)', ''),
     'ezine129': ('Phreaky Macro Primer: Introduction', 'jackie / Metaphase'),
+    'ezine300': ('Haiku (I-Worm)', 'Mister Sandman'),
+    'ezine301': ('Taxifolia!', ''),
     'ezine303': ('IRoK v1.1', 'Raid / SLAM'),
+    'ezine312': ('Invol.A (Involuntary.A)', ''),
+    'ezine313': ('Dementia.4229 (disasm)', 'Darkman / 29A'),
+    'ezine314': ('Ply.5143 (disasm)', 'Darkman / 29A'),
+    'ezine315': ('NMSG.214 (disasm)', 'Darkman / 29A'),
+    'ezine316': ('Walrus.482 (disasm)', 'Darkman / 29A'),
 }
 
 if os.path.isdir(LZ0):
