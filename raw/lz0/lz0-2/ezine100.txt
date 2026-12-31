@@ -1,570 +1,472 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f16\froman\fcharset238\fprq2 Times New Roman CE;}{\f17\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f19\froman\fcharset161\fprq2 Times New Roman Greek;}{\f20\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f21\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f28\fmodern\fcharset238\fprq1 Courier New CE;}{\f29\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f31\fmodern\fcharset161\fprq1 Courier New Greek;}{\f32\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f33\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 
-Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 1;}{\s2\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 2;}{\*\cs10 \additive Default Paragraph Font;}{
-\s15\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext15 Body Text;}{\s16\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext16 Body Text 2;}{\*\cs17 \additive \ul\cf2 \sbasedon10 Hyperlink;}{\*\cs18 \additive \ul\cf12 \sbasedon10 
-FollowedHyperlink;}}{\*\listtable{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname 
-;}\listid1382359558}}{\*\listoverridetable{\listoverride\listid1382359558\listoverridecount0\ls1}}{\info{\title - SOPHECUMEN}{\author foobar}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min44}{\revtim\yr2000\mo6\dy28\hr7\min26}{\version3}
-{\edmins0}{\nofpages11}{\nofwords4682}{\nofchars26692}{\*\company Micron Electronics, Inc.}{\nofcharsws32779}{\vern73}}\margl1417\margr1417\margt1417\margb1134 
-\widowctrl\ftnbj\aendnotes\aftnstart0\hyphhotz0\aftnnar\lytprtmet\hyphcaps0\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}
-{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}
-{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9
-\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par tHE ULTIMATE ROUTINE - I}{\embo\f2\fs16\cf16 
-\par 
-\par }{\f2\fs16\cf16 Hello there fellow crackers ! This is my first tutorial, and I will show you how to crack a program called - SiteWriter Plus (Ver. 4.0). SiteWriter can be downloaded at }{\cs17\f2\fs16\ul\cf16 
-http://www.softseek.com/Internet/Web_Publishing_Tools/HTML_Editors/Review_13834_index.html}{\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 
-\par Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab \tab The approach I will be using 
-here will be a little different to the other cracking tutorials you might have read, because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell yo
-u to do something and you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
- but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it ea
-sy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will 
-be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don\rquote 
-t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
-\par \tab Well, a little about the program we will be cracking - "SiteWriter PLUS is a compilerbased HTML-Editor with fast syntaxcoloring. A 100.000 byte file is loaded and colored within unbeatable 3 seconds. With
- Verson 4.0 SiteWriter features a Project Browser several Wizards a 6X6 Color Cube for colors without irregularities as well as support of  Dynamic HTML DHTML, Channel Definition format CDF and Cascaded Style Sheets CSS".
-\par \tab What will we be cracking here ? W
-ell, we have a Nag screen at the beginning, asking you to enter your name, last name, and the registration code. This same screen will appear at the end of the program, when you exit it. What we want to do is to find the registration code/fool the program
- into thinking it 'has' the proper registration code. I found the second option much easier, since searching for the actual comparison routine could be quite a headache at times. (It was for me atleast !).
-\par 
-\par }{\f2\fs16\ul\cf16 The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
-\par }\pard\plain \s15\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
-\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls1\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls1\adjustright {\f2\fs16\cf16 
-A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at : }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
-ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d00000000000000000000}}}{\fldrslt {
-\cs17\f2\fs16\ul\cf16 http://soundream.esoterica.pt/crack_{\*\bkmkstart _Hlt470323074}t{\*\bkmkend _Hlt470323074}ools.htm}}}{\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 
-\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
-\par 
-\par }{\b\f2\fs16\ul\cf16 
-\par 
-\par 
-\par 
-\par 
-\par 
-\par Contents :}{\b\f2\fs16\cf16  \tab \tab       Finding the exact routine
-\par }\pard \fi720\li720\nowidctlpar\widctlpar\adjustright {\b\f2\fs16\cf16 \tab       A little extra knowledge to clarify things
-\par \tab       The validation routine
-\par \tab       Information for the curious ones
-\par \tab       The crack !\tab \tab 
-\par \tab       Confused ? Do not fear !
-\par }\pard \nowidctlpar\widctlpar\adjustright {\b\f2\fs16\cf16 
-\par Ok. Lets begin !
-\par }{\f2\fs16\cf16 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 First, run the SiteWriter.exe and you will see the registration screen appearing. Just type in some garbage, and you will see an evil message say
-ing the key you entered is invalid. Was that a clue ? You bet ! Remember that message and lets continue....
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 Load your copy of 'SiteWriter PLUS' to W32Dasm, and view the code. What do you see ? A pile of ASM garbage ? Well...that's the same thing I saw whe
-n I first looked at it. What should we do next ? What we would usually do is to search for the module/lines of code which checks if the code was correct/wrong and gives the message 'The key is invalid'. So do a search for it in W32Dasm, and you will find 
-it in the region shown below (see right at the bottom of the code):
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par 
-\par * Reference To: MFC42.Ordinal:18BE, Ord:18BEh
-\par                                   |
-\par :00405E14 E8850D0200              Call 00426B9E
-\par :00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E1C 83C070                  add eax, 00000070
-\par :00405E1F 50                      push eax
-\par :00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E23 83C164                  add ecx, 00000064
-\par :00405E26 51                      push ecx
-\par :00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
-\par :00405E2A 83C268                  add edx, 00000068
-\par :00405E2D 52                      push edx
-\par :00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E31 8B4860                  mov ecx, dword ptr [eax+60]
-\par :00405E34 E890460100              call 0041A4C9
-\par :00405E39 85C0                    test eax, eax
-\par :00405E3B 0F848E000000            je 00405ECF
-\par :00405E41 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E44 83C168                  add ecx, 00000068
-\par :00405E47 E824AA0000              call 00410870
-\par :00405E4C 50                      push eax
-\par 
-\par * Possible StringData Ref from Data Obj ->"Surname"
-\par                                   |
-\par :00405E4D 683C6A4300              push 00436A3C
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E52 68446A4300              push 00436A44
-\par :00405E57 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E5C E8790D0200              Call 00426BDA
-\par :00405E61 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E64 83C164                  add ecx, 00000064
-\par :00405E67 E804AA0000              call 00410870
-\par :00405E6C 50                      push eax
-\par 
-\par * Possible StringData Ref from Data Obj ->"Name"
-\par                                   |
-\par :00405E6D 68546A4300              push 00436A54
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E72 685C6A4300              push 00436A5C
-\par :00405E77 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E7C E8590D0200              Call 00426BDA
-\par :00405E81 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E84 83C170                  add ecx, 00000070
-\par :00405E87 E8E4A90000              call 00410870
-\par :00405E8C 50                      push eax
-\par 
-\par * Possible StringData Ref from Data Obj ->"Key"
-\par                                   |
-\par :00405E8D 686C6A4300              push 00436A6C
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E92 68706A4300              push 00436A70
-\par :00405E97 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E9C E8390D0200              Call 00426BDA
-\par 
-\par * Possible Reference to String Resource ID=00162: "Thank you for registering SiteWriter. Please visit also htt"
-\par                                   |
-\par :00405EA1 68A2000000              push 000000A2
-\par :00405EA6 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par 
-\par * Reference To: MFC42.Ordinal:1040, Ord:1040h
-\par                                   |
-\par :00405EA9 E8300C0200              Call 00426ADE
-\par :00405EAE 6A30                    push 00000030
-\par :00405EB0 6A00                    push 00000000
-\par :00405EB2 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par :00405EB5 E8B6A90000              call 00410870
-\par :00405EBA 50                      push eax
-\par :00405EBB 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par 
-\par * Reference To: MFC42.Ordinal:1080, Ord:1080h
-\par                                   |
-\par :00405EBE E8E70C0200              Call 00426BAA
-\par :00405EC3 6A01                    push 00000001
-\par :00405EC5 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par 
-\par * Reference To: MFC42.Ordinal:0A55, Ord:0A55h
-\par                                   |
-\par :00405EC8 E8910D0200              Call 00426C5E
-\par :00405ECD EB22                    jmp 00405EF1
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:00405E3B(C)
-\par |
-\par 
-\par * Possible Reference to Dialog: DialogID_00A1 
-\par                                   |
-\par \tab \tab \tab \tab \tab \tab \tab \tab \tab }{\b\f2\fs16\ul\cf16 HERE !!}{\b\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 * Possible Reference to String Resource ID=00161: "The key is invalid."
-\par                                   |
-\par :00405ECF 68A1000000              push 000000A1                
-\par :00405ED4 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par 
-\par Ok, now lets analyse the code we see above. Just above, you can see the code which you searched for, and which you saw appear when you typed in the invalid code. If you observe the code at the beginning, you will see the me
-ssage "Thank you for registering SiteWriter...." also, which is the message you can expect to see if you input the correct code ! So, now we're getting somewhere. Fine, we got the code above, now what would a good cracker such as yourself do next ? I will
- go through the thinking steps and look deeper into the code above.
-\par 
-\par * Reference To: MFC42.Ordinal:18BE, Ord:18BEh  }{\b\f2\fs16\cf16 <--This little thing here tells us that the .dll file MFC42.dll is being called by the call shown below (Call 00426B9E). The .dll is obviousl
-y required for some of the functions required by this particular program. }{\f2\fs16\cf16 
-\par                                   |
-\par :00405E14 E8850D0200              Call 00426B9E }{\b\f2\fs16\cf16 <-- .DLL call}{\f2\fs16\cf16 
-\par :00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E1C 83C070                  add eax, 00000070
-\par :00405E1F 50                      push eax
-\par :00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E23 83C164                  add ecx, 00000064
-\par :00405E26 51                      push ecx
-\par :00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
-\par :00405E2A 83C268                  add edx, 00000068
-\par :00405E2D 52                      push edx
-\par :00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E31 8B4860                  mov ecx, dword ptr [eax+60]
-\par :00405E34 E890460100              call 0041A4C9
-\par :00405E39 85C0                    test eax, eax }{\b\f2\fs16\cf16 <-- Hmmmm...a test is performed just before the registration code is manipulated. Let's keep this for later.
-\par }{\f2\fs16\cf16 
-\par :00405E3B 0F848E000000            je 00405ECF }{\b\f2\fs16\cf16 <-- This jump is waaay over the "Thank you for registering" routine. Getting any hints ? Well, lets keep this for later also.
-\par }{\f2\fs16\cf16 
-\par :00405E41 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E44 83C168                  add ecx, 00000068
-\par :00405E47 E824AA0000              call 00410870
-\par :00405E4C 50                      push eax
-\par 
-\par }{\b\f2\fs16\ul\cf16 A LITTLE EXTRA KNOWLEDGE WONT HARM ANYONE.....}{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 
-\par Well, if you're still wondering why I said the lines such as the one shown below : 
-\par 
-\par * Reference To: MFC42.Ordinal:18BE, Ord:18BEh
-\par                                   |
-\par :00405E14 E8850D0200              Call 00426B9E
-\par 
-\par is a call to a .dll, Well, if you view the top of the code generated by W32Dasm, you will see the following lines :
-\par 
-\par +++++++++++++++++++ IMPORTED FUNCTIONS ++++++++++++++++++
-\par Number of Imported Modules =    8 (decimal)
-\par 
-\par    Import Module 001: MFC42.DLL   }{\b\f2\fs16\cf16 <-- here it is ! This is the .dll that was called at the top.
-\par }{\f2\fs16\cf16    Import Module 002: MSVCRT.dll
-\par    Import Module 003: KERNEL32.dll
-\par    Import Module 004: USER32.dll
-\par    Import Module 005: GDI32.dll
-\par    Import Module 006: ADVAPI32.dll
-\par    Import Module 007: SHELL32.dll
-\par    Import Module 008: COMCTL32.dll
-\par 
-\par +++++++++++++++++++ IMPORT MODULE DETAILS +++++++++++++++
-\par 
-\par    Import Module 001: MFC42.DLL }{\b\f2\fs16\cf16 <-- The details about this .dll }{\f2\fs16\cf16 
-\par 
-\par  Addr:80001101 hint(1101) Name: Ordinal:1101 }{\b\f2\fs16\cf16 <--These things are what you see after that '*Reference To:' line shown earlier.}{\f2\fs16\cf16 
-\par  Addr:800014A3 hint(14A3) Name: Ordinal:14A3
-\par  Addr:80000A59 hint(0A59) Name: Ordinal:0A59
-\par  Addr:80000681 hint(0681) Name: Ordinal:0681
-\par  Addr:80000ED6 hint(0ED6) Name: Ordinal:0ED6
-\par 
-\par }{\b\f2\fs16\ul\cf16 SO, LET'S CONTINUE WITH THE REST OF THE CODE.....}{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 
-\par * Possible StringData Ref from Data Obj ->"Surname" }{\b\f2\fs16\cf16 <--Hmmm...isn't this what we saw at the registration screen in Sitewriter ?
-\par }{\f2\fs16\cf16                                   |
-\par :00405E4D 683C6A4300              push 00436A3C
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E52 68446A4300              push 00436A44
-\par :00405E57 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E5C E8790D0200              Call 00426BDA
-\par :00405E61 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E64 83C164                  add ecx, 00000064
-\par :00405E67 E804AA0000              call 00410870
-\par :00405E6C 50                      push eax
-\par 
-\par * Possible StringData Ref from Data Obj ->"Name" }{\b\f2\fs16\cf16 <--We saw this also
-\par }{\f2\fs16\cf16                                   |
-\par :00405E6D 68546A4300              push 00436A54
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E72 685C6A4300              push 00436A5C
-\par :00405E77 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E7C E8590D0200              Call 00426BDA
-\par :00405E81 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E84 83C170                  add ecx, 00000070
-\par :00405E87 E8E4A90000              call 00410870
-\par :00405E8C 50                      push eax
-\par 
-\par * Possible StringData Ref from Data Obj ->"Key" }{\b\f2\fs16\cf16 <--And this....
-\par }{\f2\fs16\cf16                                   |
-\par :00405E8D 686C6A4300              push 00436A6C
-\par 
-\par * Possible StringData Ref from Data Obj ->"REGISTRATION"
-\par                                   |
-\par :00405E92 68706A4300              push 00436A70
-\par :00405E97 B9088A4300              mov ecx, 00438A08
-\par 
-\par * Reference To: MFC42.Ordinal:1903, Ord:1903h
-\par                                   |
-\par :00405E9C E8390D0200              Call 00426BDA
-\par 
-\par * Possible Reference to String Resource ID=00162: }{\b\f2\fs16\cf16 "Thank you for registering SiteWriter. Please visit also htt" <--You registered properly....well, this is what we need to see....
-\par }{\f2\fs16\cf16                                   |
-\par :00405EA1 68A2000000              push 000000A2
-\par :00405EA6 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par 
-\par * Reference To: MFC42.Ordinal:1040, Ord:1040h
-\par                                   |
-\par :00405EA9 E8300C0200              Call 00426ADE
-\par :00405EAE 6A30                    push 00000030
-\par :00405EB0 6A00                    push 00000000
-\par :00405EB2 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par :00405EB5 E8B6A90000              call 00410870
-\par :00405EBA 50                      push eax
-\par :00405EBB 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par 
-\par * Reference To: MFC42.Ordinal:1080, Ord:1080h
-\par                                   |
-\par :00405EBE E8E70C0200              Call 00426BAA
-\par :00405EC3 6A01                    push 00000001
-\par :00405EC5 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par 
-\par * Reference To: MFC42.Ordinal:0A55, Ord:0A55h
-\par                                   |
-\par :00405EC8 E8910D0200              Call 00426C5E
-\par :00405ECD EB22                    jmp 00405EF1
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:00405E3B(C)
-\par |
-\par 
-\par * Possible Reference to Dialog: DialogID_00A1 
-\par                                   |
-\par }{\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 * Possible Reference to String Resource ID=00161: }{\b\f2\fs16\cf16 "The key is invalid." <--This is the message we get if the wrong key is input. By all means, we should avoid the program r
-eaching this point ! But, just avoiding wont allow us to reach our goal (you'll see what I mean later).
-\par }{\f2\fs16\cf16                                   |
-\par :00405ECF 68A1000000              push 000000A1                
-\par :00405ED4 8D4DF0                  lea ecx, dword ptr [ebp-10]
-\par 
-\par Ok, let's go back to that test performed at the start of this snippet of code. This test is performed just before the 'Thank you for....' and 'Invalid key' messages. This is the test performed just before the code for those messages, so if you d
-ont suspect anything, you better stop taking drugs, cause it aint helping you buddy. Let's have a closer look at this test. The code is shown (again !) below :
-\par 
-\par :00405E14 E8850D0200              Call 00426B9E }{\b\f2\fs16\cf16 <-- .DLL call}{\f2\fs16\cf16 
-\par :00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E1C 83C070                  add eax, 00000070
-\par :00405E1F 50                      push eax
-\par :00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
-\par :00405E23 83C164                  add ecx, 00000064
-\par :00405E26 51                      push ecx
-\par :00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
-\par :00405E2A 83C268                  add edx, 00000068
-\par :00405E2D 52                      push edx
-\par :00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
-\par :00405E31 8B4860                  mov ecx, dword ptr [eax+60]
-\par :00405E34 E890460100              call 0041A4C9 }{\b\f2\fs16\cf16 <-- What could this call be ? A validation routine ? Well we dont know yet, but you should know that a call just before a test, is almost always a validation routine. 
-\par }{\f2\fs16\cf16 
-\par :00405E39 85C0                    test eax, eax 
-\par 
-\par Lets check out what this call is by pressing the right cursor key on the keyboard, (in W32Dasm duh !) on that specific line at address :00405E34 (or whichever address you see). W32Dasm jumps straight to the code shown below :
-\par 
-\par }{\b\f2\fs16\ul\cf16 THE VALIDATION ROUTINE CALLED BY THE ABOVE CODE :}{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 
-\par * Referenced by a CALL at Addresses: }{\b\f2\fs16\cf16 <--Shows the addresses which 
-\par called this module. These modules which are called using a 'call' instruction always ends in a 'ret' instruction, which gives control back to the calling functions. But hey, you already knew that !
-\par 
-\par }{\f2\fs16\cf16 |:00405E34   , :0041A489  }{\b\f2\fs16\cf16 <--The two addresses which call this module.
-\par }{\f2\fs16\cf16 |
-\par 
-\par Now, before you go any further, do you remember why we came here? Yes..it's because we saw a test being carried out on the register 'eax'. If the test gives positive results, it jumps waaay over the 'Thank you for registering routine' and 
-lands on the 'Invalid code routine' ! Ooooh NOoooo ! That's not what we want ! So we need to monitor the 'EAX' register to see which values go to it. But, if we were dumb, we would monitor from the code starting at ':0041A4C9 55                      push 
-e
-bp' onwards, but since we are highly intelligent, we would only look at the LAST value that has been put to the 'EAX' register, because that is the value that will be tested after the 'ret' instruction is reached, and the program returns to the calling ro
-utine, and goes through the 'test EAX,EAX' command. Pheeeew ! I'm glad we got all that settled ! Ok...let's move on :
-\par 
-\par :0041A4C9 55                      push ebp
-\par :0041A4CA 8BEC                    mov ebp, esp
-\par :0041A4CC 6AFF                    push FFFFFFFF
-\par :0041A4CE 68A79D4200              push 00429DA7
-\par :0041A4D3 64A100000000            mov eax, dword ptr fs:[00000000]
-\par :0041A4D9 50                      push eax
-\par :0041A4DA 64892500000000          mov dword ptr fs:[00000000], esp
-\par :0041A4E1 83EC28                  sub esp, 00000028
-\par :0041A4E4 56                      push esi
-\par :0041A4E5 894DCC                  mov dword ptr [ebp-34], ecx
-\par :0041A4E8 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par 
-\par * Reference To: MFC42.Ordinal:021C, Ord:021Ch
-\par                                   |
-\par :0041A4EB E8F4C50000              Call 00426AE4 }{\b\f2\fs16\cf16 
-<--There are many calls such as this, but what's the use of monitoring the 'EAX' register in these calls, when we only need the final value input into the 'EAX' register ? so let's skip all the code, till we get close to the 'ret' instruction....
-\par }{\f2\fs16\cf16 
-\par :0041A4F0 C745FC00000000          mov [ebp-04], 00000000
-\par :0041A4F7 8B4508                  mov eax, dword ptr [ebp+08]
-\par :0041A4FA 50                      push eax
-\par :0041A4FB 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par 
-\par * Reference To: MFC42.Ordinal:035A, Ord:035Ah 
-\par                                   |
-\par :0041A4FE E8D5C50000              Call 00426AD8
-\par :0041A503 8B4D0C                  mov ecx, dword ptr [ebp+0C]
-\par :0041A506 51                      push ecx
-\par :0041A507 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par 
-\par * Reference To: MFC42.Ordinal:03AB, Ord:03ABh
-\par                                   |
-\par :0041A50A E8BDC50000              Call 00426ACC
-\par 
-\par * Possible StringData Ref from Data Obj ->"AWKDOF98" }{\b\f2\fs16\cf16 
-<--Interesting ! The first time I cracked this program, I thought this was the registration code ! But I was sadly mistaken...the programmer was not that dumb. But it could have fooled many, since this "AWKDOF98" is the on
-ly registration code look alike we see in the whole of the validation routine !                             }{\f2\fs16\cf16 |
-\par 
-\par :0041A50F 68147C4300              push 00437C14
-\par 
-\par * Reference To: MSVCRT.strlen, Ord:02B9h }{\b\f2\fs16\cf16 <-- new .dll ! (Hmmm...)
-\par }{\f2\fs16\cf16                                   |
-\par :0041A514 E8C3D10000              Call 004276DC
-\par :0041A519 83C404                  add esp, 00000004
-\par :0041A51C 8945E8                  mov dword ptr [ebp-18], eax
-\par :0041A51F 8B4D10                  mov ecx, dword ptr [ebp+10]
-\par :0041A522 E8996FFEFF              call 004014C0
-\par :0041A527 8B55E8                  mov edx, dword ptr [ebp-18]
-\par :0041A52A D1E2                    shl edx, 1
-\par :0041A52C 3BC2                    cmp eax, edx
-\par :0041A52E 7C0D                    jl 0041A53D
-\par :0041A530 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par :0041A533 E8886FFEFF              call 004014C0
-\par :0041A538 3B45E8                  cmp eax, dword ptr [ebp-18]
-\par :0041A53B 7D1E                    jge 0041A55B
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:0041A52E(C)
-\par |
-\par :0041A53D C745D800000000          mov [ebp-28], 00000000
-\par :0041A544 C745FCFFFFFFFF          mov [ebp-04], FFFFFFFF
-\par :0041A54B 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par 
-\par * Reference To: MFC42.Ordinal:0320, Ord:0320h
-\par                                   |
-\par :0041A54E E873C50000              Call 00426AC6
-\par :0041A553 8B45D8                  mov eax, dword ptr [ebp-28] }{\b\f2\fs16\cf16 <-- Hey ! This is the last time the register 'EAX' is used ! "What the hell is this guy talking
- about !" you may say "Eax is called so many times below also !"...but have a closer look. We can see an unconditional jump instruction below :
-\par }{\f2\fs16\cf16 
-\par :0041A556 E9FE000000              jmp 0041A659 }{\b\f2\fs16\cf16 <-- and where does this jump ? Yes...to the code at 0041A659. So the code in between is not of significance to us. Let's jump to address number '0041A659' shall we ?
-\par 
-\par }{\f2\fs16\cf16 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Addresses:
-\par |:0041A556(U), :0041A632(U)
-\par |
-\par Here we are :
-\par 
-\par :0041A659 8B4DF4                  mov ecx, dword ptr [ebp-0C]
-\par :0041A65C 64890D00000000          mov dword ptr fs:[00000000], ecx
-\par :0041A663 5E                      pop esi
-\par :0041A664 8BE5                    mov esp, ebp
-\par :0041A666 5D                      pop ebp
-\par :0041A667 C20C00                  ret 000C }{\b\f2\fs16\cf16 
-<-- This is the end of this module ! And 'EAX' is not shown here at all....so the 'EAX' mentioned at address number '0041A538' is the last time 'EAX' is mentioned and more importantly, altered. Lets have another look at that code.
-\par 
-\par }{\f2\fs16\cf16 * Reference To: MSVCRT.strlen, Ord:02B9h
-\par                                   |
-\par :0041A514 E8C3D10000              Call 004276DC
-\par :0041A519 83C404                  add esp, 00000004
-\par :0041A51C 8945E8                  mov dword ptr [ebp-18], eax
-\par :0041A51F 8B4D10                  mov ecx, dword ptr [ebp+10]
-\par :0041A522 E8996FFEFF              call 004014C0
-\par :0041A527 8B55E8                  mov edx, dword ptr [ebp-18]
-\par :0041A52A D1E2                    shl edx, 1
-\par :0041A52C 3BC2                    cmp eax, edx 
-\par :0041A52E 7C0D                    jl 0041A53D }{\b\f2\fs16\cf16 
-<--this jumps straight to the address '0041A53D'. This jump is made when the program is sure that the incorrect code had been entered. Otherwise, the program will continue with the code shown below !
-\par 
-\par }{\f2\fs16\cf16 :0041A530 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par :0041A533 E8886FFEFF              call 004014C0 
-\par :0041A538 3B45E8                  cmp eax, dword ptr [ebp-18]
-\par :0041A53B 7D1E                    jge 0041A55B }{\b\f2\fs16\cf16 <--This jump will jump OVER the fe
-w lines below, which means, the proper code had been entered. Note, the jge will 'always' jump over the code below, and into the specified address, because the program will not come to this point in the first place, if the 'jl' instruction above was follo
-w
-ed. Therefore this instruction is kind of a second check of some kind. We dont need to go in depth here though, just letting you know so that you know exactly what you're doing ! (And what I'm doing !!) How did I know what this jump was doing if we never 
-reach this jump ? Well, see the \lquote Confused?\rquote  section at the end. This \lquote jge\rquote 
- jumps to some code which is not reached if the incorrect registration code (or registration code of incorrect length) is entered. For more information, check out the \lquote Information for the curious ones\rquote  section below !
-\par }{\f2\fs16\cf16 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:0041A52E(C)
-\par |
-\par :0041A53D C745D800000000          mov [ebp-28], 00000000 }{\b\f2\fs16\cf16 <--This is what the register 'EAX' is loaded with. What does this mean ? This m
-eans that [EBP-28] is loaded with '00000000', and '00000000' is loaded to the 'EAX' register below ! So, that 'test eax,eax' is the test to check if the register 'EAX' has a value of zero. If it doesnt, the next conditional jump instruction (this is all s
-hown above, right at the beginning) will jump waaay over the 'Thank you for registering', and right into the evil 'Invalid key' message ! So here is the main routine which determines the fate of the user. 
-\par }{\f2\fs16\cf16 
-\par :0041A544 C745FCFFFFFFFF          mov [ebp-04], FFFFFFFF
-\par :0041A54B 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par 
-\par * Reference To: MFC42.Ordinal:0320, Ord:0320h
-\par                                   |
-\par :0041A54E E873C50000              Call 00426AC6B
-\par :0041A553 8B45D8                  mov eax, dword ptr [ebp-28] }{\b\f2\fs16\cf16 <-- Here, '00000000' is given to 'EAX', which means...user has }{\b\f2\fs16\ul\cf16 not}{\b\f2\fs16\cf16  input the proper registration code !
-\par 
-\par }{\b\f2\fs16\ul\cf16 INFORMATION FOR THE CURIOUS ONES}{\f2\fs16\cf16  
-\par 
-\par The 'jge 0041A55B' instruction above jumps to the '004
-1A55B' address (not shown here, but you can check it out in W32Dasm. It may not be the same address for you ! Just follow the lines of code you see which are similar on this tutorial, if the addresses are not similar), and continues another validation rou
-t
-ine of some sort. This 'could' be a routine to check if the code entered 'although valid', is the code to 'register' the product, or to renew it's 30 day trial period. But, then again, this whole routine above, could be just one to check the length of the
- registration code we entered(hence the call to \lquote MSVCRT.strlen\rquote , and if the length itself is not right, it cannot be the right registration code anyway ! So, then immediately (due to incorrect length) the \lquote mov [ebp-28],00000000
-\rquote  happens, telling the \lquote eax\rquote  register that the length of the reg. code we entered is invalid and it\rquote s not the correct code, so no need for further validation. If it is the correct length, that huge bulk of code beginning at 
-\lquote 0041A55B\rquote  is exectuted, which could possibly contain the actu
-al comparison routine of the registration code we entered, and the actual code. But I didn't actually do much investigating, since the crack has been done already ! (I will be doing some investigating, but this tutorial wont contain the information, becau
-se I want to keep it as basic as possible. Perhaps the next one !)
-\par 
-\par 
-\par 
-\par 
-\par }{\b\f2\fs16\ul\cf16 THE CRACK !}{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 
-\par Well, this is going to be short ! All you have to do is to change :
-\par 
-\par :0041A53D C745D800000000          mov [ebp-28], 00000000 
-\par 
-\par into :
-\par 
-\par :0041A53D C745D800000000          mov [ebp-28], 00000001
-\par 
-\par }\pard\plain \s16\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-and walla ! We have a cracked program ! You can test this using SoftIce. Assuming you know how to use it (which you should !), all you have to do is to set breakpoints in the address/addresses you need to. When you reach the code which
- you need to crack, simply type (in softice) :
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par A 0041A53D \tab }{\b\f2\fs16\cf16 <--or the address you see, if it is different to mine !
-\par }{\f2\fs16\cf16 
-\par mov [ebp-28],00000001
-\par 
-\par }\pard\plain \s16\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 and that's it. Then just press a few F12's to go throgh the code in a flash, and you're back to the registration scr
-een saying 'Thank you for registering...bla bla'. But, as you may have known, what you just was not a crack, since that 'A address' instruction you just used was for temporary action. When you quit SoftIce and return back to it, the code would have return
-ed to what it was before you altered it. So...what do we need ? Yes ! A hex editor !
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Go to your hex editor and load Sitewriter.exe. But, this thing seems
- to be read only, and to avoid further unwanted discussion, just save this file (->File->SaveAs) as 'sitewriter2.exe' so that this new file will not be read only, and it will be the exact copy of your previous file. NOw you can do a search for the string 
-"
-C745D800000000" (without quotations...duh !) and you should expect only one match. i.e. there should not be more than one "C745D800000000" string, cause there is only one such instruction in the whole of the program. So now, just change "C745D800000000" t
-o "C745D800000001", and you've got yourself a crack !
-\par 
-\par 
-\par }{\b\f2\fs16\ul\cf16 CONFUSED ?
-\par }{\f2\fs16\cf16 
-\par I hear some of you screaming \rdblquote How the hell does this guy know what some of the routines do exactly ?!!\'94. Well, by using SoftIce ofcourse ! All you have to do is obtain the address from W32D
-asm, and set a breakpoint at that same address in softice. You can then trace through the code, and figure out what exactly happens, (which is how I understood what the code does exactly)which jumps work with the fake code and which do not, and you can ev
-en view the contents of the registers, and see your registration code, name and last name move about from register to register. (Do this by typing \lquote D register\rquote  for example \lquote D Eax\rquote 
- will show you the contents of the Eax register in text format, so that you can see your code. But in the code segment we used, I did not come across the actual registration code, which should be compared with the fake registration code. It\rquote 
-s somewhere in there, but I don\rquote t care, since there is an easier way to crack it. I am lookin
-g for it though, since you should know as many ways to crack a program as you can, since you could use one of the other methods in a program which does not allow you to crack the way we cracked here. Knowledge is power people ! How to get to a code which 
-is not reached due to a conditional jump statement, is by making the \lquote JL\rquote  or \lquote JE\rquote  the exact opposite of what it is in softice. Just use \lquote A address\rquote 
- with the address that contains the jump instruction, and change it by typing in \lquote JNL\rquote  or \lquote JNE\rquote . Sometimes the \lquote JNL\rquote  will be converted to a different form, but you don\rquote 
-t have to worry about that. It means the same thing anyway.
-\par 
-\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \b\ul\cgrid {\f2\fs16\cf16 ACKNOWLEDGEMENTS
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s16\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 I would like to thank my parents and friends for\'85.oh cut the crap !! Thanks go out to Sandman for his tutorials, from w
-hich I learnt my first few lessons. Thanks Qapla, and others for their tutorials published on the net. Thanks also go out to Haez, Muttkid, and TheCleriC on Undernet Mirc, for having a look at the tutorial, and for giving their opinion on it ;) 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 COPYRIGHT NOTICE : 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote 
-s me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
-\par 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 WHAT ARE WE DOING ???!!
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Please understand that cracking software is by no means legal, and by not buying 
-the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the 
-s
-oftware the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I
- am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday }{
-\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
-\par 
-\par }{\b\f2\fs16\ul\cf16 CONTACT ME :
-\par 
-\par }{\f2\fs16\cf16 I can be contacted at }{\cs17\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
-\par Or you may see me on MIRC in the #Cracking , #Computers or #Virus channel on Undernet. I would like to hear about further cracks to this program or any others, 
-and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the \lquote thought\rquote 
- processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated.
-\par 
-\par - SopheCumen
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+tHE ULTIMATE ROUTINE - I
+
+Hello there fellow crackers ! This is my first tutorial, and I will show you how to crack a program called - SiteWriter Plus (Ver. 4.0). SiteWriter can be downloaded at http://www.softseek.com/Internet/Web_Publishing_Tools/HTML_Editors/Review_13834_index.html
+
+Introduction :		The approach I will be using here will be a little different to the other cracking tutorials you might have read, because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code MOV [EBP],00000001 but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, dont be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+	Well, a little about the program we will be cracking - "SiteWriter PLUS is a compilerbased HTML-Editor with fast syntaxcoloring. A 100.000 byte file is loaded and colored within unbeatable 3 seconds. With Verson 4.0 SiteWriter features a Project Browser several Wizards a 6X6 Color Cube for colors without irregularities as well as support of  Dynamic HTML DHTML, Channel Definition format CDF and Cascaded Style Sheets CSS".
+	What will we be cracking here ? Well, we have a Nag screen at the beginning, asking you to enter your name, last name, and the registration code. This same screen will appear at the end of the program, when you exit it. What we want to do is to find the registration code/fool the program into thinking it 'has' the proper registration code. I found the second option much easier, since searching for the actual comparison routine could be quite a headache at times. (It was for me atleast !).
+
+The tools required are     	- 	W32Dasm(8.9 is the version I use)
+-	SoftIce
+-   	A hex editor (Hex WorkShop is good)
+				
+-	A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+
+Get all these at : http://soundream.esoterica.pt/crack_tools.htm
+
+Note 				-  	Basic knowledge in assembly is a must.
+
+Contents : 		      Finding the exact routine
+	      A little extra knowledge to clarify things
+	      The validation routine
+	      Information for the curious ones
+	      The crack !		
+	      Confused ? Do not fear !
+
+Ok. Lets begin !
+
+First, run the SiteWriter.exe and you will see the registration screen appearing. Just type in some garbage, and you will see an evil message saying the key you entered is invalid. Was that a clue ? You bet ! Remember that message and lets continue....
+
+Load your copy of 'SiteWriter PLUS' to W32Dasm, and view the code. What do you see ? A pile of ASM garbage ? Well...that's the same thing I saw when I first looked at it. What should we do next ? What we would usually do is to search for the module/lines of code which checks if the code was correct/wrong and gives the message 'The key is invalid'. So do a search for it in W32Dasm, and you will find it in the region shown below (see right at the bottom of the code):
+
+* Reference To: MFC42.Ordinal:18BE, Ord:18BEh
+                                  |
+:00405E14 E8850D0200              Call 00426B9E
+:00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E1C 83C070                  add eax, 00000070
+:00405E1F 50                      push eax
+:00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E23 83C164                  add ecx, 00000064
+:00405E26 51                      push ecx
+:00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
+:00405E2A 83C268                  add edx, 00000068
+:00405E2D 52                      push edx
+:00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E31 8B4860                  mov ecx, dword ptr [eax+60]
+:00405E34 E890460100              call 0041A4C9
+:00405E39 85C0                    test eax, eax
+:00405E3B 0F848E000000            je 00405ECF
+:00405E41 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E44 83C168                  add ecx, 00000068
+:00405E47 E824AA0000              call 00410870
+:00405E4C 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Surname"
+                                  |
+:00405E4D 683C6A4300              push 00436A3C
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E52 68446A4300              push 00436A44
+:00405E57 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E5C E8790D0200              Call 00426BDA
+:00405E61 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E64 83C164                  add ecx, 00000064
+:00405E67 E804AA0000              call 00410870
+:00405E6C 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Name"
+                                  |
+:00405E6D 68546A4300              push 00436A54
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E72 685C6A4300              push 00436A5C
+:00405E77 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E7C E8590D0200              Call 00426BDA
+:00405E81 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E84 83C170                  add ecx, 00000070
+:00405E87 E8E4A90000              call 00410870
+:00405E8C 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Key"
+                                  |
+:00405E8D 686C6A4300              push 00436A6C
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E92 68706A4300              push 00436A70
+:00405E97 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E9C E8390D0200              Call 00426BDA
+
+* Possible Reference to String Resource ID=00162: "Thank you for registering SiteWriter. Please visit also htt"
+                                  |
+:00405EA1 68A2000000              push 000000A2
+:00405EA6 8D4DF0                  lea ecx, dword ptr [ebp-10]
+
+* Reference To: MFC42.Ordinal:1040, Ord:1040h
+                                  |
+:00405EA9 E8300C0200              Call 00426ADE
+:00405EAE 6A30                    push 00000030
+:00405EB0 6A00                    push 00000000
+:00405EB2 8D4DF0                  lea ecx, dword ptr [ebp-10]
+:00405EB5 E8B6A90000              call 00410870
+:00405EBA 50                      push eax
+:00405EBB 8B4DEC                  mov ecx, dword ptr [ebp-14]
+
+* Reference To: MFC42.Ordinal:1080, Ord:1080h
+                                  |
+:00405EBE E8E70C0200              Call 00426BAA
+:00405EC3 6A01                    push 00000001
+:00405EC5 8B4DEC                  mov ecx, dword ptr [ebp-14]
+
+* Reference To: MFC42.Ordinal:0A55, Ord:0A55h
+                                  |
+:00405EC8 E8910D0200              Call 00426C5E
+:00405ECD EB22                    jmp 00405EF1
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00405E3B(C)
+|
+
+* Possible Reference to Dialog: DialogID_00A1 
+                                  |
+									HERE !!
+
+* Possible Reference to String Resource ID=00161: "The key is invalid."
+                                  |
+:00405ECF 68A1000000              push 000000A1                
+:00405ED4 8D4DF0                  lea ecx, dword ptr [ebp-10]
+
+Ok, now lets analyse the code we see above. Just above, you can see the code which you searched for, and which you saw appear when you typed in the invalid code. If you observe the code at the beginning, you will see the message "Thank you for registering SiteWriter...." also, which is the message you can expect to see if you input the correct code ! So, now we're getting somewhere. Fine, we got the code above, now what would a good cracker such as yourself do next ? I will go through the thinking steps and look deeper into the code above.
+
+* Reference To: MFC42.Ordinal:18BE, Ord:18BEh  <--This little thing here tells us that the .dll file MFC42.dll is being called by the call shown below (Call 00426B9E). The .dll is obviously required for some of the functions required by this particular program. 
+                                  |
+:00405E14 E8850D0200              Call 00426B9E <-- .DLL call
+:00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E1C 83C070                  add eax, 00000070
+:00405E1F 50                      push eax
+:00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E23 83C164                  add ecx, 00000064
+:00405E26 51                      push ecx
+:00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
+:00405E2A 83C268                  add edx, 00000068
+:00405E2D 52                      push edx
+:00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E31 8B4860                  mov ecx, dword ptr [eax+60]
+:00405E34 E890460100              call 0041A4C9
+:00405E39 85C0                    test eax, eax <-- Hmmmm...a test is performed just before the registration code is manipulated. Let's keep this for later.
+
+:00405E3B 0F848E000000            je 00405ECF <-- This jump is waaay over the "Thank you for registering" routine. Getting any hints ? Well, lets keep this for later also.
+
+:00405E41 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E44 83C168                  add ecx, 00000068
+:00405E47 E824AA0000              call 00410870
+:00405E4C 50                      push eax
+
+A LITTLE EXTRA KNOWLEDGE WONT HARM ANYONE.....
+
+Well, if you're still wondering why I said the lines such as the one shown below : 
+
+* Reference To: MFC42.Ordinal:18BE, Ord:18BEh
+                                  |
+:00405E14 E8850D0200              Call 00426B9E
+
+is a call to a .dll, Well, if you view the top of the code generated by W32Dasm, you will see the following lines :
+
++++++++++++++++++++ IMPORTED FUNCTIONS ++++++++++++++++++
+Number of Imported Modules =    8 (decimal)
+
+   Import Module 001: MFC42.DLL   <-- here it is ! This is the .dll that was called at the top.
+   Import Module 002: MSVCRT.dll
+   Import Module 003: KERNEL32.dll
+   Import Module 004: USER32.dll
+   Import Module 005: GDI32.dll
+   Import Module 006: ADVAPI32.dll
+   Import Module 007: SHELL32.dll
+   Import Module 008: COMCTL32.dll
+
++++++++++++++++++++ IMPORT MODULE DETAILS +++++++++++++++
+
+   Import Module 001: MFC42.DLL <-- The details about this .dll 
+
+ Addr:80001101 hint(1101) Name: Ordinal:1101 <--These things are what you see after that '*Reference To:' line shown earlier.
+ Addr:800014A3 hint(14A3) Name: Ordinal:14A3
+ Addr:80000A59 hint(0A59) Name: Ordinal:0A59
+ Addr:80000681 hint(0681) Name: Ordinal:0681
+ Addr:80000ED6 hint(0ED6) Name: Ordinal:0ED6
+
+SO, LET'S CONTINUE WITH THE REST OF THE CODE.....
+
+* Possible StringData Ref from Data Obj ->"Surname" <--Hmmm...isn't this what we saw at the registration screen in Sitewriter ?
+                                  |
+:00405E4D 683C6A4300              push 00436A3C
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E52 68446A4300              push 00436A44
+:00405E57 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E5C E8790D0200              Call 00426BDA
+:00405E61 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E64 83C164                  add ecx, 00000064
+:00405E67 E804AA0000              call 00410870
+:00405E6C 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Name" <--We saw this also
+                                  |
+:00405E6D 68546A4300              push 00436A54
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E72 685C6A4300              push 00436A5C
+:00405E77 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E7C E8590D0200              Call 00426BDA
+:00405E81 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E84 83C170                  add ecx, 00000070
+:00405E87 E8E4A90000              call 00410870
+:00405E8C 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Key" <--And this....
+                                  |
+:00405E8D 686C6A4300              push 00436A6C
+
+* Possible StringData Ref from Data Obj ->"REGISTRATION"
+                                  |
+:00405E92 68706A4300              push 00436A70
+:00405E97 B9088A4300              mov ecx, 00438A08
+
+* Reference To: MFC42.Ordinal:1903, Ord:1903h
+                                  |
+:00405E9C E8390D0200              Call 00426BDA
+
+* Possible Reference to String Resource ID=00162: "Thank you for registering SiteWriter. Please visit also htt" <--You registered properly....well, this is what we need to see....
+                                  |
+:00405EA1 68A2000000              push 000000A2
+:00405EA6 8D4DF0                  lea ecx, dword ptr [ebp-10]
+
+* Reference To: MFC42.Ordinal:1040, Ord:1040h
+                                  |
+:00405EA9 E8300C0200              Call 00426ADE
+:00405EAE 6A30                    push 00000030
+:00405EB0 6A00                    push 00000000
+:00405EB2 8D4DF0                  lea ecx, dword ptr [ebp-10]
+:00405EB5 E8B6A90000              call 00410870
+:00405EBA 50                      push eax
+:00405EBB 8B4DEC                  mov ecx, dword ptr [ebp-14]
+
+* Reference To: MFC42.Ordinal:1080, Ord:1080h
+                                  |
+:00405EBE E8E70C0200              Call 00426BAA
+:00405EC3 6A01                    push 00000001
+:00405EC5 8B4DEC                  mov ecx, dword ptr [ebp-14]
+
+* Reference To: MFC42.Ordinal:0A55, Ord:0A55h
+                                  |
+:00405EC8 E8910D0200              Call 00426C5E
+:00405ECD EB22                    jmp 00405EF1
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00405E3B(C)
+|
+
+* Possible Reference to Dialog: DialogID_00A1 
+                                  |
+
+* Possible Reference to String Resource ID=00161: "The key is invalid." <--This is the message we get if the wrong key is input. By all means, we should avoid the program reaching this point ! But, just avoiding wont allow us to reach our goal (you'll see what I mean later).
+                                  |
+:00405ECF 68A1000000              push 000000A1                
+:00405ED4 8D4DF0                  lea ecx, dword ptr [ebp-10]
+
+Ok, let's go back to that test performed at the start of this snippet of code. This test is performed just before the 'Thank you for....' and 'Invalid key' messages. This is the test performed just before the code for those messages, so if you dont suspect anything, you better stop taking drugs, cause it aint helping you buddy. Let's have a closer look at this test. The code is shown (again !) below :
+
+:00405E14 E8850D0200              Call 00426B9E <-- .DLL call
+:00405E19 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E1C 83C070                  add eax, 00000070
+:00405E1F 50                      push eax
+:00405E20 8B4DEC                  mov ecx, dword ptr [ebp-14]
+:00405E23 83C164                  add ecx, 00000064
+:00405E26 51                      push ecx
+:00405E27 8B55EC                  mov edx, dword ptr [ebp-14]
+:00405E2A 83C268                  add edx, 00000068
+:00405E2D 52                      push edx
+:00405E2E 8B45EC                  mov eax, dword ptr [ebp-14]
+:00405E31 8B4860                  mov ecx, dword ptr [eax+60]
+:00405E34 E890460100              call 0041A4C9 <-- What could this call be ? A validation routine ? Well we dont know yet, but you should know that a call just before a test, is almost always a validation routine. 
+
+:00405E39 85C0                    test eax, eax 
+
+Lets check out what this call is by pressing the right cursor key on the keyboard, (in W32Dasm duh !) on that specific line at address :00405E34 (or whichever address you see). W32Dasm jumps straight to the code shown below :
+
+THE VALIDATION ROUTINE CALLED BY THE ABOVE CODE :
+
+* Referenced by a CALL at Addresses: <--Shows the addresses which 
+called this module. These modules which are called using a 'call' instruction always ends in a 'ret' instruction, which gives control back to the calling functions. But hey, you already knew that !
+
+|:00405E34   , :0041A489  <--The two addresses which call this module.
+|
+
+Now, before you go any further, do you remember why we came here? Yes..it's because we saw a test being carried out on the register 'eax'. If the test gives positive results, it jumps waaay over the 'Thank you for registering routine' and lands on the 'Invalid code routine' ! Ooooh NOoooo ! That's not what we want ! So we need to monitor the 'EAX' register to see which values go to it. But, if we were dumb, we would monitor from the code starting at ':0041A4C9 55                      push ebp' onwards, but since we are highly intelligent, we would only look at the LAST value that has been put to the 'EAX' register, because that is the value that will be tested after the 'ret' instruction is reached, and the program returns to the calling routine, and goes through the 'test EAX,EAX' command. Pheeeew ! I'm glad we got all that settled ! Ok...let's move on :
+
+:0041A4C9 55                      push ebp
+:0041A4CA 8BEC                    mov ebp, esp
+:0041A4CC 6AFF                    push FFFFFFFF
+:0041A4CE 68A79D4200              push 00429DA7
+:0041A4D3 64A100000000            mov eax, dword ptr fs:[00000000]
+:0041A4D9 50                      push eax
+:0041A4DA 64892500000000          mov dword ptr fs:[00000000], esp
+:0041A4E1 83EC28                  sub esp, 00000028
+:0041A4E4 56                      push esi
+:0041A4E5 894DCC                  mov dword ptr [ebp-34], ecx
+:0041A4E8 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+
+* Reference To: MFC42.Ordinal:021C, Ord:021Ch
+                                  |
+:0041A4EB E8F4C50000              Call 00426AE4 <--There are many calls such as this, but what's the use of monitoring the 'EAX' register in these calls, when we only need the final value input into the 'EAX' register ? so let's skip all the code, till we get close to the 'ret' instruction....
+
+:0041A4F0 C745FC00000000          mov [ebp-04], 00000000
+:0041A4F7 8B4508                  mov eax, dword ptr [ebp+08]
+:0041A4FA 50                      push eax
+:0041A4FB 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+
+* Reference To: MFC42.Ordinal:035A, Ord:035Ah 
+                                  |
+:0041A4FE E8D5C50000              Call 00426AD8
+:0041A503 8B4D0C                  mov ecx, dword ptr [ebp+0C]
+:0041A506 51                      push ecx
+:0041A507 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+
+* Reference To: MFC42.Ordinal:03AB, Ord:03ABh
+                                  |
+:0041A50A E8BDC50000              Call 00426ACC
+
+* Possible StringData Ref from Data Obj ->"AWKDOF98" <--Interesting ! The first time I cracked this program, I thought this was the registration code ! But I was sadly mistaken...the programmer was not that dumb. But it could have fooled many, since this "AWKDOF98" is the only registration code look alike we see in the whole of the validation routine !                             |
+
+:0041A50F 68147C4300              push 00437C14
+
+* Reference To: MSVCRT.strlen, Ord:02B9h <-- new .dll ! (Hmmm...)
+                                  |
+:0041A514 E8C3D10000              Call 004276DC
+:0041A519 83C404                  add esp, 00000004
+:0041A51C 8945E8                  mov dword ptr [ebp-18], eax
+:0041A51F 8B4D10                  mov ecx, dword ptr [ebp+10]
+:0041A522 E8996FFEFF              call 004014C0
+:0041A527 8B55E8                  mov edx, dword ptr [ebp-18]
+:0041A52A D1E2                    shl edx, 1
+:0041A52C 3BC2                    cmp eax, edx
+:0041A52E 7C0D                    jl 0041A53D
+:0041A530 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+:0041A533 E8886FFEFF              call 004014C0
+:0041A538 3B45E8                  cmp eax, dword ptr [ebp-18]
+:0041A53B 7D1E                    jge 0041A55B
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0041A52E(C)
+|
+:0041A53D C745D800000000          mov [ebp-28], 00000000
+:0041A544 C745FCFFFFFFFF          mov [ebp-04], FFFFFFFF
+:0041A54B 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+
+* Reference To: MFC42.Ordinal:0320, Ord:0320h
+                                  |
+:0041A54E E873C50000              Call 00426AC6
+:0041A553 8B45D8                  mov eax, dword ptr [ebp-28] <-- Hey ! This is the last time the register 'EAX' is used ! "What the hell is this guy talking about !" you may say "Eax is called so many times below also !"...but have a closer look. We can see an unconditional jump instruction below :
+
+:0041A556 E9FE000000              jmp 0041A659 <-- and where does this jump ? Yes...to the code at 0041A659. So the code in between is not of significance to us. Let's jump to address number '0041A659' shall we ?
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Addresses:
+|:0041A556(U), :0041A632(U)
+|
+Here we are :
+
+:0041A659 8B4DF4                  mov ecx, dword ptr [ebp-0C]
+:0041A65C 64890D00000000          mov dword ptr fs:[00000000], ecx
+:0041A663 5E                      pop esi
+:0041A664 8BE5                    mov esp, ebp
+:0041A666 5D                      pop ebp
+:0041A667 C20C00                  ret 000C <-- This is the end of this module ! And 'EAX' is not shown here at all....so the 'EAX' mentioned at address number '0041A538' is the last time 'EAX' is mentioned and more importantly, altered. Lets have another look at that code.
+
+* Reference To: MSVCRT.strlen, Ord:02B9h
+                                  |
+:0041A514 E8C3D10000              Call 004276DC
+:0041A519 83C404                  add esp, 00000004
+:0041A51C 8945E8                  mov dword ptr [ebp-18], eax
+:0041A51F 8B4D10                  mov ecx, dword ptr [ebp+10]
+:0041A522 E8996FFEFF              call 004014C0
+:0041A527 8B55E8                  mov edx, dword ptr [ebp-18]
+:0041A52A D1E2                    shl edx, 1
+:0041A52C 3BC2                    cmp eax, edx 
+:0041A52E 7C0D                    jl 0041A53D <--this jumps straight to the address '0041A53D'. This jump is made when the program is sure that the incorrect code had been entered. Otherwise, the program will continue with the code shown below !
+
+:0041A530 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+:0041A533 E8886FFEFF              call 004014C0 
+:0041A538 3B45E8                  cmp eax, dword ptr [ebp-18]
+:0041A53B 7D1E                    jge 0041A55B <--This jump will jump OVER the few lines below, which means, the proper code had been entered. Note, the jge will 'always' jump over the code below, and into the specified address, because the program will not come to this point in the first place, if the 'jl' instruction above was followed. Therefore this instruction is kind of a second check of some kind. We dont need to go in depth here though, just letting you know so that you know exactly what you're doing ! (And what I'm doing !!) How did I know what this jump was doing if we never reach this jump ? Well, see the Confused? section at the end. This jge jumps to some code which is not reached if the incorrect registration code (or registration code of incorrect length) is entered. For more information, check out the Information for the curious ones section below !
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0041A52E(C)
+|
+:0041A53D C745D800000000          mov [ebp-28], 00000000 <--This is what the register 'EAX' is loaded with. What does this mean ? This means that [EBP-28] is loaded with '00000000', and '00000000' is loaded to the 'EAX' register below ! So, that 'test eax,eax' is the test to check if the register 'EAX' has a value of zero. If it doesnt, the next conditional jump instruction (this is all shown above, right at the beginning) will jump waaay over the 'Thank you for registering', and right into the evil 'Invalid key' message ! So here is the main routine which determines the fate of the user. 
+
+:0041A544 C745FCFFFFFFFF          mov [ebp-04], FFFFFFFF
+:0041A54B 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+
+* Reference To: MFC42.Ordinal:0320, Ord:0320h
+                                  |
+:0041A54E E873C50000              Call 00426AC6B
+:0041A553 8B45D8                  mov eax, dword ptr [ebp-28] <-- Here, '00000000' is given to 'EAX', which means...user has not input the proper registration code !
+
+INFORMATION FOR THE CURIOUS ONES 
+
+The 'jge 0041A55B' instruction above jumps to the '0041A55B' address (not shown here, but you can check it out in W32Dasm. It may not be the same address for you ! Just follow the lines of code you see which are similar on this tutorial, if the addresses are not similar), and continues another validation routine of some sort. This 'could' be a routine to check if the code entered 'although valid', is the code to 'register' the product, or to renew it's 30 day trial period. But, then again, this whole routine above, could be just one to check the length of the registration code we entered(hence the call to MSVCRT.strlen, and if the length itself is not right, it cannot be the right registration code anyway ! So, then immediately (due to incorrect length) the mov [ebp-28],00000000 happens, telling the eax register that the length of the reg. code we entered is invalid and its not the correct code, so no need for further validation. If it is the correct length, that huge bulk of code beginning at 0041A55B is exectuted, which could possibly contain the actual comparison routine of the registration code we entered, and the actual code. But I didn't actually do much investigating, since the crack has been done already ! (I will be doing some investigating, but this tutorial wont contain the information, because I want to keep it as basic as possible. Perhaps the next one !)
+
+THE CRACK !
+
+Well, this is going to be short ! All you have to do is to change :
+
+:0041A53D C745D800000000          mov [ebp-28], 00000000 
+
+into :
+
+:0041A53D C745D800000000          mov [ebp-28], 00000001
+
+and walla ! We have a cracked program ! You can test this using SoftIce. Assuming you know how to use it (which you should !), all you have to do is to set breakpoints in the address/addresses you need to. When you reach the code which you need to crack, simply type (in softice) :
+
+A 0041A53D 	<--or the address you see, if it is different to mine !
+
+mov [ebp-28],00000001
+
+and that's it. Then just press a few F12's to go throgh the code in a flash, and you're back to the registration screen saying 'Thank you for registering...bla bla'. But, as you may have known, what you just was not a crack, since that 'A address' instruction you just used was for temporary action. When you quit SoftIce and return back to it, the code would have returned to what it was before you altered it. So...what do we need ? Yes ! A hex editor !
+
+Go to your hex editor and load Sitewriter.exe. But, this thing seems to be read only, and to avoid further unwanted discussion, just save this file (->File->SaveAs) as 'sitewriter2.exe' so that this new file will not be read only, and it will be the exact copy of your previous file. NOw you can do a search for the string "C745D800000000" (without quotations...duh !) and you should expect only one match. i.e. there should not be more than one "C745D800000000" string, cause there is only one such instruction in the whole of the program. So now, just change "C745D800000000" to "C745D800000001", and you've got yourself a crack !
+
+CONFUSED ?
+
+I hear some of you screaming How the hell does this guy know what some of the routines do exactly ?!!”. Well, by using SoftIce ofcourse ! All you have to do is obtain the address from W32Dasm, and set a breakpoint at that same address in softice. You can then trace through the code, and figure out what exactly happens, (which is how I understood what the code does exactly)which jumps work with the fake code and which do not, and you can even view the contents of the registers, and see your registration code, name and last name move about from register to register. (Do this by typing D register for example D Eax will show you the contents of the Eax register in text format, so that you can see your code. But in the code segment we used, I did not come across the actual registration code, which should be compared with the fake registration code. Its somewhere in there, but I dont care, since there is an easier way to crack it. I am looking for it though, since you should know as many ways to crack a program as you can, since you could use one of the other methods in a program which does not allow you to crack the way we cracked here. Knowledge is power people ! How to get to a code which is not reached due to a conditional jump statement, is by making the JL or JE the exact opposite of what it is in softice. Just use A address with the address that contains the jump instruction, and change it by typing in JNL or JNE. Sometimes the JNL will be converted to a different form, but you dont have to worry about that. It means the same thing anyway.
+
+ACKNOWLEDGEMENTS
+
+I would like to thank my parents and friends for….oh cut the crap !! Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons. Thanks Qapla, and others for their tutorials published on the net. Thanks also go out to Haez, Muttkid, and TheCleriC on Undernet Mirc, for having a look at the tutorial, and for giving their opinion on it ;) 
+
+COPYRIGHT NOTICE : 
+
+This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey thats me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+
+WHAT ARE WE DOING ???!!
+
+Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday :) So we do need the knowledge. So we crack.
+
+CONTACT ME :
+
+I can be contacted at SopheCumen@hotmail.com 
+Or you may see me on MIRC in the #Cracking , #Computers or #Virus channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the thought processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated.
+
+- SopheCumen
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

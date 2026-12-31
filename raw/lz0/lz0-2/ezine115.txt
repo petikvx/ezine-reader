@@ -1,822 +1,807 @@
-{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset0 Times New Roman;}}
-{\colortbl ;\red192\green192\blue192;}
-\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
-\par
--=-=-=-=-=-=-=-\par
- CD - CHECKS\par
--=-=-=-=-=-=-=-\par
-\par
-\par
-what do they look like\par
-----------------------\par
-\par
-the first CD check i had to deal  with was the protection of the game "ANNO\par
-1602". i copied the game and wanted to run it. but the only thing got was a\par
-damn msg box nag. my cracking was not very good, and so i tried to crack it\par
-like a normal nag. it worked, but it was a coincidence ... but sometimes it\par
-works. so, but how do you recognice that it is a cd-check-protection? hehe,\par
-in the most cases you get a msgbox that tells  you, that you should  insert\par
-the original cd or something like that. sometimes it doesn't tell it in the\par
-beginning. ANNO 1602 lets you setup a game and watch the intro, but then it\par
-tells you that you have to insert the original cd.\par
-\par
-sometimes  if you want to run a game, without the cd it tells that you need\par
-the CD to see the movies and  hear the sounds.  you can also patch this out\par
-with the same method.\par
-\par
-well, let's change the music.  where are all my cd's? hm ... ok, i got that\par
-guttermouth cd from jackie. he doesn' t like it anymore. hm ... the guitars\par
-are not too fast.. hm, but ok, let's listen to good old victory style again\par
-strife, one life crew etc. ok, done, now a short call to my gal and then we\par
-are ready to start... good, or less good :(\par
-\par
-\par
-what does the code look like\par
-----------------------------\par
-\par
-to check if a cd (or better the right CD) is in the drive the program  uses\par
-different api functions. the common ones are:\par
-\par
--GetDriveType\par
--GetLogicalDrives\par
--GetLogicalDriveStrings\par
-\par
-ok,  first of all the prog  calls the API. the API gives back some info and \par
-the prog decides if the info  is good or not  and starts  the game or shows \par
-the bad message. in 'idiot's code' it could look like that:\par
-\par
-good code\par
-good code\par
-call api function\par
-push something\par
-push something\par
-call function that checks what the api found out\par
-cmp xx, xx\par
-je wrong cd\par
-\par
-start the game\par
-good code\par
-good code\par
-\par
-:wrong cd\par
-bad code\par
-bad code\par
-show bad message box\par
-bad code\par
-\par
-basically it is not really  different from an easy  routine that checks  if\par
-the right serial is  entered or not. but as i said 1000 times before, it' s\par
-always different.  this here is only  that you can imagine how this kind of\par
-protections could look like. i think it's important to have the common str-\par
-uctures in mind, to figure out other protection-structures. there's another\par
-way to damage these protections. first find a place to enter the protection\par
-.. if the prog shows a nag, it's the call to the nag. then you always  step\par
-back one call and noop the call out. then test (the trial- n -error method)\par
-and if it  works it' s good, if not, step  back 1 further call  and noop it\par
-out. and again and again... and suddenly you will catch the really BAD call\par
-and the prog will run without any problems. sometime that works ;) sometim-\par
-es not. but try and try and try, you will soon get a feeling for the code..\par
-\par
-\par
-how to handle that protection\par
------------------------------\par
-\par
-using w32dasm\par
-\par
-i don' t really like  that kind of  protections, maybe because i can hardly\par
-ever buy those damn expensive games  and when i get  them, they are already\par
-cracked by the one that gives me the copy ;) but let's try it. i  never ne-\par
-ded SICE to crack a cd protection so let's do it with w32dasm first.\par
-\par
-how to find the protection\par
---------------------------\par
-\par
-you saw that we always need a hook and most of the time there are enough of\par
-them. except in the crackme, jackie coded for me today ;) when we are tryi-\par
-ng to crack something, most of the time we are hooking on API functions, b-\par
-ut using w32dasm we can't hook on those API's, so we have to search another\par
-thing to hook on. for example a msgbox.\par
-\par
-we  take the CD out of the drive, start the game and wait for the EVIL nag.\par
-then we write  down its caption (title) and its text. then we load the prog\par
-into w32dasm and search in the string/refs for the msgBox. but maybe we ca-\par
-n't find the MsgBox or we find too many possible locations...\par
-\par
-___________________________________________________________________________\par
-\par
-intermezzo: what then???\par
-------------------------\par
-\par
-first of all start w32dasm debug mode [strg + L].\par
-then start the game [F9] and go to the MsgBox.\par
-then change to w32dasm [ALT+TAB] and step into the code [F7] at the right\par
-location.\par
-\par
-ok, we are at the right location.\par
-\par
-___________________________________________________________________________\par
-\par
-ok, now continue... write down the location you found, exit the game [strg+\par
-T] and read on ;)\par
-\par
-let's say the code looks like that:\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D616(C)\par
-|\par
-:0050D63B 8D4C2400                lea ecx, dword ptr [esp]\par
-:0050D63F 6A31                    push 00000031\par
-:0050D641 8D942484000000          lea edx, dword ptr [esp+00000084]\par
-:0050D648 51                      push ecx\par
-:0050D649 52                      push edx\par
-:0050D64A 6A00                    push 00000000\par
-\par
-* Reference To: USER32.MessageBoxA, Ord:0195h\par
-                                  |\par
-:0050D64C FF156C325B00            Call dword ptr [005B326C] <- here we are\par
-:0050D652 33C9                    xor ecx, ecx\par
-:0050D654 83F802                  cmp eax, 00000002\par
-:0050D657 0F95C1                  setne cl\par
-:0050D65A 8BC1                    mov eax, ecx\par
-:0050D65C 81C480010000            add esp, 00000180\par
-:0050D662 C3                      ret\par
-\par
-ok,  now we have to figure out, what our protection sheme looks like. ok, i \par
-think i said that often enough now... \par
-\par
-good code\par
-good code\par
-call 'is cd ok' check\par
-je if ok\par
-\par
-bad code\par
-bad code\par
-\par
-next good code\par
-good code\par
-good code\par
-\par
-we are in the bad code now. why? because in the bad code, the msgbox we ho-\par
-oked on is called. when we are in the bad code, the prog is already sure t-\par
-hat we are using the wrong (or no) cd. (or the bad serial, if serial-prote-\par
-ction). then we trace up the code and try to figure out its structure.  but\par
-we have to get out off the bad code to the, let's call it the neutral code,\par
-where the program doesn't know if we are using the  right cd or not.  trace\par
-up till you find  the jump that  decides if the cd is  ok, or till you find\par
-the\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D616(C)\par
-\par
-you already know what that is. w32dasm uses that to show us where the  code\par
-we are in, is called from. in our case here from  address 0050D616. but  we\par
-don' t go back, we first trace up a few  further lines and look if there' s\par
-a jump that jumps over the bad code (if the protection  looks like the  one\par
-above). if there' s a jump that  could be important, read through the lines\par
-and decide what to do... if not, go back to 0050D616 and check the code th-\par
-ere out. the protection could then look like that:\par
-\par
-good code\par
-call cd check\par
-test xx, xx\par
-jne bad code\par
-\par
-good code\par
-good code\par
-good code\par
-\par
-bad code\par
-bad code\par
-\par
-sure, the code could look different, but let's say we can't find a jump ab-\par
-ove the reference to the call and we have to go back. because if there were\par
-such a jump we probably only had to change this jump. but let's trace back.\par
-when we are  back (here on adr. 0050D616 ) we should have a jump or a call.\par
-now, if we are good in reading assembly language we could read the code and\par
-decide how we should change this call/jmp or we could just use the trial-n-\par
-error way. ok, what can we do, if we find a jump or call now?\par
-\par
-___________________________________________________________________________\par
-\par
-intermezzo: what to do with a call/jmp\par
-\par
-call xxxx  if you think there's a call, that shouldn't be done, you can nop\par
-           it out with 90h's. then it isn't done anymore.\par
-je xxxx    if the je jumps to the BAD code you can change it to a jne or \par
-           nop it out.\par
-jne xxxx   if this one  jumps to the bad location change it to a je or nop \par
-           it out. if a je or a jne jumps to the GOOD code if something is\par
-           ok (like right CD in the drive) then change it to a jmp.\par
-jmp xxxx   if there's a jmp that jumps to the BAD code, then trace up some\par
-           lines in the code and look for a conditional jump that jumps ov-\par
-           er the jmp. noping out the jmp wouldn't work in some circumstan-\par
-           ces.\par
-\par
-ok, but i think you already knew that ;)\par
-\par
-___________________________________________________________________________\par
-\par
-\par
-ok, if we found a jump / call and know how to change it, we bring the piece \par
-to hiew and patch it. we  light a cigarette  and start the game without the \par
-cd... we hold our breathes... and ... it works!? yes? well done! it doesn't\par
-seem to work? hm.. let's go on! trace back one  further call and patch that\par
-one... if it works, good if not.. the next try ;)\par
-\par
-sounds weird, but you will get a feeling for the code.. one day ;)\par
-\pard\cf0\lang3079\f1\fs20\par
-\pard\nowidctlpar\cf1\lang1031\f0\fs16 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-how to crack - the dark project\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-target: Dark Project - Der Meisterdieb (V1.14) -german\par
-prot: CD-CHECK, msg-box can't be found, viel trace-arbeit\par
-music: dengue woman blues von jimmi vaughan (cd player auf replay)\par
-\par
-but before we start, have another cigarette. hm... did you ever have troub-\par
-les with your wife or girlfriend?  damn, i hate that feeling ... everything\par
-you do is wrong. you can say 'i love you' or you can say 'i hate you' it h-\par
-as the same effect. that's a problem with the women. they are always right.\par
-they are right, even if they are not... damn.. i hate that feeling. ok, but\par
-those are my problems, not yours... so let's continue with our practise.\par
-\par
-VOR IHREM TOD MUSSTEN DIE LUEGNER DIE HAENDE DER DIEBE FRESSEN...\par
-\par
-we start the game without the  CD. it gives us  a MsgBox that tells  us  to\par
-insert the original cd. we write down the text  of the msgbox, load  a copy\par
-of thief.exe into w32dasm and search for the msgbox in the string / refs...\par
-bah, i can't find it... and neither won't you ;)\par
-\par
-but  what will we hook now? we'll do it as i said before. with  the w32dasm\par
-debugger mode (STRG+L;F9;F7). i don't want to explain it again.. read it up\par
-in  the previous chapter ;) . hitting F7 after getting the MsgBox i land in\par
-the code right here:\par
-\par
-:0050D652 33C9                    xor ecx, ecx\par
-\par
-yep, that's the code i get and the rest we'll examine looks in my case like\par
-that:\par
-\par
-* Referenced by a CALL at Addresses:\par
-|:0050D6DA   , :0050D9D5   , :0050DA7D   \par
-|\par
-:0050D5E0 81EC80010000            sub esp, 00000180\par
-:0050D5E6 8D442400                lea eax, dword ptr [esp]\par
-\par
-* Possible StringData Ref from Data Obj ->"title"\par
-                                  |\par
-:0050D5EA 6890BF6000              push 0060BF90\par
-:0050D5EF 50                      push eax\par
-:0050D5F0 E82BFFFFFF              call 0050D520\par
-:0050D5F5 83C408                  add esp, 00000008\par
-:0050D5F8 8D8C2480000000          lea ecx, dword ptr [esp+00000080]\par
-\par
-* Possible StringData Ref from Data Obj ->"msg"\par
-                                  |\par
-:0050D5FF 6898BF6000              push 0060BF98\par
-:0050D604 51                      push ecx\par
-:0050D605 E816FFFFFF              call 0050D520\par
-:0050D60A 8B84248C010000          mov eax, dword ptr [esp+0000018C]\par
-:0050D611 83C408                  add esp, 00000008\par
-:0050D614 85C0                    test eax, eax\par
-:0050D616 7423                    je 0050D63B\par
-:0050D618 57                      push edi\par
-:0050D619 8DBC2484000000          lea edi, dword ptr [esp+00000084]\par
-:0050D620 83C9FF                  or ecx, FFFFFFFF\par
-:0050D623 33C0                    xor eax, eax\par
-:0050D625 F2                      repnz\par
-:0050D626 AE                      scasb\par
-:0050D627 668B159CBF6000          mov dx, word ptr [0060BF9C]\par
-:0050D62E A09EBF6000              mov al, byte ptr [0060BF9E]\par
-:0050D633 4F                      dec edi\par
-:0050D634 668917                  mov word ptr [edi], dx\par
-:0050D637 884702                  mov byte ptr [edi+02], al\par
-:0050D63A 5F                      pop edi\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D616(C)                                               <-that's from \par
-                                                         where the code was\par
-|                                                              called\par
-:0050D63B 8D4C2400                lea ecx, dword ptr [esp]\par
-:0050D63F 6A31                    push 00000031\par
-:0050D641 8D942484000000          lea edx, dword ptr [esp+00000084]\par
-:0050D648 51                      push ecx\par
-:0050D649 52                      push edx\par
-:0050D64A 6A00                    push 00000000\par
-\par
-* Reference To: USER32.MessageBoxA, Ord:0195h\par
-                                  |\par
-:0050D64C FF156C325B00            Call dword ptr [005B326C]  <- call to box\par
-:0050D652 33C9                    xor ecx, ecx         <- hier lande ich!\par
-:0050D654 83F802                  cmp eax, 00000002\par
-\par
-:0050D657 0F95C1                  setne cl\par
-:0050D65A 8BC1                    mov eax, ecx\par
-:0050D65C 81C480010000            add esp, 00000180\par
-:0050D662 C3                      ret\par
-\par
-well, that's the code you should now see with w32dasm. we landed here:\par
-\par
-:0050D64C FF156C325B00            Call dword ptr [005B326C] \par
-:0050D652 33C9                    xor ecx, ecx \par
-\par
-what happens here? refering to the Reference To: USER32.MessageBoxA i supp-\par
-ose we are in the code that shows us the MessageBox ;) and only the MsgBox.\par
-If we noped that out, we only wouldn't get the MsgBox anymore but the  prog\par
-still wouldn't run. that's not  our target. we trace up and check where the\par
-code was called from:\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D616(C)\par
-\par
-so we go to the code there and have a look to what happens there.\par
-\par
-:0050D616 7423                    je 0050D63B\par
-\par
-a jump if equal. what would happen if we removed it. it wouldn't jump to\par
-the BAD code but we would also reach it without the jump.. because there \par
-are no other jumps or calls in between. that means we are too near to the\par
-error message, (the program already knows that we don'T have the orig. CD).\par
-why do i know that? just look.. there's no possibility to jump over the bad\par
-MsgBox we get.. we can't get away from it... so we have to step do some fu-\par
-rther backtracing. further up we see:\par
-\par
-* Referenced by a CALL at Addresses:\par
-|:0050D6DA   , :0050D9D5   , :0050DA7D   \par
-\par
-you  know what that  means. the code  we are in is called from 3 locations.\par
-we will now set a breakpoint on each  of those locations.. let the game run\par
-and watch which breakpoint is reached  first. that  one should be the right\par
-one ;) . ok, CTRL+L to load it (but not F9 yet). then  set a  breakpoint on\par
-each of those 3 calls (F2). trace to eg.  0050D6DA and hit F2 there.  think\par
-you know how to set a breakpoint. ok, then we let the prog run (F9)...\par
-\par
-pow! we brake here:\par
-\par
-* Referenced by a CALL at Address:\par
-|:0050DAD5   \par
-|\par
-:0050D9C0 C7051451670000000000    mov dword ptr [00675114], 00000000\par
-:0050D9CA E8D1FDFFFF              call 0050D7A0\par
-:0050D9CF 85C0                    test eax, eax\par
-:0050D9D1 7517                    jne 0050D9EA\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D9E8(C)\par
-|\par
-:0050D9D3 6A01                    push 00000001\par
-:0050D9D5 E806FCFFFF              call 0050D5E0       <- we stop here\par
-:0050D9DA 83C404                  add esp, 00000004\par
-:0050D9DD 85C0                    test eax, eax\par
-:0050D9DF 742A                    je 0050DA0B\par
-:0050D9E1 E8BAFDFFFF              call 0050D7A0\par
-:0050D9E6 85C0                    test eax, eax\par
-:0050D9E8 74E9                    je 0050D9D3\par
-\par
-someone said, the biggest difference between newby cracking and wise crack-\par
-ing is that a newbys  work consists  of 10 % thinking and  90 % trying. the\par
-more you sit and think, the better you (seem to be) are.\par
-\par
-so let's lean back and look at the code ;). \par
-\par
-:0050D9D5 E806FCFFFF              call 0050D5E0\par
-\par
-that calls us the code, we came from. if we  would trace now  through  that\par
-code (using F7) we would again  land in the  bad msgbox. if we stepped over\par
-it (using F8) we would also get  the bad message box. but we are wrong here\par
-because the prog already knows that we are using a wrong CD.. why do i know\par
-that? because there's no more cd-check before the bad msgbox is called. th-\par
-at means we have to trace a furhter call back. back to 0050D9E8. but what??\par
-BACK TO THE FUTURE? 0050D9E8 is below the location we are at, at the moment\par
-... strange ;).\par
-\par
-:0050D9E8 74E9                    je 0050D9D3\par
-\par
-here the beginning of the little piece is called again. so we have to trace\par
-further back to find out what happens here.  when we check out the code  we\par
-get:\par
-\par
-:0050D9D1 7517                    jne 0050D9EA\par
-\par
-and that one would jump straight over the code that calls the  msgbox. then\par
-we would again be in an already known prot sheme. but it has a little hand-\par
-icap. the code to that we jump here, is also reached from the code that ca-\par
-lls the message box, and so this one couldn' t be too good. what  do i mean\par
-with that?\par
-\par
-:0050D9E8 74E9                    je 0050D9D3\par
-\par
-this one jumps always back to the beginning of the  routine, but if the  je\par
-isn't executed anymore we still reach the code below this routine. damn ...\par
-i am writing weird sentences... sorry ;) but all i want to say is:\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050D9E8(C)\par
-|\par
-:0050D9D3 6A01                    push 00000001\par
-:0050D9D5 E806FCFFFF              call 0050D5E0       <- we are here.\par
-:0050D9DA 83C404                  add esp, 00000004\par
-:0050D9DD 85C0                    test eax, eax\par
-:0050D9DF 742A                    je 0050DA0B\par
-:0050D9E1 E8BAFDFFFF              call 0050D7A0\par
-:0050D9E6 85C0                    test eax, eax\par
-:0050D9E8 74E9                    je 0050D9D3\par
-\par
-this code is only  responsible  for the messagebox. it calls the msgbox and\par
-tests if we click 'OK' or 'CANCEL'. if we hit CANCEL it executes the je  to\par
-0050D9D3 and  the game gets  closed. if we click  OK it checks again  if we\par
-are using the right CD or not. damn, how did i get to this now? i didn't w-\par
-ant to get so far, but as we are already here now...\par
-\par
-if it gets  too complicated  now, or if  you only don't want to read all my \par
-shit anymore then keep in mind that you try to nop the call, and if it doe-\par
-sn't work, you step back one further CALL and read on after the intermezzo.\par
-but if i didn't confuse you too much now, then read on...\par
-\par
-___________________________________________________________________________\par
-\par
-how did i get to this?\par
-\par
-i ran w32dasm in debugger mode and traced to this location. (i had a BP he-\par
-re). then i hit F8 to get over the calls. i saw, that when i clicked OK the\par
-je 0050DA0B wasn't executed, the CALL was executed and the JE 0050D9D3 jum-\par
-ped  back to the beginning of that routine. when i hit CANCEL then the call\par
-and the JE weren't executed. so i reached the code that exited the game. so\par
-if you changed the JE 0050D9D3 to a JMP then the MsgBox would not disappear\par
-anymore. ok, hope i didn't confuse you to death now ;)\par
-\par
-let's continue with the tutorial now\par
-\par
-___________________________________________________________________________\par
-\par
-so let's backtrace again and look where the code was called from:\par
-\par
-* Referenced by a CALL at Address:\par
-|:0050DAD5   \par
-\par
-and on to this address ->\par
-\par
-* Referenced by a CALL at Address:\par
-|:00414FCC   \par
-|\par
-:0050DAC0 6A00                    push 00000000\par
-:0050DAC2 6A00                    push 00000000\par
-\par
-* Possible StringData Ref from Data Obj ->"only_check_path"\par
-                                  |\par
-:0050DAC4 68E0BF6000              push 0060BFE0\par
-:0050DAC9 E862AF0300              call 00548A30\par
-:0050DACE 83C40C                  add esp, 0000000C\par
-:0050DAD1 84C0                    test al, al\par
-:0050DAD3 7507                    jne 0050DADC\par
-:0050DAD5 E8E6FEFFFF              call 0050D9C0   <- here we are\par
-:0050DADA EB05                    jmp 0050DAE1\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0050DAD3(C)\par
-|\par
-:0050DADC E82FFFFFFF              call 0050DA10\par
-\par
-ok, we don't want to have that call, so we change the\par
-\par
-:0050DAD3 7507                    jne 0050DADC     to a\par
-:0050DAD3 EB07                    jmp 0050DADC \par
-\par
-that jumps over the call... but.. hell .. it doesn't work. ok, enough\par
-is enough. where's this piece called from?\par
-\par
-* Referenced by a CALL at Address:\par
-|:00414FCC\par
-\par
-what can we see here?\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Addresses:\par
-|:00414F9B(C), :00414FBF(C)\par
-|\par
-:00414FCC E8EF8A0F00              call 0050DAC0   <- here we are\par
-:00414FD1 85C0                    test eax, eax\par
-:00414FD3 750B                    jne 00414FE0\par
-:00414FD5 50                      push eax\par
-:00414FD6 6A01                    push 00000001\par
-:00414FD8 E8337B1100              call 0052CB10\par
-:00414FDD 83C408                  add esp, 00000008\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:00414FD3(C)\par
-|\par
-:00414FE0 E8EB020000              call 004152D0\par
-:00414FE5 8D542440                lea edx, dword ptr [esp+40]\par
-:00414FE9 C744244003000000        mov [esp+40], 00000003\par
-:00414FF1 52                      push edx\par
-:00414FF2 6A01                    push 00000001\par
-\par
-again a  call. as usual we try to patch it out... and try to start with the\par
-patched .exe (without any hope for a victory). AAAHAHAH! it works ! i found\par
-the EVIL CALL in Version 1.14 at @offset:143CC. so ... think you  did it ;)\par
-\par
-well, thats not really the professional way to crack this protection... but\par
-this is a newby tutorial.. so why not try the 'no need for a brain' way ;].\par
-\par
-ok, about the patching of that program. we noped out the call. it had / has\par
-5 bytes. hm.. that's not really beautiful. another possibility to patch th-\par
-is is to step into the call and change  to first command to a RET (return),\par
-so the call would return without doing any checks or whatever. let's do th-\par
-is now. stepping into this call you get the code:\par
-\par
-* Referenced by a CALL at Address:\par
-|:00414FCC   \par
-|\par
-:0050DAC0 6A00                    push 00000000\par
-:0050DAC2 6A00                    push 00000000\par
-\par
-now we change the push into a return\par
-\par
-* Referenced by a CALL at Address:\par
-|:00414FCC   \par
-|\par
-:0050DAC0 C3                      retn\par
-:0050DAC1 90                      nop\par
-:0050DAC2 6A00                    push 00000000\par
-\par
-you know why the  nop. the  push had 2 bytes  (6A00) and the retn  only has\par
-1 byte. so 1 byte's left and to be patched out.. but it isn't really necce-\par
-sary here... it's only for the look ;)\par
-\par
-* Referenced by a CALL at Address:\par
-|:00414FCC   \par
-|\par
-:0050DAC0 C3                      retn\par
-:0050DAC2 006A00                  add [EDX][00000],ch\par
-\par
-would also work because retn goes back, add is not executed... ok, but eno-\par
-ugh. my breakfast is ready now... pagog and i will have a good lunch ;)\par
-\par
-ok,  hope i didn't confuse you too much (said that 3 times before;). always\par
-step one call back, nop it out, run the game and pray ;)\par
-\par
-further examples coudl be F22 lightning 3 and each update for that game ...\par
-bla bla... :)\par
-\par
--heXc-\par
-\pard\cf0\lang3079\f1\fs20\par
-\par
-\pard\nowidctlpar\cf1\lang1031\f0\fs16 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-removing a cd protection in 5 minutes\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-\par
-target: \tab\tab F22 Lightning 3 + latest updates\par
-protection:\tab\tab cd check\par
-music:\tab\tab\tab nofx - drugs are good and any other NOFX song you can\par
-\tab\tab\tab\tab        find using napster ;)\par
-\par
-\par
-well, it's been a long time since i wrote the last chapter of this article.\par
-you might wonder why i was always telling you that the zine will be releas-\par
-ed so soon and still it hasn't been. maybe you heared of it, maybe not, but\par
-we had a some troubles with the cops, one of our members got  busted and so\par
-we decided to better hide all our stuff and  don't finish the  zine. but if\par
-now everything works fine, we will release the zine during this week ;).\par
-\par
-ok, this article is thougt to teach you how to quickly remove a cd protect-\par
-ion. first of all i will show you the very quick way, even if it isn't ver-\par
-ry beautiful... but fast! ;) the 2nd step is the.. more beautiful.. way ;)\par
-\par
-our target for today is F22 lightning 3, a game i cracked for a 'good' fri-\par
-end and it was the start-shoot for LineZer0 as a releasing group ... on 01/\par
-01/2000 :) ok, but enough about that. it doesn't matter if you don' t have\par
-the game. the stuff described in this article can also be used for many ma-\par
-ny other games protected with this method. so let's start now!\par
-\par
-___________________________________________________________________________\par
-\par
-\par
-First of all remove  the F22 CD from your CD-ROM drive.  Then run the game.\par
-You will  quickly get a msg,  telling you that  the F22 Lightning III CD is\par
-not not in the CD-Rom drive. \par
-\par
-Load the L22.exe (or better a copy) into w32dasm... and wait... and wait...\par
-Then go through the string references to find the MessageBox. Or better, d-\par
-on't do it ;) use the 2nd approach i told you. HIT CTRL+L to load and F9 to\par
-run  the program. wait till the msgbox pops up and hit  F7 to step into the\par
-the programme.\par
-\par
-- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --\par
-\par
-using both weapons at once\par
-\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\par
-\par
-another way to find the call to the msgbox would be to set a breakpoint, u-\par
-sing SICE. 'bpx messageboxa'. you would  land somewhere  in the user32.dll.\par
-hit F12 to get trace back ... the msgbox will appear. after pressing the OK\par
-button  you will be back in the F22.exe at the point where the call to  the\par
-MSGBOX is made. write down the offset adress and go to that location in w3-\par
-2dasm. you will get the same location as with the other methods.\par
-\par
-- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --\par
-\par
-you will land about here ...\par
-\par
-* Possible StringData Ref from Data Obj->"NovaLogic's Fixed Wing Application\par
-                                  |\par
-:004023E1 686C1D5800              push 00581D6C\par
-:004023E6 50                      push eax\par
-:004023E7 6A00                    push 00000000\par
-\par
-* Reference To: USER32.MessageBoxA, Ord:01BEh\par
-                                  |\par
-:004023E9 FF15ECD25700            Call dword ptr [0057D2EC]\par
-:004023EF 6A00                    push 00000000\par
-:004023F1 E8DE000700              call 004724D4\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address\par
-|:00402385(C)\par
-|\par
-:004023F6 68A0EE5A00              push 005AEEA0\par
-\par
-\par
-ok, the line that makes the evil message box is that one:\par
-\par
-* Reference To: USER32.MessageBoxA, Ord:01BEh\par
-                                  |\par
-:004023E9 FF15ECD25700            Call dword ptr [0057D2EC]\par
-\par
-the  first step to  remove that protection is to try to simply find  a jump\par
-that conditionally jumps over that call... we trace up some lines to find a\par
-possible jump that could help us... i think this one could be our enemy:\par
-\par
-:00402385 7D6F                    jge 004023F6\par
-\par
-why  this one? because it' s the nearest one to the EVIL CALL and it  jumps\par
-straight over the call to adress 004023F6. so what do we do? yes ...! ;) we\par
-write down the file offset adress '2385h' fire up hiew and patch the condi-\par
-tional JGE to an inconditional JMP. we run F22 Lightning again and? ..ye..\par
-10%... 20%.... 30%..... 58%....    ;(    damn, another MSGBOX.. but not the\par
-same one as before, so we made one step ahead. if you did this step without\par
-always looking into the tutorial you should have needed 1 minute or less ;)\par
-\par
-ok ... now look for the next msgbox like you did it with the first one. you\par
-will end up here:\par
-\par
-* Referenced by a CALL at Addresses:\par
-|:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92\par
-|\par
-:00406B00 81EC00020000            sub esp, 00000200\par
-:00406B06 56                      push esi\par
-:00406B07 6A15                    push 00000015\par
-:00406B09 E882C0FFFF              call 00402B90\par
-:00406B0E 8BF0                    mov esi, eax\par
-:00406B10 A1781E5800              mov eax, dword ptr [00581E78]\par
-:00406B15 50                      push eax\par
-:00406B16 E875C0FFFF              call 00402B90\par
-:00406B1B 50                      push eax\par
-:00406B1C 8D4C2410                lea ecx, dword ptr [esp+10]\par
-:00406B20 56                      push esi\par
-:00406B21 51                      push ecx\par
-:00406B22 E82EB90600              call 00472455\par
-:00406B27 6A00                    push 00000000\par
-:00406B29 6A01                    push 00000001\par
-:00406B2B 6A00                    push 00000000\par
-:00406B2D 6A00                    push 00000000\par
-:00406B2F 6A00                    push 00000000\par
-:00406B31 6A18                    push 00000018\par
-:00406B33 E838110400              call 00447C70\par
-:00406B38 83C42C                  add esp, 0000002C\par
-:00406B3B E830F80500              call 00466370\par
-:00406B40 E82BF40500              call 00465F70\par
-:00406B45 6A10                    push 00000010\par
-:00406B47 8D542408                lea edx, dword ptr [esp+08]\par
-\par
-* Possible StringData Ref from Data Obj->NovaLogic's Fixed Wing Application\par
-                                  |\par
-:00406B4B 686C1D5800              push 00581D6C\par
-:00406B50 52                      push edx\par
-:00406B51 6A00                    push 00000000\par
-\par
-* Reference To: USER32.MessageBoxA, Ord:01BEh\par
-                                  |\par
-:00406B53 FF15ECD25700            Call dword ptr [0057D2EC]  <-- HERE!!\par
-:00406B59 E8E2E00400              call 00454C40\par
-\par
-ok, trace back again and try to find a conditional jump to this location in\par
-this function... if you can't find one you can suppose the following thing:\par
-\par
-good code\par
-good code\par
-check cd\par
-good jump xx\par
-bad call\par
-xx\par
-good code\par
-good code\par
-\par
-so what could we do now. we could try to find the conditional jmps that jmp\par
-over the bad calls.. or sometimes only to nop out the calls (or return from\par
-the calls with a RET as the first instruction). as it is faster to try  the\par
-RET method we try that one first. let's run the game and????! it works! the\par
-msgbox isn't displayed anymore and the game get's loaded.\par
-\par
-\par
-- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --\par
-\par
-NOP or RET ?\par
-\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\'b0\par
-\par
-if there is a function that makes something that you don' t want to be done\par
-you have 2 ways (or maybe more) to get rid of it.\par
-\par
-1 - find out where the function was called, go to  that location and simply\par
-    nop it out (90h)\par
-\par
-2 - go to the beginning of the function and change the first command to C3h\par
-    which is a RET(N). eg. here in F22:\par
-\par
-    the original code is:\par
-\par
-    * Referenced by a CALL at Addresses:\par
-    |:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92\par
-    |\par
-    :00406B00 81EC00020000            sub esp, 00000200\par
-\par
-\tab you could change it to a:\par
-\par
-\tab :00406B00 C3\tab\tab\tab\tab\tab   RET\par
-\par
-    as you see this is basically the same thing... the commands in the fun-\par
-\tab ction aren't executed because you return from the function before anyt-\par
-\tab hing can be made.\par
-\par
-- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --\par
-\par
-\par
-you klick onto QUICK CAMPAIGN.. but??? well, it doesn't work :(((\par
-so what do we do now? first of all we know that it wasn't enough to only n-\par
-op the call (or what we did - equal to noping it out - set a RET as the fi-\par
-rst command in the routine) and we know that we have to find the right jum-\par
-p. and how can we quickly do it?\par
-\par
- * Referenced by a CALL at Addresses:\par
-    |:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92\par
-\par
-maybe what we have to do is something like that what +ORC calls ZENcracking\par
-we can see that the function we're in is called from 5 locations. so i move\par
-to the first location -> 00401ade\par
-\par
-:00401AD2 85C0                    test eax, eax\par
-:00401AD4 750D                    jne 00401AE3\par
-:00401AD6 85FF                    test edi, edi\par
-:00401AD8 0F84D1000000            je 00401BAF\par
-:00401ADE E81D500000              call 00406B00   <-- EVIL CALL!! :)\par
-\par
-we can see that there are 2 conditional jumps above the 'evil' call. so wh-\par
-at do we do now? right! we feel where we should jump and that for we try to\par
-change the first conditional jump (jne) to a inconditional jump (jmp)... as\par
-the function  is called by 5 adresses  we move to all the 5 adresses and do\par
-the same thing there - change the 1st conditional jump to a JMP (EBh).\par
-\par
-we run the game again aaaand? ye! we don't need the (original) CD anymore!\par
-\par
-well, the topic of this article is REMOVING A CD PROTECTION IN 5 MINUTES...\par
-and for that 5 minutes it is a rather long article but let's have a look at\par
-the necessary steps again:\par
-\par
-                                  FIND THE HOOK\par
-                           (maybe a MsgBox like here)\par
-                            /                         \\\par
-                           |                           |\par
-                   LOOK FOR A JMP THAT           TRY TO NOP (RET)\par
-                   COULD JUMP OVER THE           THE FUNCTION AND\par
-                   EVIL CALL!                    TRY IF IT WORKS\par
-                           |                            |\par
-                   CHANGE IT AND TRY                    |\par
-                           |                            |\par
-                            \\                          /\par
-                           IF IT DOESN'T WORK JUST TRACE\par
-                            BACK ONE MORE CALL AND TRY\par
-                               THE SAME THING AGAIN\par
-\par
-\par
-well, if you try it that way you will most of the time have success i think\par
-and be  able to crack those common cd protections. other - more beautiful -\par
-ways would be to trace through the code and see where jumps are executed w-\par
-hen you're using the orig CD and which ones are executed when there's no v-\par
-alid CD.  or just trace back from  the HOOK and walk through the source and\par
-see (or feel?) where the correct way is.\par
-\par
-ok, hope you understood what i tried to tell you. :)\par
-\par
-now lean back, start the game, download the latest update for F22 Lightning\par
-do the update.. and you will see that the update brought back the CD prote-\par
-ction.  now remove the new protection yourself with the same method as that\par
-one which you used to remove this protection here.\par
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\par
-\par
-                  greets to the moellbrooklyn posse!\par
-                          greets to my gal\par
-                               thanks\par
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -\par
-1999 - 2000                                                          (heXc)\par
-\pard\cf0\lang3079\f1\fs20\par
-\cf1\f0\fs16 =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\cf0\f1\fs20\par
-}
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+-=-=-=-=-=-=-=-
+ CD - CHECKS
+-=-=-=-=-=-=-=-
+
+what do they look like
+----------------------
+
+the first CD check i had to deal  with was the protection of the game "ANNO
+1602". i copied the game and wanted to run it. but the only thing got was a
+damn msg box nag. my cracking was not very good, and so i tried to crack it
+like a normal nag. it worked, but it was a coincidence ... but sometimes it
+works. so, but how do you recognice that it is a cd-check-protection? hehe,
+in the most cases you get a msgbox that tells  you, that you should  insert
+the original cd or something like that. sometimes it doesn't tell it in the
+beginning. ANNO 1602 lets you setup a game and watch the intro, but then it
+tells you that you have to insert the original cd.
+
+sometimes  if you want to run a game, without the cd it tells that you need
+the CD to see the movies and  hear the sounds.  you can also patch this out
+with the same method.
+
+well, let's change the music.  where are all my cd's? hm ... ok, i got that
+guttermouth cd from jackie. he doesn' t like it anymore. hm ... the guitars
+are not too fast.. hm, but ok, let's listen to good old victory style again
+strife, one life crew etc. ok, done, now a short call to my gal and then we
+are ready to start... good, or less good :(
+
+what does the code look like
+----------------------------
+
+to check if a cd (or better the right CD) is in the drive the program  uses
+different api functions. the common ones are:
+
+-GetDriveType
+-GetLogicalDrives
+-GetLogicalDriveStrings
+
+ok,  first of all the prog  calls the API. the API gives back some info and 
+the prog decides if the info  is good or not  and starts  the game or shows 
+the bad message. in 'idiot's code' it could look like that:
+
+good code
+good code
+call api function
+push something
+push something
+call function that checks what the api found out
+cmp xx, xx
+je wrong cd
+
+start the game
+good code
+good code
+
+:wrong cd
+bad code
+bad code
+show bad message box
+bad code
+
+basically it is not really  different from an easy  routine that checks  if
+the right serial is  entered or not. but as i said 1000 times before, it' s
+always different.  this here is only  that you can imagine how this kind of
+protections could look like. i think it's important to have the common str-
+uctures in mind, to figure out other protection-structures. there's another
+way to damage these protections. first find a place to enter the protection
+.. if the prog shows a nag, it's the call to the nag. then you always  step
+back one call and noop the call out. then test (the trial- n -error method)
+and if it  works it' s good, if not, step  back 1 further call  and noop it
+out. and again and again... and suddenly you will catch the really BAD call
+and the prog will run without any problems. sometime that works ;) sometim-
+es not. but try and try and try, you will soon get a feeling for the code..
+
+how to handle that protection
+-----------------------------
+
+using w32dasm
+
+i don' t really like  that kind of  protections, maybe because i can hardly
+ever buy those damn expensive games  and when i get  them, they are already
+cracked by the one that gives me the copy ;) but let's try it. i  never ne-
+ded SICE to crack a cd protection so let's do it with w32dasm first.
+
+how to find the protection
+--------------------------
+
+you saw that we always need a hook and most of the time there are enough of
+them. except in the crackme, jackie coded for me today ;) when we are tryi-
+ng to crack something, most of the time we are hooking on API functions, b-
+ut using w32dasm we can't hook on those API's, so we have to search another
+thing to hook on. for example a msgbox.
+
+we  take the CD out of the drive, start the game and wait for the EVIL nag.
+then we write  down its caption (title) and its text. then we load the prog
+into w32dasm and search in the string/refs for the msgBox. but maybe we ca-
+n't find the MsgBox or we find too many possible locations...
+
+___________________________________________________________________________
+
+intermezzo: what then???
+------------------------
+
+first of all start w32dasm debug mode [strg + L].
+then start the game [F9] and go to the MsgBox.
+then change to w32dasm [ALT+TAB] and step into the code [F7] at the right
+location.
+
+ok, we are at the right location.
+
+___________________________________________________________________________
+
+ok, now continue... write down the location you found, exit the game [strg+
+T] and read on ;)
+
+let's say the code looks like that:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D616(C)
+|
+:0050D63B 8D4C2400                lea ecx, dword ptr [esp]
+:0050D63F 6A31                    push 00000031
+:0050D641 8D942484000000          lea edx, dword ptr [esp+00000084]
+:0050D648 51                      push ecx
+:0050D649 52                      push edx
+:0050D64A 6A00                    push 00000000
+
+* Reference To: USER32.MessageBoxA, Ord:0195h
+                                  |
+:0050D64C FF156C325B00            Call dword ptr [005B326C] <- here we are
+:0050D652 33C9                    xor ecx, ecx
+:0050D654 83F802                  cmp eax, 00000002
+:0050D657 0F95C1                  setne cl
+:0050D65A 8BC1                    mov eax, ecx
+:0050D65C 81C480010000            add esp, 00000180
+:0050D662 C3                      ret
+
+ok,  now we have to figure out, what our protection sheme looks like. ok, i 
+think i said that often enough now... 
+
+good code
+good code
+call 'is cd ok' check
+je if ok
+
+bad code
+bad code
+
+next good code
+good code
+good code
+
+we are in the bad code now. why? because in the bad code, the msgbox we ho-
+oked on is called. when we are in the bad code, the prog is already sure t-
+hat we are using the wrong (or no) cd. (or the bad serial, if serial-prote-
+ction). then we trace up the code and try to figure out its structure.  but
+we have to get out off the bad code to the, let's call it the neutral code,
+where the program doesn't know if we are using the  right cd or not.  trace
+up till you find  the jump that  decides if the cd is  ok, or till you find
+the
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D616(C)
+
+you already know what that is. w32dasm uses that to show us where the  code
+we are in, is called from. in our case here from  address 0050D616. but  we
+don' t go back, we first trace up a few  further lines and look if there' s
+a jump that jumps over the bad code (if the protection  looks like the  one
+above). if there' s a jump that  could be important, read through the lines
+and decide what to do... if not, go back to 0050D616 and check the code th-
+ere out. the protection could then look like that:
+
+good code
+call cd check
+test xx, xx
+jne bad code
+
+good code
+good code
+good code
+
+bad code
+bad code
+
+sure, the code could look different, but let's say we can't find a jump ab-
+ove the reference to the call and we have to go back. because if there were
+such a jump we probably only had to change this jump. but let's trace back.
+when we are  back (here on adr. 0050D616 ) we should have a jump or a call.
+now, if we are good in reading assembly language we could read the code and
+decide how we should change this call/jmp or we could just use the trial-n-
+error way. ok, what can we do, if we find a jump or call now?
+
+___________________________________________________________________________
+
+intermezzo: what to do with a call/jmp
+
+call xxxx  if you think there's a call, that shouldn't be done, you can nop
+           it out with 90h's. then it isn't done anymore.
+je xxxx    if the je jumps to the BAD code you can change it to a jne or 
+           nop it out.
+jne xxxx   if this one  jumps to the bad location change it to a je or nop 
+           it out. if a je or a jne jumps to the GOOD code if something is
+           ok (like right CD in the drive) then change it to a jmp.
+jmp xxxx   if there's a jmp that jumps to the BAD code, then trace up some
+           lines in the code and look for a conditional jump that jumps ov-
+           er the jmp. noping out the jmp wouldn't work in some circumstan-
+           ces.
+
+ok, but i think you already knew that ;)
+
+___________________________________________________________________________
+
+ok, if we found a jump / call and know how to change it, we bring the piece 
+to hiew and patch it. we  light a cigarette  and start the game without the 
+cd... we hold our breathes... and ... it works!? yes? well done! it doesn't
+seem to work? hm.. let's go on! trace back one  further call and patch that
+one... if it works, good if not.. the next try ;)
+
+sounds weird, but you will get a feeling for the code.. one day ;)
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+how to crack - the dark project
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+target: Dark Project - Der Meisterdieb (V1.14) -german
+prot: CD-CHECK, msg-box can't be found, viel trace-arbeit
+music: dengue woman blues von jimmi vaughan (cd player auf replay)
+
+but before we start, have another cigarette. hm... did you ever have troub-
+les with your wife or girlfriend?  damn, i hate that feeling ... everything
+you do is wrong. you can say 'i love you' or you can say 'i hate you' it h-
+as the same effect. that's a problem with the women. they are always right.
+they are right, even if they are not... damn.. i hate that feeling. ok, but
+those are my problems, not yours... so let's continue with our practise.
+
+VOR IHREM TOD MUSSTEN DIE LUEGNER DIE HAENDE DER DIEBE FRESSEN...
+
+we start the game without the  CD. it gives us  a MsgBox that tells  us  to
+insert the original cd. we write down the text  of the msgbox, load  a copy
+of thief.exe into w32dasm and search for the msgbox in the string / refs...
+bah, i can't find it... and neither won't you ;)
+
+but  what will we hook now? we'll do it as i said before. with  the w32dasm
+debugger mode (STRG+L;F9;F7). i don't want to explain it again.. read it up
+in  the previous chapter ;) . hitting F7 after getting the MsgBox i land in
+the code right here:
+
+:0050D652 33C9                    xor ecx, ecx
+
+yep, that's the code i get and the rest we'll examine looks in my case like
+that:
+
+* Referenced by a CALL at Addresses:
+|:0050D6DA   , :0050D9D5   , :0050DA7D   
+|
+:0050D5E0 81EC80010000            sub esp, 00000180
+:0050D5E6 8D442400                lea eax, dword ptr [esp]
+
+* Possible StringData Ref from Data Obj ->"title"
+                                  |
+:0050D5EA 6890BF6000              push 0060BF90
+:0050D5EF 50                      push eax
+:0050D5F0 E82BFFFFFF              call 0050D520
+:0050D5F5 83C408                  add esp, 00000008
+:0050D5F8 8D8C2480000000          lea ecx, dword ptr [esp+00000080]
+
+* Possible StringData Ref from Data Obj ->"msg"
+                                  |
+:0050D5FF 6898BF6000              push 0060BF98
+:0050D604 51                      push ecx
+:0050D605 E816FFFFFF              call 0050D520
+:0050D60A 8B84248C010000          mov eax, dword ptr [esp+0000018C]
+:0050D611 83C408                  add esp, 00000008
+:0050D614 85C0                    test eax, eax
+:0050D616 7423                    je 0050D63B
+:0050D618 57                      push edi
+:0050D619 8DBC2484000000          lea edi, dword ptr [esp+00000084]
+:0050D620 83C9FF                  or ecx, FFFFFFFF
+:0050D623 33C0                    xor eax, eax
+:0050D625 F2                      repnz
+:0050D626 AE                      scasb
+:0050D627 668B159CBF6000          mov dx, word ptr [0060BF9C]
+:0050D62E A09EBF6000              mov al, byte ptr [0060BF9E]
+:0050D633 4F                      dec edi
+:0050D634 668917                  mov word ptr [edi], dx
+:0050D637 884702                  mov byte ptr [edi+02], al
+:0050D63A 5F                      pop edi
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D616(C)                                               <-that's from 
+                                                         where the code was
+|                                                              called
+:0050D63B 8D4C2400                lea ecx, dword ptr [esp]
+:0050D63F 6A31                    push 00000031
+:0050D641 8D942484000000          lea edx, dword ptr [esp+00000084]
+:0050D648 51                      push ecx
+:0050D649 52                      push edx
+:0050D64A 6A00                    push 00000000
+
+* Reference To: USER32.MessageBoxA, Ord:0195h
+                                  |
+:0050D64C FF156C325B00            Call dword ptr [005B326C]  <- call to box
+:0050D652 33C9                    xor ecx, ecx         <- hier lande ich!
+:0050D654 83F802                  cmp eax, 00000002
+
+:0050D657 0F95C1                  setne cl
+:0050D65A 8BC1                    mov eax, ecx
+:0050D65C 81C480010000            add esp, 00000180
+:0050D662 C3                      ret
+
+well, that's the code you should now see with w32dasm. we landed here:
+
+:0050D64C FF156C325B00            Call dword ptr [005B326C] 
+:0050D652 33C9                    xor ecx, ecx 
+
+what happens here? refering to the Reference To: USER32.MessageBoxA i supp-
+ose we are in the code that shows us the MessageBox ;) and only the MsgBox.
+If we noped that out, we only wouldn't get the MsgBox anymore but the  prog
+still wouldn't run. that's not  our target. we trace up and check where the
+code was called from:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D616(C)
+
+so we go to the code there and have a look to what happens there.
+
+:0050D616 7423                    je 0050D63B
+
+a jump if equal. what would happen if we removed it. it wouldn't jump to
+the BAD code but we would also reach it without the jump.. because there 
+are no other jumps or calls in between. that means we are too near to the
+error message, (the program already knows that we don'T have the orig. CD).
+why do i know that? just look.. there's no possibility to jump over the bad
+MsgBox we get.. we can't get away from it... so we have to step do some fu-
+rther backtracing. further up we see:
+
+* Referenced by a CALL at Addresses:
+|:0050D6DA   , :0050D9D5   , :0050DA7D   
+
+you  know what that  means. the code  we are in is called from 3 locations.
+we will now set a breakpoint on each  of those locations.. let the game run
+and watch which breakpoint is reached  first. that  one should be the right
+one ;) . ok, CTRL+L to load it (but not F9 yet). then  set a  breakpoint on
+each of those 3 calls (F2). trace to eg.  0050D6DA and hit F2 there.  think
+you know how to set a breakpoint. ok, then we let the prog run (F9)...
+
+pow! we brake here:
+
+* Referenced by a CALL at Address:
+|:0050DAD5   
+|
+:0050D9C0 C7051451670000000000    mov dword ptr [00675114], 00000000
+:0050D9CA E8D1FDFFFF              call 0050D7A0
+:0050D9CF 85C0                    test eax, eax
+:0050D9D1 7517                    jne 0050D9EA
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D9E8(C)
+|
+:0050D9D3 6A01                    push 00000001
+:0050D9D5 E806FCFFFF              call 0050D5E0       <- we stop here
+:0050D9DA 83C404                  add esp, 00000004
+:0050D9DD 85C0                    test eax, eax
+:0050D9DF 742A                    je 0050DA0B
+:0050D9E1 E8BAFDFFFF              call 0050D7A0
+:0050D9E6 85C0                    test eax, eax
+:0050D9E8 74E9                    je 0050D9D3
+
+someone said, the biggest difference between newby cracking and wise crack-
+ing is that a newbys  work consists  of 10 % thinking and  90 % trying. the
+more you sit and think, the better you (seem to be) are.
+
+so let's lean back and look at the code ;). 
+
+:0050D9D5 E806FCFFFF              call 0050D5E0
+
+that calls us the code, we came from. if we  would trace now  through  that
+code (using F7) we would again  land in the  bad msgbox. if we stepped over
+it (using F8) we would also get  the bad message box. but we are wrong here
+because the prog already knows that we are using a wrong CD.. why do i know
+that? because there's no more cd-check before the bad msgbox is called. th-
+at means we have to trace a furhter call back. back to 0050D9E8. but what??
+BACK TO THE FUTURE? 0050D9E8 is below the location we are at, at the moment
+... strange ;).
+
+:0050D9E8 74E9                    je 0050D9D3
+
+here the beginning of the little piece is called again. so we have to trace
+further back to find out what happens here.  when we check out the code  we
+get:
+
+:0050D9D1 7517                    jne 0050D9EA
+
+and that one would jump straight over the code that calls the  msgbox. then
+we would again be in an already known prot sheme. but it has a little hand-
+icap. the code to that we jump here, is also reached from the code that ca-
+lls the message box, and so this one couldn' t be too good. what  do i mean
+with that?
+
+:0050D9E8 74E9                    je 0050D9D3
+
+this one jumps always back to the beginning of the  routine, but if the  je
+isn't executed anymore we still reach the code below this routine. damn ...
+i am writing weird sentences... sorry ;) but all i want to say is:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050D9E8(C)
+|
+:0050D9D3 6A01                    push 00000001
+:0050D9D5 E806FCFFFF              call 0050D5E0       <- we are here.
+:0050D9DA 83C404                  add esp, 00000004
+:0050D9DD 85C0                    test eax, eax
+:0050D9DF 742A                    je 0050DA0B
+:0050D9E1 E8BAFDFFFF              call 0050D7A0
+:0050D9E6 85C0                    test eax, eax
+:0050D9E8 74E9                    je 0050D9D3
+
+this code is only  responsible  for the messagebox. it calls the msgbox and
+tests if we click 'OK' or 'CANCEL'. if we hit CANCEL it executes the je  to
+0050D9D3 and  the game gets  closed. if we click  OK it checks again  if we
+are using the right CD or not. damn, how did i get to this now? i didn't w-
+ant to get so far, but as we are already here now...
+
+if it gets  too complicated  now, or if  you only don't want to read all my 
+shit anymore then keep in mind that you try to nop the call, and if it doe-
+sn't work, you step back one further CALL and read on after the intermezzo.
+but if i didn't confuse you too much now, then read on...
+
+___________________________________________________________________________
+
+how did i get to this?
+
+i ran w32dasm in debugger mode and traced to this location. (i had a BP he-
+re). then i hit F8 to get over the calls. i saw, that when i clicked OK the
+je 0050DA0B wasn't executed, the CALL was executed and the JE 0050D9D3 jum-
+ped  back to the beginning of that routine. when i hit CANCEL then the call
+and the JE weren't executed. so i reached the code that exited the game. so
+if you changed the JE 0050D9D3 to a JMP then the MsgBox would not disappear
+anymore. ok, hope i didn't confuse you to death now ;)
+
+let's continue with the tutorial now
+
+___________________________________________________________________________
+
+so let's backtrace again and look where the code was called from:
+
+* Referenced by a CALL at Address:
+|:0050DAD5   
+
+and on to this address ->
+
+* Referenced by a CALL at Address:
+|:00414FCC   
+|
+:0050DAC0 6A00                    push 00000000
+:0050DAC2 6A00                    push 00000000
+
+* Possible StringData Ref from Data Obj ->"only_check_path"
+                                  |
+:0050DAC4 68E0BF6000              push 0060BFE0
+:0050DAC9 E862AF0300              call 00548A30
+:0050DACE 83C40C                  add esp, 0000000C
+:0050DAD1 84C0                    test al, al
+:0050DAD3 7507                    jne 0050DADC
+:0050DAD5 E8E6FEFFFF              call 0050D9C0   <- here we are
+:0050DADA EB05                    jmp 0050DAE1
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0050DAD3(C)
+|
+:0050DADC E82FFFFFFF              call 0050DA10
+
+ok, we don't want to have that call, so we change the
+
+:0050DAD3 7507                    jne 0050DADC     to a
+:0050DAD3 EB07                    jmp 0050DADC 
+
+that jumps over the call... but.. hell .. it doesn't work. ok, enough
+is enough. where's this piece called from?
+
+* Referenced by a CALL at Address:
+|:00414FCC
+
+what can we see here?
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Addresses:
+|:00414F9B(C), :00414FBF(C)
+|
+:00414FCC E8EF8A0F00              call 0050DAC0   <- here we are
+:00414FD1 85C0                    test eax, eax
+:00414FD3 750B                    jne 00414FE0
+:00414FD5 50                      push eax
+:00414FD6 6A01                    push 00000001
+:00414FD8 E8337B1100              call 0052CB10
+:00414FDD 83C408                  add esp, 00000008
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00414FD3(C)
+|
+:00414FE0 E8EB020000              call 004152D0
+:00414FE5 8D542440                lea edx, dword ptr [esp+40]
+:00414FE9 C744244003000000        mov [esp+40], 00000003
+:00414FF1 52                      push edx
+:00414FF2 6A01                    push 00000001
+
+again a  call. as usual we try to patch it out... and try to start with the
+patched .exe (without any hope for a victory). AAAHAHAH! it works ! i found
+the EVIL CALL in Version 1.14 at @offset:143CC. so ... think you  did it ;)
+
+well, thats not really the professional way to crack this protection... but
+this is a newby tutorial.. so why not try the 'no need for a brain' way ;].
+
+ok, about the patching of that program. we noped out the call. it had / has
+5 bytes. hm.. that's not really beautiful. another possibility to patch th-
+is is to step into the call and change  to first command to a RET (return),
+so the call would return without doing any checks or whatever. let's do th-
+is now. stepping into this call you get the code:
+
+* Referenced by a CALL at Address:
+|:00414FCC   
+|
+:0050DAC0 6A00                    push 00000000
+:0050DAC2 6A00                    push 00000000
+
+now we change the push into a return
+
+* Referenced by a CALL at Address:
+|:00414FCC   
+|
+:0050DAC0 C3                      retn
+:0050DAC1 90                      nop
+:0050DAC2 6A00                    push 00000000
+
+you know why the  nop. the  push had 2 bytes  (6A00) and the retn  only has
+1 byte. so 1 byte's left and to be patched out.. but it isn't really necce-
+sary here... it's only for the look ;)
+
+* Referenced by a CALL at Address:
+|:00414FCC   
+|
+:0050DAC0 C3                      retn
+:0050DAC2 006A00                  add [EDX][00000],ch
+
+would also work because retn goes back, add is not executed... ok, but eno-
+ugh. my breakfast is ready now... pagog and i will have a good lunch ;)
+
+ok,  hope i didn't confuse you too much (said that 3 times before;). always
+step one call back, nop it out, run the game and pray ;)
+
+further examples coudl be F22 lightning 3 and each update for that game ...
+bla bla... :)
+
+-heXc-
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+removing a cd protection in 5 minutes
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+target: 		F22 Lightning 3 + latest updates
+protection:		cd check
+music:			nofx - drugs are good and any other NOFX song you can
+				       find using napster ;)
+
+well, it's been a long time since i wrote the last chapter of this article.
+you might wonder why i was always telling you that the zine will be releas-
+ed so soon and still it hasn't been. maybe you heared of it, maybe not, but
+we had a some troubles with the cops, one of our members got  busted and so
+we decided to better hide all our stuff and  don't finish the  zine. but if
+now everything works fine, we will release the zine during this week ;).
+
+ok, this article is thougt to teach you how to quickly remove a cd protect-
+ion. first of all i will show you the very quick way, even if it isn't ver-
+ry beautiful... but fast! ;) the 2nd step is the.. more beautiful.. way ;)
+
+our target for today is F22 lightning 3, a game i cracked for a 'good' fri-
+end and it was the start-shoot for LineZer0 as a releasing group ... on 01/
+01/2000 :) ok, but enough about that. it doesn't matter if you don' t have
+the game. the stuff described in this article can also be used for many ma-
+ny other games protected with this method. so let's start now!
+
+___________________________________________________________________________
+
+First of all remove  the F22 CD from your CD-ROM drive.  Then run the game.
+You will  quickly get a msg,  telling you that  the F22 Lightning III CD is
+not not in the CD-Rom drive. 
+
+Load the L22.exe (or better a copy) into w32dasm... and wait... and wait...
+Then go through the string references to find the MessageBox. Or better, d-
+on't do it ;) use the 2nd approach i told you. HIT CTRL+L to load and F9 to
+run  the program. wait till the msgbox pops up and hit  F7 to step into the
+the programme.
+
+- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --
+
+using both weapons at once
+°°°°°°°°°°°°°°°°°°°°°°°°°°
+
+another way to find the call to the msgbox would be to set a breakpoint, u-
+sing SICE. 'bpx messageboxa'. you would  land somewhere  in the user32.dll.
+hit F12 to get trace back ... the msgbox will appear. after pressing the OK
+button  you will be back in the F22.exe at the point where the call to  the
+MSGBOX is made. write down the offset adress and go to that location in w3-
+2dasm. you will get the same location as with the other methods.
+
+- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --
+
+you will land about here ...
+
+* Possible StringData Ref from Data Obj->"NovaLogic's Fixed Wing Application
+                                  |
+:004023E1 686C1D5800              push 00581D6C
+:004023E6 50                      push eax
+:004023E7 6A00                    push 00000000
+
+* Reference To: USER32.MessageBoxA, Ord:01BEh
+                                  |
+:004023E9 FF15ECD25700            Call dword ptr [0057D2EC]
+:004023EF 6A00                    push 00000000
+:004023F1 E8DE000700              call 004724D4
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address
+|:00402385(C)
+|
+:004023F6 68A0EE5A00              push 005AEEA0
+
+ok, the line that makes the evil message box is that one:
+
+* Reference To: USER32.MessageBoxA, Ord:01BEh
+                                  |
+:004023E9 FF15ECD25700            Call dword ptr [0057D2EC]
+
+the  first step to  remove that protection is to try to simply find  a jump
+that conditionally jumps over that call... we trace up some lines to find a
+possible jump that could help us... i think this one could be our enemy:
+
+:00402385 7D6F                    jge 004023F6
+
+why  this one? because it' s the nearest one to the EVIL CALL and it  jumps
+straight over the call to adress 004023F6. so what do we do? yes ...! ;) we
+write down the file offset adress '2385h' fire up hiew and patch the condi-
+tional JGE to an inconditional JMP. we run F22 Lightning again and? ..ye..
+10%... 20%.... 30%..... 58%....    ;(    damn, another MSGBOX.. but not the
+same one as before, so we made one step ahead. if you did this step without
+always looking into the tutorial you should have needed 1 minute or less ;)
+
+ok ... now look for the next msgbox like you did it with the first one. you
+will end up here:
+
+* Referenced by a CALL at Addresses:
+|:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92
+|
+:00406B00 81EC00020000            sub esp, 00000200
+:00406B06 56                      push esi
+:00406B07 6A15                    push 00000015
+:00406B09 E882C0FFFF              call 00402B90
+:00406B0E 8BF0                    mov esi, eax
+:00406B10 A1781E5800              mov eax, dword ptr [00581E78]
+:00406B15 50                      push eax
+:00406B16 E875C0FFFF              call 00402B90
+:00406B1B 50                      push eax
+:00406B1C 8D4C2410                lea ecx, dword ptr [esp+10]
+:00406B20 56                      push esi
+:00406B21 51                      push ecx
+:00406B22 E82EB90600              call 00472455
+:00406B27 6A00                    push 00000000
+:00406B29 6A01                    push 00000001
+:00406B2B 6A00                    push 00000000
+:00406B2D 6A00                    push 00000000
+:00406B2F 6A00                    push 00000000
+:00406B31 6A18                    push 00000018
+:00406B33 E838110400              call 00447C70
+:00406B38 83C42C                  add esp, 0000002C
+:00406B3B E830F80500              call 00466370
+:00406B40 E82BF40500              call 00465F70
+:00406B45 6A10                    push 00000010
+:00406B47 8D542408                lea edx, dword ptr [esp+08]
+
+* Possible StringData Ref from Data Obj->NovaLogic's Fixed Wing Application
+                                  |
+:00406B4B 686C1D5800              push 00581D6C
+:00406B50 52                      push edx
+:00406B51 6A00                    push 00000000
+
+* Reference To: USER32.MessageBoxA, Ord:01BEh
+                                  |
+:00406B53 FF15ECD25700            Call dword ptr [0057D2EC]  <-- HERE!!
+:00406B59 E8E2E00400              call 00454C40
+
+ok, trace back again and try to find a conditional jump to this location in
+this function... if you can't find one you can suppose the following thing:
+
+good code
+good code
+check cd
+good jump xx
+bad call
+xx
+good code
+good code
+
+so what could we do now. we could try to find the conditional jmps that jmp
+over the bad calls.. or sometimes only to nop out the calls (or return from
+the calls with a RET as the first instruction). as it is faster to try  the
+RET method we try that one first. let's run the game and????! it works! the
+msgbox isn't displayed anymore and the game get's loaded.
+
+- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --
+
+NOP or RET ?
+°°°°°°°°°°°°
+
+if there is a function that makes something that you don' t want to be done
+you have 2 ways (or maybe more) to get rid of it.
+
+1 - find out where the function was called, go to  that location and simply
+    nop it out (90h)
+
+2 - go to the beginning of the function and change the first command to C3h
+    which is a RET(N). eg. here in F22:
+
+    the original code is:
+
+    * Referenced by a CALL at Addresses:
+    |:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92
+    |
+    :00406B00 81EC00020000            sub esp, 00000200
+
+	you could change it to a:
+
+	:00406B00 C3					  RET
+
+    as you see this is basically the same thing... the commands in the fun-
+	ction aren't executed because you return from the function before anyt-
+	hing can be made.
+
+- - - - - - - - - - - - - - - - [ intermezzo ] - - - - - - - - - - - - - --
+
+you klick onto QUICK CAMPAIGN.. but??? well, it doesn't work :(((
+so what do we do now? first of all we know that it wasn't enough to only n-
+op the call (or what we did - equal to noping it out - set a RET as the fi-
+rst command in the routine) and we know that we have to find the right jum-
+p. and how can we quickly do it?
+
+ * Referenced by a CALL at Addresses:
+    |:00401ADE   , :00401B1A   , :00401B3A   , :00401B72   , :00401B92
+
+maybe what we have to do is something like that what +ORC calls ZENcracking
+we can see that the function we're in is called from 5 locations. so i move
+to the first location -> 00401ade
+
+:00401AD2 85C0                    test eax, eax
+:00401AD4 750D                    jne 00401AE3
+:00401AD6 85FF                    test edi, edi
+:00401AD8 0F84D1000000            je 00401BAF
+:00401ADE E81D500000              call 00406B00   <-- EVIL CALL!! :)
+
+we can see that there are 2 conditional jumps above the 'evil' call. so wh-
+at do we do now? right! we feel where we should jump and that for we try to
+change the first conditional jump (jne) to a inconditional jump (jmp)... as
+the function  is called by 5 adresses  we move to all the 5 adresses and do
+the same thing there - change the 1st conditional jump to a JMP (EBh).
+
+we run the game again aaaand? ye! we don't need the (original) CD anymore!
+
+well, the topic of this article is REMOVING A CD PROTECTION IN 5 MINUTES...
+and for that 5 minutes it is a rather long article but let's have a look at
+the necessary steps again:
+
+                                  FIND THE HOOK
+                           (maybe a MsgBox like here)
+                            /                         \
+                           |                           |
+                   LOOK FOR A JMP THAT           TRY TO NOP (RET)
+                   COULD JUMP OVER THE           THE FUNCTION AND
+                   EVIL CALL!                    TRY IF IT WORKS
+                           |                            |
+                   CHANGE IT AND TRY                    |
+                           |                            |
+                            \                          /
+                           IF IT DOESN'T WORK JUST TRACE
+                            BACK ONE MORE CALL AND TRY
+                               THE SAME THING AGAIN
+
+well, if you try it that way you will most of the time have success i think
+and be  able to crack those common cd protections. other - more beautiful -
+ways would be to trace through the code and see where jumps are executed w-
+hen you're using the orig CD and which ones are executed when there's no v-
+alid CD.  or just trace back from  the HOOK and walk through the source and
+see (or feel?) where the correct way is.
+
+ok, hope you understood what i tried to tell you. :)
+
+now lean back, start the game, download the latest update for F22 Lightning
+do the update.. and you will see that the update brought back the CD prote-
+ction.  now remove the new protection yourself with the same method as that
+one which you used to remove this protection here.
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+                  greets to the moellbrooklyn posse!
+                          greets to my gal
+                               thanks
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+1999 - 2000                                                          (heXc)
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
  

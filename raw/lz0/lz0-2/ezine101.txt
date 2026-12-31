@@ -1,231 +1,137 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f16\froman\fcharset238\fprq2 Times New Roman CE;}{\f17\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f19\froman\fcharset161\fprq2 Times New Roman Greek;}
-{\f20\froman\fcharset162\fprq2 Times New Roman Tur;}{\f21\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f28\fmodern\fcharset238\fprq1 Courier New CE;}{\f29\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f31\fmodern\fcharset161\fprq1 Courier New Greek;}
-{\f32\fmodern\fcharset162\fprq1 Courier New Tur;}{\f33\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
-\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
-\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext0 heading 1;}{\s2\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 2;}{\*\cs10 \additive 
-Default Paragraph Font;}{\s15\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext15 Body Text;}{\*\cs16 \additive \ul\cf2 \sbasedon10 Hyperlink;}{\s17\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext17 Body Text 2;}}{\*\listtable
-{\list\listtemplateid351019606\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-360\li360\jclisttab\tx360 }{\listname ;}\listid1239174138}
-{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}{\*\listoverridetable
-{\listoverride\listid1239174138\listoverridecount0\ls1}{\listoverride\listid1382359558\listoverridecount0\ls2}}{\info{\title Hello there fellow crackers }{\author Preferred Customer}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min44}
-{\revtim\yr2000\mo6\dy28\hr7\min27}{\version3}{\edmins0}{\nofpages5}{\nofwords2415}{\nofchars13771}{\*\company Micron Electronics, Inc.}{\nofcharsws0}{\vern73}}\margl1417\margr1417\margt1417\margb1134 
-\widowctrl\ftnbj\aendnotes\aftnstart0\hyphhotz0\aftnnar\lytprtmet\hyphcaps0\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}
-{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}
-{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9
-\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par tHE ULTIMATE ROUTINE - II
-\par 
-\par 
-\par Hello there fellow crackers ! Considering positive feedback regarding my first tutorial, I have decided to write a second, on a request from a friend who wanted this nice small program to be cracked. He couldn\rquote 
-t crack it after reading my first tutorial, so I assumed it was a slightly different protection scheme to one I had talked abo
-ut in my first tutorial, so I decided to write this tutorial. In this is tutorial, I will show you how to crack a program called - AGNetTools. Reading my first tutorial would help you all }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f 
-"Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  (AGNetTools can be downloaded at }{\cs16\f2\fs16\ul\cf16 http://softseek.com/Utilities/Networking/Internet_Related/D_21001_index.html}{\f2\fs16\cf16\lang1024 )}{\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 
-\par Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab \tab The approach I will be using here will be a little different as you may have noticed, to the other cracking tutorials you might have read (except mine), because I 
-will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{
-\f2\fs16\cf16 
- but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials
- 
-are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so t
-hat you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don\rquote t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par \tab Well, a little about the program we will be cracking - " AGNetTools is a collection of easy-to-use GUI-based tools for testing internet and IP based networks. 
-\par The current list of tools include the following: 
-\par - Ping: 
-\par - Ping Scan: 
-\par -Trace Route: 
-\par - Name Lookup: 
-\par - Name Scan: 
-\par - Port Scan: 
-\par - Service Scan:
-\par - Finger: 
-\par - Who Is: 
-\par - Throughput
-\par In addition to the above tools, AGNetTools features the following 
-\par reports and references: 
-\par - Network/IP Configuration information
-\par - Network Statistics 
-\par - ARP Cache Content
-\par - Internet Port Description: ".
-\par 
-\par \tab What will we be cracking here ? Well, we have a Nag screen at the beginning which lasts for 10 seconds everytime you launch the program (ouch!!), and you have to register the program to get rid of this screen. What we want
- to do is to find the registration code/fool the program into thinking it 'has' the proper registration code. I found the second option much easier, since searching for the actual comparison routine could be quite a headache at times. 
-\par 
-\par }{\f2\fs16\ul\cf16 Contents :
-\par 
-\par }{\f2\fs16\cf16 Well, basically, you\rquote 
-ll learn how to crack by getting deep into the actual routine which is called by many parts of the program many times after and during program launch to see if the serial number entered is correctomondo. If you crack this, you can crack many 
-other programs which implement a similar protection scheme }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par }{\f2\fs16\ul\cf16 
-\par The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
-\par }\pard\plain \s15\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
-\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls2\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls2\adjustright {\f2\fs16\cf16 
-A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at : }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
-ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d00000000000000000000}}}{\fldrslt {
-\cs16\f2\fs16\ul\cf16 http://soundream.esoterica.pt/crack_tools.htm}}}{\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 
-\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
-\par 
-\par }{\b\f2\fs16\cf16 Ok. Lets begin !
-\par }{\f2\fs16\cf16 
-\par Th
-is is a program that you 'cannot' crack using entirely Wdasm, because you cannot understand what goes on unless you actually trace the actual code using SoftIce. However, as you may have noticed, you tried cracking this prog the easy way which did not wor
-k }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 76 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- It works with some other programs where the programmer has not spent much time forming his protection mechanism for the program. I will explain below in detail.
-\par 
-\par You must have already gone to Wdasm, typed in the string 'In
-valid serial number' and found the address where that string is pushed on to the stack. Well, above that you will see a jump which will jump over this evil message, and this jump is a je/jne (cant remember which exactly). If you make it the opposite of wh
-at it already is, i.e. jne/je, then it will jump over the evil 'invalid registration' message and go onto registering your program with the 'fake' registration code you just entered. (Note : Instead of making a \lquote jne\rquote  a \lquote jn\rquote 
- you can even \lquote Nop\rquote  it, but it will not always work, because, what if the program doesn\rquote t jump, and you want it to ? If you \lquote Nop\rquote  it, it will still not jump ! So you can either make the \lquote jn/jne\rquote  a \lquote 
-jne/jn\rquote  or you can put a \lquote Jmp\rquote  instead. Whichever you are confortable with }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  )}{\f2\fs16\cf16 
- So now you're happy, and you use the program, but when you go to help->about in the program, you will see that it is still not registered ! Shit on this programmer !! 
-\par 
-\par Well, all I can tell you now is, that it aint gonna be this easy honey. To put it briefly, once you register through the registration box at startup, the registration code will again be checked after the program begins, therefore still leaving the program
- unregistered ! We have to therefore get to the ultimate routine which checks the program registration, and changing that \lquote jne/je\rquote  is not the ultimate routine since changing it didn\rquote 
-t get rid of all our headaches. There must be something else which does the actual test to see if it is the proper registration code.
-\par 
-\par  What I did here next was to change the routine which checks if the proper registration code was entered when you go to help->about. I changed it, and it was then registered with my false reg. cod
-e. But, it seems that that is not the ultimate routine either ! We have to find the routine, as you may have guessed, which checks the registration code once you double click on the program to open it. I.e. if you have registered the program, the program 
-w
-ill store that code somplace, and check everytime you startup to see if that code is correct. So we have to find this routine which does that, so that when we change this routine, which checks if the program has been registered at the program startup, we 
-would have changed the ultimate registration routine (still we cannot be sure, since different programs may implement different methods to make it harder for the cracker....hrrmmz...thats us!!).Ok this is the way to go about doing that.
-\par 
-\par }{\f2\fs16\ul\cf16 You need SoftIce for the following.
-\par }{\f2\fs16\cf16 
-\par Firstly, let's check out what exactly is happening here.
-\par 
-\par We need to set a breakpoint so that we know where exactly our registration code goes. Let\rquote s think for a second, which API actually does the copying of the registration code from th
-e registration box and places it in a buffer ? Yup, one of the four :                    
-\par \tab \tab \tab \tab 
-\par }\pard \fi720\li2160\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 GetdlgitemtextA <- For 32 bit code
-\par Getdlgitemtext <- For 16 bit code
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 \tab \tab \tab \tab GetwindowtextA <- 32 bit
-\par \tab \tab \tab \tab Getwindowtext  <- 16 bit
-\par 
-\par If you have figured out that this requires 32 bit, then you should put a \lquote bpx getdlgitemtexta\rquote  and \lquote bpx getwindowtexta\rquote  since we don\rquote 
-t know which one is used. Both are used for nearly the same function. If you havent figured out that this requires 32 bit, then you can put all four breakpoints, it doesn\rquote 
-t matter. Whichever is used will cause softice to break. You will see that both Getdlgitemtext and Getdlgitemtexta is used here. Getdlgitemtext (the 16 bit code) is called from within getdlgitemtexta, so putting a breakpoint in Getdlgitemtex
-tA is all that is required. You can remove/disable the rest of the breakpoints by using \lquote bc number\rquote  or \lquote bd number\rquote , where number is the number just before the name of the breakpoint you will see when you type \lquote bl\rquote 
-. Note : You should put the breakpoint after you type in your Name, Company and Serial Number, so that you don\rquote t have any unnecessary breaks.
-\par 
-\par Now, when you click on \lquote ok\rquote  after typing in all these values for the three fields, SoftIce will break on Getwindowtexta. You have to press F11 to go back to
- the calling function. Now remember that code which you came across when you searched for the \lquote invalid serial number\rquote 
- in Wdasm, well that code is not far away. If you just press F10 to trace through the code after you press F11 at the GetWindowtextA, a few F10\rquote s later, you\rquote ll come across the code which jumps over the evil \lquote Invalid Serial No\rquote 
- message. 
-\par 
-\par 015F:00411451\tab RET
-\par 015F:00411452\tab CALL 00401540\tab }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  This call checks if code is correct ! (But could be called from anywhere in t
-he program. I.e. although we see it here, and even if we set a breakpoint on this line, it does not mean SoftIce will break when the program starts because the program does not have to make this line from this address. It could make this call from anywher
-e
- in the program. So to see if this is the call that is made to check if registration number is correct, we have to enter the call and check if that code is used elsewhere by a different call, perhaps at startup, and when we click on help->about ! So the c
-ode used in this call could be what we\rquote re searching for !
-\par }{\f2\fs16\cf16 
-\par 015F:00411458\tab TEST EAX,EAX
-\par 015F:00411459\tab  JNZ 0041146B }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  This is what you changed to JZ remember ? }{\b\f2\fs16\cf16\lang1024 
-So if you had made that change, convert it back to what it was, i.e JNZ, since that change to \lquote JZ\rquote  didn\rquote t get rid of problem. }{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 015F:0041145B\tab PUSH EAX
-\par 015F:0041145C\tab PUSH EAX 
-\par 015F:0041145D\tab PUSH 00455D6C }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  Possible StringData Ref from Data Obj -> \rdblquote Invalid Serial Number!\'94
-\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\f2\fs16\cf16 015F:00411462\tab MOV ECX,ESI
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 015F:00411464\tab CALL 00432663
-\par 015F:00411469\tab POP ESI
-\par 015F:0041146A\tab RET
-\par 
-\par }{\f2\fs16\ul\cf16 So, lets enter that call at 015F:00411452 !
-\par }{\f2\fs16\cf16 
-\par 015F:00401540 \tab CALL 00401130  }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  Hrmmmz\'85interesting. Lets leave it and see what happens below 
-\par }{\f2\fs16\cf16 015F:00401545\tab JMP 004014C0     }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  Lets go for this jump !}{\f2\fs16\cf16 
-\par 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 Ok, when we make the above jump, we end up below :
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par 015F:004014C0   mov ecx, dword ptr [0045A9E8]
-\par 015F:004014C6   sub esp, 00000080
-\par 015F:004014CC  lea eax, dword ptr [esp]
-\par 015F:004014D0   push eax
-\par 015F:004014D1   push ecx
-\par 015F:004014D2   call 00418EB0
-\par 015F:004014D7   add esp, 00000008
-\par 015F:004014DA  test eax, eax
-\par 015F:004014DC  jne 00401529\tab }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  When this is jne as it is now, it jumps to someplace far away, and after that jump there is a \lquote ret
-\rquote  instruction, and it goes back to 015F:00411459 where the test becomes negative and the evil message \lquote Invalid serial\rquote  appears. You can check it ou
-t by using softice and tracing it. You will see what I mean. So we should not make this far jump happen, and we should therefore negate the value of this condition, i.e. make it a \lquote je 00401529\rquote  in softice itself, using the command \lquote 
-A address\rquote  which enables you to alter any code residing at the adress specified. Note : This change is temporary ! (You will know this if you read my first tutorial)
-\par 
-\par }{\f2\fs16\ul\cf16 Let\rquote s continue : (Unless you want to stop here..hehehhahahah)
-\par }{\f2\fs16\cf16 
-\par 015F:004014DE  mov eax, dword ptr [esp+04] }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  Because we changed that jump, all these instructions are executed }{\f2\fs16\cf16\lang1024 
-{\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16 
-\par }{\f2\fs16\cf16 015F:004014E2   cmp eax, 364A3045
-\par 015F:004014E7   jne }{\b\f2\fs16\cf16 004014F5 }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  Another one ! But, think for a se
-cond here. As we can see, the comparison above is quite important, since if the comparison does not give a positive result, it will jump over the code below, and still give you the evil message ! That means this is the most important jump. So we should ag
-ain make the \lquote jne\rquote  into \lquote je\rquote  in softice itself. (Use \lquote A address\rquote 
- for temporary change) Well if you look below, you can see that eax gets the value 00000001, which is what is tested in the code we analyzed at the beginning ! ( \tab 015F:00411458      TEST EAX,EAX
-\par }\pard \fi-1440\li5760\nowidctlpar\widctlpar\adjustright {\b\f2\fs16\cf16 015F:00411459 JNZ 0041146B\tab <-Remember this ? }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16   )
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par 
-\par 015F:004014E9   mov eax, 00000001 }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16  So\'85here we are, we should enable the program to come to this point, which was our ultimate
- goal. And by doing what you did above, you have got to this point ! And more importantly, these few lines of codes discussed here, is what is checked at startup of the program, after the registration information is input, and even at help->about. So chan
-ging what you just changed above means getting rid of all the checks to see if the registration number entered was correct. Pheeeeew. 
-\par 
-\par }{\f2\fs16\cf16 015F:004014EE  add esp, 00000080
-\par 015F:004014F4   ret   }{\b\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\b\f2\fs16\cf16 
- Returns back to our initial code which you had changed before you read this tutorial (i.e. the code you came across after your search in wdasm for \lquote Invalid Serial no\rquote 
-) So what you just altered above should enable anything calling this code to get fooled, since we altered the ultimate code called by many different parts of the Agnet program !!)
-\par }{\f2\fs16\cf16 
-\par Now if you go to the program, and \lquote Help->About\rquote  to see, it will be registered with the fake serial number (actually only one of the digits will be used..you know why ? Analyze the code and you will see) It doesn\rquote 
-t matter. It is registered according to the program. Even if you start the program again, you will see that no registration box appears. It does not exit after 10 minutes as it should if it is unregistered.
-\par \line To make permanent changes, you need a hex editor. Search for the hexadecimal values of the line of code you need to change, and alter it. How ? Well, when you see a \lquote 754B\rquote  for example, you have to change the \lquote 75\rquote  to 
-\lquote 74\rquote  to make the \lquote jne\rquote  a \lquote je\rquote , and vice versa. You have to only change the \lquote 75\rquote  or \lquote 74\rquote 
- since these are the hexadecimal values associated with these conditional jump instructions. Well, as you may have noticed, you will find a hundred or so similar instructions, therefore to make sure you find t
-he proper line when you search in the hex editor, make sure you enter the hex values for more than one line since the probability of more than two similar lines existing in a program is low. So, instead of just entering \lquote 754B\rquote 
- as your search string, enter the previous line and the line after the jne instruction as well (if you have that much space, otherwise enter as much as you can }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
-\f14\fs16}}}{\f2\fs16\cf16   ) Enter for example \lquote 85C0754B8B442404\rquote  which is three lines, one above and one below the jne instruction. You will come across only one part of the program where these three codes are used }{
-\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par Run the program, and you have succeeded in fooling the program and thus cracking it }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par There a
-re other ways to crack this also. You can try to understand the algorithm which calculates the reg.code and make a Keygen for it, or even understand it so that you can figure out what your registration code will be. As simple as that (well, maybe not too 
-simple }{\f2\fs16\cf16\lang1024 ;) )
-\par 
-\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\ul\cf16 
-\par 
-\par ACKNOWLEDGEMENTS
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s17\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons. Thanks Qapla, and others for their tutorials published on the net. Thanks also go out to Haez, Muttkid, and TheCleriC on Undernet Mirc, fo
-r having a look at the tutorial, and for giving their opinion on it ;) 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 COPYRIGHT NOTICE : 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote s me !) does not h
-ave to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
-\par 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 AND AGAIN, WHAT ARE WE DOING ???!!
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if yo
-u do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of 
-g
-aining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to cr
-ack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
-\par 
-\par }{\b\f2\fs16\ul\cf16 
-\par 
-\par CONTACT ME :
-\par 
-\par }{\f2\fs16\cf16 I can be contacted at }{\cs16\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
-\par Or you may see
- me on MIRC in the #Cracking , #Computers or #Virus channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like thi
-s, which includes the \lquote thought\rquote 
- processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
-\par 
-\par - SopheCumen
-\par }{\f2\fs16\cf16\lang1024 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+tHE ULTIMATE ROUTINE - II
+
+Hello there fellow crackers ! Considering positive feedback regarding my first tutorial, I have decided to write a second, on a request from a friend who wanted this nice small program to be cracked. He couldnt crack it after reading my first tutorial, so I assumed it was a slightly different protection scheme to one I had talked about in my first tutorial, so I decided to write this tutorial. In this is tutorial, I will show you how to crack a program called - AGNetTools. Reading my first tutorial would help you all  (AGNetTools can be downloaded at http://softseek.com/Utilities/Networking/Internet_Related/D_21001_index.html)
+
+Introduction :		The approach I will be using here will be a little different as you may have noticed, to the other cracking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code MOV [EBP],00000001 but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, dont be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+	Well, a little about the program we will be cracking - " AGNetTools is a collection of easy-to-use GUI-based tools for testing internet and IP based networks. 
+The current list of tools include the following: 
+- Ping: 
+- Ping Scan: 
+-Trace Route: 
+- Name Lookup: 
+- Name Scan: 
+- Port Scan: 
+- Service Scan:
+- Finger: 
+- Who Is: 
+- Throughput
+In addition to the above tools, AGNetTools features the following 
+reports and references: 
+- Network/IP Configuration information
+- Network Statistics 
+- ARP Cache Content
+- Internet Port Description: ".
+
+	What will we be cracking here ? Well, we have a Nag screen at the beginning which lasts for 10 seconds everytime you launch the program (ouch!!), and you have to register the program to get rid of this screen. What we want to do is to find the registration code/fool the program into thinking it 'has' the proper registration code. I found the second option much easier, since searching for the actual comparison routine could be quite a headache at times. 
+
+Contents :
+
+Well, basically, youll learn how to crack by getting deep into the actual routine which is called by many parts of the program many times after and during program launch to see if the serial number entered is correctomondo. If you crack this, you can crack many other programs which implement a similar protection scheme 
+
+The tools required are     	- 	W32Dasm(8.9 is the version I use)
+-	SoftIce
+-   	A hex editor (Hex WorkShop is good)
+				
+-	A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+
+Get all these at : http://soundream.esoterica.pt/crack_tools.htm
+
+Note 				-  	Basic knowledge in assembly is a must.
+
+Ok. Lets begin !
+
+This is a program that you 'cannot' crack using entirely Wdasm, because you cannot understand what goes on unless you actually trace the actual code using SoftIce. However, as you may have noticed, you tried cracking this prog the easy way which did not work  It works with some other programs where the programmer has not spent much time forming his protection mechanism for the program. I will explain below in detail.
+
+You must have already gone to Wdasm, typed in the string 'Invalid serial number' and found the address where that string is pushed on to the stack. Well, above that you will see a jump which will jump over this evil message, and this jump is a je/jne (cant remember which exactly). If you make it the opposite of what it already is, i.e. jne/je, then it will jump over the evil 'invalid registration' message and go onto registering your program with the 'fake' registration code you just entered. (Note : Instead of making a jne a jn you can even Nop it, but it will not always work, because, what if the program doesnt jump, and you want it to ? If you Nop it, it will still not jump ! So you can either make the jn/jne a jne/jn or you can put a Jmp instead. Whichever you are confortable with  ) So now you're happy, and you use the program, but when you go to help->about in the program, you will see that it is still not registered ! Shit on this programmer !! 
+
+Well, all I can tell you now is, that it aint gonna be this easy honey. To put it briefly, once you register through the registration box at startup, the registration code will again be checked after the program begins, therefore still leaving the program unregistered ! We have to therefore get to the ultimate routine which checks the program registration, and changing that jne/je is not the ultimate routine since changing it didnt get rid of all our headaches. There must be something else which does the actual test to see if it is the proper registration code.
+
+ What I did here next was to change the routine which checks if the proper registration code was entered when you go to help->about. I changed it, and it was then registered with my false reg. code. But, it seems that that is not the ultimate routine either ! We have to find the routine, as you may have guessed, which checks the registration code once you double click on the program to open it. I.e. if you have registered the program, the program will store that code somplace, and check everytime you startup to see if that code is correct. So we have to find this routine which does that, so that when we change this routine, which checks if the program has been registered at the program startup, we would have changed the ultimate registration routine (still we cannot be sure, since different programs may implement different methods to make it harder for the cracker....hrrmmz...thats us!!).Ok this is the way to go about doing that.
+
+You need SoftIce for the following.
+
+Firstly, let's check out what exactly is happening here.
+
+We need to set a breakpoint so that we know where exactly our registration code goes. Lets think for a second, which API actually does the copying of the registration code from the registration box and places it in a buffer ? Yup, one of the four :                    
+				
+GetdlgitemtextA <- For 32 bit code
+Getdlgitemtext <- For 16 bit code
+				GetwindowtextA <- 32 bit
+				Getwindowtext  <- 16 bit
+
+If you have figured out that this requires 32 bit, then you should put a bpx getdlgitemtexta and bpx getwindowtexta since we dont know which one is used. Both are used for nearly the same function. If you havent figured out that this requires 32 bit, then you can put all four breakpoints, it doesnt matter. Whichever is used will cause softice to break. You will see that both Getdlgitemtext and Getdlgitemtexta is used here. Getdlgitemtext (the 16 bit code) is called from within getdlgitemtexta, so putting a breakpoint in GetdlgitemtextA is all that is required. You can remove/disable the rest of the breakpoints by using bc number or bd number, where number is the number just before the name of the breakpoint you will see when you type bl. Note : You should put the breakpoint after you type in your Name, Company and Serial Number, so that you dont have any unnecessary breaks.
+
+Now, when you click on ok after typing in all these values for the three fields, SoftIce will break on Getwindowtexta. You have to press F11 to go back to the calling function. Now remember that code which you came across when you searched for the invalid serial number in Wdasm, well that code is not far away. If you just press F10 to trace through the code after you press F11 at the GetWindowtextA, a few F10s later, youll come across the code which jumps over the evil Invalid Serial No message. 
+
+015F:00411451	RET
+015F:00411452	CALL 00401540	 This call checks if code is correct ! (But could be called from anywhere in the program. I.e. although we see it here, and even if we set a breakpoint on this line, it does not mean SoftIce will break when the program starts because the program does not have to make this line from this address. It could make this call from anywhere in the program. So to see if this is the call that is made to check if registration number is correct, we have to enter the call and check if that code is used elsewhere by a different call, perhaps at startup, and when we click on help->about ! So the code used in this call could be what were searching for !
+
+015F:00411458	TEST EAX,EAX
+015F:00411459	 JNZ 0041146B  This is what you changed to JZ remember ? So if you had made that change, convert it back to what it was, i.e JNZ, since that change to JZ didnt get rid of problem. 
+015F:0041145B	PUSH EAX
+015F:0041145C	PUSH EAX 
+015F:0041145D	PUSH 00455D6C  Possible StringData Ref from Data Obj -> Invalid Serial Number!”
+015F:00411462	MOV ECX,ESI
+015F:00411464	CALL 00432663
+015F:00411469	POP ESI
+015F:0041146A	RET
+
+So, lets enter that call at 015F:00411452 !
+
+015F:00401540 	CALL 00401130   Hrmmmz…interesting. Lets leave it and see what happens below 
+015F:00401545	JMP 004014C0      Lets go for this jump !
+
+Ok, when we make the above jump, we end up below :
+
+015F:004014C0   mov ecx, dword ptr [0045A9E8]
+015F:004014C6   sub esp, 00000080
+015F:004014CC  lea eax, dword ptr [esp]
+015F:004014D0   push eax
+015F:004014D1   push ecx
+015F:004014D2   call 00418EB0
+015F:004014D7   add esp, 00000008
+015F:004014DA  test eax, eax
+015F:004014DC  jne 00401529	 When this is jne as it is now, it jumps to someplace far away, and after that jump there is a ret instruction, and it goes back to 015F:00411459 where the test becomes negative and the evil message Invalid serial appears. You can check it out by using softice and tracing it. You will see what I mean. So we should not make this far jump happen, and we should therefore negate the value of this condition, i.e. make it a je 00401529 in softice itself, using the command A address which enables you to alter any code residing at the adress specified. Note : This change is temporary ! (You will know this if you read my first tutorial)
+
+Lets continue : (Unless you want to stop here..hehehhahahah)
+
+015F:004014DE  mov eax, dword ptr [esp+04]  Because we changed that jump, all these instructions are executed 
+015F:004014E2   cmp eax, 364A3045
+015F:004014E7   jne 004014F5  Another one ! But, think for a second here. As we can see, the comparison above is quite important, since if the comparison does not give a positive result, it will jump over the code below, and still give you the evil message ! That means this is the most important jump. So we should again make the jne into je in softice itself. (Use A address for temporary change) Well if you look below, you can see that eax gets the value 00000001, which is what is tested in the code we analyzed at the beginning ! ( 	015F:00411458      TEST EAX,EAX
+015F:00411459 JNZ 0041146B	<-Remember this ?   )
+
+015F:004014E9   mov eax, 00000001  So…here we are, we should enable the program to come to this point, which was our ultimate goal. And by doing what you did above, you have got to this point ! And more importantly, these few lines of codes discussed here, is what is checked at startup of the program, after the registration information is input, and even at help->about. So changing what you just changed above means getting rid of all the checks to see if the registration number entered was correct. Pheeeeew. 
+
+015F:004014EE  add esp, 00000080
+015F:004014F4   ret    Returns back to our initial code which you had changed before you read this tutorial (i.e. the code you came across after your search in wdasm for Invalid Serial no) So what you just altered above should enable anything calling this code to get fooled, since we altered the ultimate code called by many different parts of the Agnet program !!)
+
+Now if you go to the program, and Help->About to see, it will be registered with the fake serial number (actually only one of the digits will be used..you know why ? Analyze the code and you will see) It doesnt matter. It is registered according to the program. Even if you start the program again, you will see that no registration box appears. It does not exit after 10 minutes as it should if it is unregistered.
+
+To make permanent changes, you need a hex editor. Search for the hexadecimal values of the line of code you need to change, and alter it. How ? Well, when you see a 754B for example, you have to change the 75 to 74 to make the jne a je, and vice versa. You have to only change the 75 or 74 since these are the hexadecimal values associated with these conditional jump instructions. Well, as you may have noticed, you will find a hundred or so similar instructions, therefore to make sure you find the proper line when you search in the hex editor, make sure you enter the hex values for more than one line since the probability of more than two similar lines existing in a program is low. So, instead of just entering 754B as your search string, enter the previous line and the line after the jne instruction as well (if you have that much space, otherwise enter as much as you can   ) Enter for example 85C0754B8B442404 which is three lines, one above and one below the jne instruction. You will come across only one part of the program where these three codes are used 
+
+Run the program, and you have succeeded in fooling the program and thus cracking it 
+
+There are other ways to crack this also. You can try to understand the algorithm which calculates the reg.code and make a Keygen for it, or even understand it so that you can figure out what your registration code will be. As simple as that (well, maybe not too simple ;) )
+
+ACKNOWLEDGEMENTS
+
+Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons. Thanks Qapla, and others for their tutorials published on the net. Thanks also go out to Haez, Muttkid, and TheCleriC on Undernet Mirc, for having a look at the tutorial, and for giving their opinion on it ;) 
+
+COPYRIGHT NOTICE : 
+
+This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey thats me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+
+AND AGAIN, WHAT ARE WE DOING ???!!
+
+Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday :) So we do need the knowledge. So we crack.
+
+CONTACT ME :
+
+I can be contacted at SopheCumen@hotmail.com 
+Or you may see me on MIRC in the #Cracking , #Computers or #Virus channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the thought processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+
+- SopheCumen
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

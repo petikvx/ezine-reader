@@ -1,728 +1,706 @@
-{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset0 Times New Roman;}}
-{\colortbl ;\red192\green192\blue192;}
-\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
-\par
--=-=-=-=-=-=-=-=-\par
-SIMPLE KEY CHECK\par
--=-=-=-=-=-=-=-=-\par
-\par
-How to recognize?\par
-\par
-well, generally u recognize a key check at the fact that a certain key will\par
-be verified :) that means if u choose register  option or something u  will\par
-be asked for one of the following things:\par
-\par
--either  u have  to enter your  name and a key,  the key will be calculated\par
- from the name (in most cases  at least), sometimes  the key  is calculated \par
- from even more entered informations, just check the help or website to fi-\par
- nd out which infos are used for calculating the key :)\par
-\par
--or u have to enter a key calculated by other informations, like in ms-off-\par
- ice products where the sum of digits has to be 7, or just every second nu-\par
- mber  will be  checked, but we shouldn't care about the way how the key is \par
- calculated at the moment. it will be  important  if we are going to code a \par
- keygen (keygen=little prog that calculates the correct key for any name/\par
- company and so on)\par
-\par
-of course  there are other  strabge key checks  from timt to time, some are \par
-right after the  program start,  others will give  u msg-boxes (nag screens \par
-even) which tell u that  the key is wrong and u have to do this and that...\par
-..and it's important as well in what language the program was written (del-\par
-phi, c++, vb...) and so on......\par
-\par
-\par
-what does the code look like?\par
-\par
-thats pretty differnet, thats why i will be only showing some possibilities\par
-but dont fear if u are into that quite for a time u will recognize it some-\par
-how ;) best if i track it down in 'trottel-code'\par
-\par
-lets assume the only protection in a prog is a key check, if ya enter wrong\par
-key a message-box will appear telling u the given key is wrong,  that could\par
-look like in 'trottel-code' somehow like that:\par
-\par
-___________________________________________________________________________\par
-\par
-\par
-good code\par
-good code\par
-good code\par
-call-check if key ok\par
-test eax,eax (or cmp or anything, willche ck what the call returns)\par
-jne WRONG! (or any other conditional jump)\par
-\par
-msg THX for registration\par
-good code\par
-good code\par
-jmp Start regged programm\par
-\par
-WRONG! :\par
-msg WRONG KEY!\par
-bad code\par
-bad code\par
-jmp start un-regged programm\par
-\par
-code\par
-code\par
-code\par
-\par
-little explanation:\par
-we are right in the code of the key  checking routine,  u enter the key and\par
-press ok, and we land right into our code shown above, it starts with norm-\par
-al stuff we dont need to care about that (good code), then a sub-routine is\par
-called (call-check if key ok) which checks if the  entered key is ok, if it\par
-isnt ok the prog will jump to WRONG! (jne WRONG!), u get to the WRONG! sec-\par
-tion, a msg - box will appear telling u that the key is wrong and jumps now\par
-to the place where the prog is executed in shareware mode (jmp start un-re-\par
-gged programm). in case your key is ok then the jne WRONG! wont be executed\par
-and u will get to the place where  the program knows u got a  valid key (of\par
-course its not that easy everytime because many progs use other check-rout-\par
-ines too, which for example check on startup if key is right, or whena cer-\par
-tian  function  is called, like saving, shareware protectionists always got\par
-new ideas ;)\par
-\par
-after that theres only some  code which doesnt  matter and finally the jump\par
-to our regged programm :)\par
-\par
-but hey! it could be the other way around:\par
-___________________________________________________________________________\par
-\par
-\par
-good code\par
-good code\par
-good code\par
-cal-check if key valid\par
-test eax,eax\par
-JE GOOD KEY (or any other conditional jump)\par
-\par
-bad code\par
-bad code\par
-msg-WRONG KEY!\par
-jmp-unregged version\par
-\par
-GOOD KEY:\par
-\par
-good code\par
-good code\par
-msd-THX FOR REGISTERING blabla\par
-good code\par
-good code\par
-jmp-regged version\par
-\par
-explanation:\par
-same as above :), well call checks if key is ok, if  it is it jumps to GOOD\par
-key and the regged version will be executed, else it wont jump and go dire-\par
-ctly to the bad code and execute unregged programm\par
-\par
-___________________________________________________________________________\par
-\par
-there  are, once again :) , often more protections or harder protections in \par
-the programm, but if u are newby check for the easy progs first, u'll learn\par
-a lot and can go on later with the harder progs, just ask if u didn't learn\par
-anything :P\par
-\par
-well now the real interesting part :) how would we defeat such a protection\par
-? or maybe we just bypass this protection? :) lets see\par
-\par
-___________________________________________________________________________\par
-\par
-\par
-how to defeat/bypass that kind of protection?\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-lets look at the important code once again:\par
-\par
-call-check if key ok\par
-test eax, eax\par
-je GOOD KEY\par
-\par
-u know whats up over here :) call-->subroutine checking for code or calcul-\par
-ating the code, test--> checks if eax is 0, if so it jumps to good key  and\par
-we are regged. now what the hell is up with that eax, does it matter if its\par
-0 or something, and why 0??? well the call will return a certain value (of-\par
-ten 0 = true, 1=false, or something alike) so if the call could succesfully \par
-check the key it will return 0 in EAX,  else it will return  something else\par
-:), now the important part is what the jump is going to do :), je will jump\par
-to good key if eax=0 (je can also be jz, that  means jump if  zero while je\par
-means jump if equal, its the same code :))\par
-\par
-now if we enter our fake code the sub-routine(call-check if key ok) wont r-\par
-eturn eax=0 and je wont jump :( what to do? one possibilitie would be to a-\par
-lter the jump, je(=jz) jumps if eax=0, and a jne(=jnz=jump if not zero) wo-\par
-uld jump when eax is not 0, so we could change je(=jz) to jne(=jnz) :)\par
-but we could also make it jump  every time to  GOOD KEY, so we just  change\par
-the conditional je to an unconditional jmp, that is a jump which will be a-\par
-lways executed.\par
-\par
-all we have to do now in changing the code in a hex editor from je(74xx) to\par
-jne(75xx) or jmp(ebxx) so we can register with any key we want :)\par
-other possibilitie would be to change the call itself, we could  make it to\par
-give  always eax=0 back, we would have to look for the return place ( ret )\par
-for that call and put a mov ex,0 right  before that, so eax would be 0  and\par
-the je  could be executed, but we'll have alook on that in a  other time :)\par
-\par
-if the protection is the other way around, so it jumps when the key is wro-\par
-ng we would also have to change the jump (je to jne or jne to je) or we co-\par
-uld just  nop the jump out :) nop= no operation....more down in the example\par
-\par
-___________________________________________________________________________\par
-\par
-there was  a problem with animagic once, there was no way to bypass the key\par
-check, the time limit could be defeated and the prog was regged after that,\par
-well there was still a little hint thats its not regged in a about box som-\par
-ewhere but u could use it without any problems by nw, so thats fine if u c-\par
-rack for yourself and dont want to rls it :)\par
-\par
-anyways there a lotsa other things u could try, more to that later, read h-\par
-aez's (a great +cracker; notice from  translator ;) ) tutorials u will find\par
-another another approach there\par
-\par
-and  there could  be on the restart of the prog (that happens quite often!)\par
-another check, so it's unregged again or nags ya with silly msg-boxes\par
-\par
-___________________________________________________________________________\par
-\par
-pretty  easy  so  far, eh? :) now  the  next step, maybe the most important\par
-(in your life!?)\par
-\par
-hehe, lets have a look\par
-\par
--heXc-\par
-\pard\cf0\lang3079\f1\fs20\par
-\pard\nowidctlpar\cf1\lang1031\f0\fs16 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
- HOW DO I FIND THE RIGHT PLACE???\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-i dunno, go fuck yourself :P nah j/k\par
-it always depends on the prog and on the protection of course :)\par
-the tools are quite important too :)\par
-\par
-what we need is a start :), something we can start to look at, if we look \par
-at that kind of protection we'll recognize that we receive a lot of msg-\par
-boxes, telling us the code is wrong and so on....now thats a good start :)\par
-\par
--=-=-=-=-=-=-\par
---=W32DSM=--\par
--=-=-=-=-=-=-\par
-\par
-start the prog u wanna crack, enter any key and watch the error msg, write\par
-down that message and go to to w32dsm, disassemble the exe and then check \par
-sdr's (string/data references) for that string, if ya find it double click \par
-on it and it will take u to the right code.....\par
-\par
-now double-click again on the string and check if there are other occure-\par
-nces of thet string in the prog somewhere. lets assume we find the string \par
-only once, so where arew e now? please pay attention maybe we are going in\par
-the important part right now ;)  we prolly se something like that:\par
-\par
-\par
-:00433078 8B45F8                  mov eax, dword ptr [ebp-08]\par
-:0043307B 80780239                cmp byte ptr [eax+02], 39\par
-:0043307F 741A                    je 0043309B\par
-:00433081 6A10                    push 00000010\par
-\par
-* Possible StringData Ref from Code Obj ->"BAD KEY"\par
-                                  |\par
-:00433083 B924314300              mov ecx, 00433124\par
-\par
-* Possible StringData Ref from Code Obj ->"REG-Key WRONG, CYA! "\par
-                                  |\par
-:00433088 BA94314300              mov edx, 00433194\par
-:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]\par
-:00433092 8B00                    mov eax, dword ptr [eax]\par
-:00433094 E82767FFFF              call 004297C0\par
-:00433099 EB5A                    jmp 004330F5\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0043307F(C)\par
-|\par
-:0043309B E8A4FDFFFF              call 00432E44\par
-:004330A0 6A01                    push 00000001\par
-___________________________________________________________________________\par
-\par
-lets say we entered a key and we got a msg box which says "REG-Key WRONG, \par
-CYA! " then we'd look for that string in the String/data references and we\par
-would land on the place 00433088 (in that example), we would be right in \par
-the code where the program already knows that we've entered a wrong code, \par
-so we have to avoid that piece code somehow, lets take a look at the trot-\par
-tel code again:\par
-\par
-\par
-call check if key ok\par
-test eax,eax\par
-JE GOOD KEY\par
-\par
-bad code\par
-msg WRONG KEY!\tab\tab <----here we are with w32dsm(00433088)\par
-jmp unregged version\par
-\par
-GOOD KEY:\par
-msg THX FOR REGISTERING\par
-good code\par
-\tab .\tab\par
-\tab .\par
-\tab .\par
-\par
-so we know where we are in the protection routine, but what the protection\par
-looks like exactly, well we dont have a clue about that yet :)\par
-well its often good tomake a little sketch :) that will help to understand\par
-how the code works, but u could also look in the SDR's for good strings \par
-like 'registration key OK' or something alike ;) often that code wont be \par
-far away from the bad code, so just check it out, now if u take a brighter\par
-look at the code again u'll recognize following lines:\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-  |:0043307F(C) (Offsett is something else everytme depending on the prog-\par
-   ramm, of course ;))\par
-\par
-that  tells u that  the code below that  lines is reached through a jump at\par
-43307f, if  u check the jump  out u will find  something like je or jne now\par
-there could be 2 possibilities concerning that jump:\par
-\par
-A: it's a conditional jump to\tab\tab B:the bad code is not between the \tab\tab\tab\tab\tab\tab\tab good code, but only jumps to\tab\tab\tab\tab good code, but right after it:\par
-good code if key is ok, else \par
-it wont jump and just goes on:\par
-\par
- .----------------------.\tab\tab .-----------------------------.\par
- |                      |\tab\tab |                             |\par
- |     Good  Code       |               |      good  code             |\par
- |                      |\tab\tab |                             |\par
- |                      |               .---------------------------- .\par
- .----------------------.\tab\tab .-----------------------------.\par
- .----------------------.\tab\tab |                             |\par
- |                      |\tab\tab |         good  code          |\par
- |      Bad   Code      |\tab\tab |                             |\par
- .----------------------.\tab\tab .-----------------------------.\par
- .----------------------.\tab\tab .-----------------------------.\par
- |                      |\tab\tab |        bad code\tab       |\par
- |                      |\tab\tab |        bad codea            |\par
- |     Good  Code       |      \tab\tab .-----------------------------.\par
- |                      |\par
- .----------------------.\par
-\par
-all we had to do to crack it is to change the jump which decides if the key\par
-is good or wrong, so we had several possibilites again to change the code\par
-(mostly a change to its opposite will be enough ;)\par
-\par
-\par
---=SOFTICE=--\par
-\par
-oh lotsa approaches possible here :) u could set a breakpoint on message-\par
-boxa or dialogboxa, so lets assume the programm gives us a messagebox after\par
-we entered a wrog code, so set a breakpoint on 'messageboxa' (bpx messag-\par
-eboxa), we would land in the same code where we landed with w32dsm, u had\par
-to take a look at the code above and below and check for the jump to alter\par
-(in my opinion that checking is much easier in w32dsm :)\par
-\par
-so:\par
-:00433088 BA94314300              mov edx, 00433194\par
-:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]\par
-:00433092 8B00                    mov eax, dword ptr [eax]\par
-:00433094 E82767FFFF              call 004297C0\par
-:00433099 EB5A                    jmp 004330F5\par
-\par
-with our breakpoint on messageboxa we will land at the line  \par
-:00433094 E82767FFFF              call 004297C0\par
-\par
-, but before that we will have t press f12 first which will take us back in\par
-the main-prog to that line, short explanation, why f12 :) if u set a  brea-\par
-kpoint on a api function sice will break right into that api function, that \par
-means it will break into that dll where the code  for this api function  is\par
-stored (kernel32.dll, user32.dll and  so on), so now  we want to go to  the\par
-programm which called that  api function, we do it  with f12 :) and get  to\par
-our main - prog. now the rest is he same as in w32dsm, look at the sketches\par
-and explanations there :)\par
-\par
-\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
---=ADVANTAGES and DISADVANTAGES=--\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-\par
-advantage of w32dsm is it's pretty clear and u can do  a lot with just some\par
-plain mouse clicks, the nice  arrangement  ;) is cool to,  colors will tell\par
-ya if its a call or a jump or just plain code :) so u wont get lost in that\par
-code :) disadvantage is u cant easily set breakpoints on certain  api  fun-\par
-ctions  and debug like sice, and even worse sometimes w32dsm doesnt work at\par
-all :( so wont get any code to look at\par
-\par
-advantage  of softice  is u can  enter the prog anywhere and anytime, u can\par
-change all while the programm is running\par
-\par
-disadvantage is its's not that clear and it  takes a time to be  able to do\par
-something eitht hat prog, it's kinda tricky to learn the basics :)\par
-\par
-\par
----------------------------------------------------------------------------\par
-\par
-enough theory so farm check other tuts as well, everyone got his own little\par
-trick and will explain that and that in another way  so maybe u will figure\par
-out sometnig much more faster :) and it helps u to cope with other protect-\par
-ions too casue u need more knowledge to defeat them...they are not the same\par
-everytime :)\par
-\par
-so lets practise that sh*t, we'll try with w32dasm\par
-\par
--heXc-\par
-\pard\cf0\lang3079\f1\fs20\par
-\pard\nowidctlpar\cf1\lang1031\f0\fs16 -=-=-=-=-=-=-=-=-=-=-=-=-=-\par
--Practice:Simple key-check-\par
--=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-\par
-Target: Bootscroller V1.91 \par
-protection: simple key check\par
-Music: Garbage 'The world is not enough' (note from translator: the origin-\par
-al author got something else here, but i dont like the music he listens to,\par
-so we take garbage instead, it's much more elite ;) (back note from the ed-\par
-itor, i am the original author.. and imho the translator is not right!  the\par
-former  music, added to this article is much better and elite then  garbage\par
-.. but who listens to a weird newby - cracker from austria ;)\par
-\par
-u know hot the basic functions in w32dsm work and u know what easy key che-\par
-cks look like :) if not read the aboce  stuff once  again and  find tuts on\par
-how to use w32dsm :P\par
-\par
-lets check the prog first, start bootscroller.exe, ok, nothing so far......\par
-you'll see in the  tasklist that there's a prog running, but no icon or any \par
-other sign of that...hmm....cancel that prog with taskmanager, lets  take a\par
-second look at the bootscroller directory, you' ll find a preferencies.exe,\par
-start that :) now we see whats up....on the bottom we see the button 'regi-\par
-ster', so  enter any key  and click the button, a msg-box appears telling u \par
-registration failed, seems its a simple key check, and ther's a msg-box  as\par
-well, shouldn be that hard :) check for any other protections too, like na-\par
-gs  or trial  time, nothing :) great,  now if the prog isn't a visual basic \par
-one we shouldnt have any probs with w32dsm now......\par
-\par
-start w32dsm, disassemble preferencies.exe and wait while disassembling....\par
-lalala..garbage is cool, eh?\par
-\par
-ah done.... look in the SDR's for the text from the messagebox, there it is\par
-'registrierung gescheitert - bitte' , now duoble click  on that and you' ll\par
-land here:\par
-\par
-:00432FE6 BA34314300              mov edx, 00433134\par
-\par
-double click again to see if there are more occurences and u'll find that:\par
-\par
-:00433088 BA94314300              mov edx, 00433194\par
-\par
-and double click again, we are  at the first  occurence, k so we know there\par
-are two possibilites which could call our msg-box, now we need to know whi-\par
-ch is the correct messagebox for us ;)\par
-\par
-start the w32dsm debugger, check the sdr's again, double click on it when u\par
-land on the first occurence press F2 (that will set a breakpoint), then cl-\par
-ick on the sdr's again to come to the second place and set another breakpo-\par
-int with F2.\par
-\par
-now  press F9, that will  start the programm, go to register, enter any key\par
-and u'll be back in w32dsm right here:\par
-\par
-:00433088 BA94314300              mov edx, 00433194\par
-\par
-another  time F9 and the msg-box will appear, now we know where  we have to\par
-look :) (00433088) now quit the program. go to the adress, lets take a look\par
-at that code:\par
-\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0043301D(C)\par
-|\par
-:00433057 8BC7                    mov eax, edi           <- still good code\par
-:00433059 B90D000000              mov ecx, 0000000D\par
-:0043305E 99                      cdq\par
-:0043305F F7F9                    idiv ecx\par
-:00433061 85D2                    test edx, edx\par
-:00433063 751C                    jne 00433081        <- if wrong key, goto\par
-                                                      <- bad code\par
-:00433065 8D55F8                  lea edx, dword ptr [ebp-08]\par
-:00433068 A130674300              mov eax, dword ptr [00436730]\par
-:0043306D 8B8048020000            mov eax, dword ptr [eax+00000248]\par
-:00433073 E82C7EFEFF              call 0041AEA4\par
-:00433078 8B45F8                  mov eax, dword ptr [ebp-08]\par
-:0043307B 80780239                cmp byte ptr [eax+02], 39  <- wtf is that\par
-:0043307F 741A                    je 0043309B         <- if correct key, go\par
-                                                      <- to good code\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:     \par
-|:00433063(C)\par
-|\par
-:00433081 6A10                    push 00000010           <- Start bad code\par
-\par
-* Possible StringData Ref from Code Obj ->"RegRobot Report"\par
-                                  |\par
-:00433083 B924314300              mov ecx, 00433124\par
-\par
-* Possible StringData Ref from Code Obj -> "Registrierung gescheitert-bitte\par
-                                  |\par
-:00433088 BA94314300              mov edx, 00433194            <- thats our\par
-                                                                Breakpoint\par
-:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]\par
-:00433092 8B00                    mov eax, dword ptr [eax]\par
-:00433094 E82767FFFF              call 004297C0\par
-:00433099 EB5A                    jmp 004330F5\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:0043307F(C)\par
-|\par
-:0043309B E8A4FDFFFF              call 00432E44          <- next good code\par
-:004330A0 6A01                    push 00000001\par
-\par
-___________________________________________________________________________\par
-\par
-now with explanation:\par
-\par
-* Possible StringData Ref from Code Obj ->"Registrierung gescheitert - \par
-                                           bitte "\par
-                                  |\par
-:00433088 BA94314300              mov edx, 00433194             <- here we\par
-                                                          are (BreakPoint)\par
-:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]\par
-:00433092 8B00                    mov eax, dword ptr [eax]\par
-:00433094 E82767FFFF              call 004297C0\par
-:00433099 EB5A                    jmp 004330F5\par
-\par
-lets look at that in easy explnantions again:\par
-\par
-good code     how do i know that? :) well i look where the bad code was ca-\par
-lled,  its  just a \tab       good code      few lines  above,  a bit under \par
-the jump to bad code there's another jump  which bad  code      jumps  over \par
-he bad code. good code      how  do  i  know where the bad code stops? well \par
-because the jmp 004330f5 jumps good code     somewhere and the that code is\par
-done. now lets remember the sketch and remember how  we bypass the protect-\par
-ion ;) we need to destroy the jump  to bad code :) and to  be more  safe we\par
-change je 0043309B in unconditional jump (jmp 0043309B).\par
-\par
-now the patching :) make a  copy of the  preferencies.exe  exe and  laod in\par
-hiew, go to the correct offset of the bad jump  (@000032463 in that  case),\par
-now we want to nop that jump out, we need to change to 9090 then,  press F3\par
-and enter 9090 :) and change the second  jump into  jmp, we  will have that\par
-right now:\par
-\par
-:00433063 90                      nop         <- if bad key do nothing\par
-:00433064 90                      nop         <-      ''        ''\par
-\par
-:0043307F 741A                    jmp 0043309B         <- if good key goto\par
-                                                       <- good code\par
-\par
-try it, start the prog, enter any key (digits only) and register, all works\par
-great, restart the prog and its still regged :) great!\par
- \par
-now another little thing, it doesnt matter yet  but we shuold take alook at\par
-that anyways, cause its just too clear ;) whats that:\par
-\par
-:0043307B 80780239                cmp byte ptr [eax+02], 39  <- wtf is that\par
-:0043307F 741A                    je 0043309B           <- if good key goto\par
-                                                           good code\par
-\par
-well eax+02 gets compared with 39, maybe its the sum of digits, lets try :)\par
-first delete bootler.cfg that stores if we  are  regged or not,  lets start\par
-the original preferencies.exe, enter any key where the sum of digits is 39,\par
-for example 99993 and it works, more of that later in the key-ripping sect-\par
-ion :)\par
-\par
-so we are going to the next walkthrough now....that one shouldn't have been\par
-to hard to follow i hope :) anyways up to the next one.\par
-\par
--heXc-\par
-\pard\cf0\lang3079\f1\fs20\par
-\pard\nowidctlpar\cf1\lang1031\f0\fs16 target: powerzip v.4.02\par
-protection: simple key check (hardcoded key)\par
-music: Underworld  Second toughest in the infants (note from translator: \par
-the author choosed something else, but believe me that music is much cooler\par
- :P )\par
-\par
-[Devoted to Gizmo (authors cat) and jackie- (authors brother), while we are\par
-devoting i (the translator) want to devote that to \'e4hm....INES (dont ask:)\par
-\par
-actually thats freeware but u need to register if u are going to use it for\par
-a company, anyway crack it check for the protection first, help/about/...\par
-register/, u have to enter name and key\par
-\par
-start up w32dsm with that thing, lets try with fake key  and write down the\par
-error msg from the msg-box, check the sdr' s in w32dsm for  that  error and\par
-u'll land here:\par
-\par
-\par
-:00412719 E82CDE0000              Call 0042054A\par
-:0041271E 817E6440800601          cmp dword ptr [esi+64], 01068040\par
-:00412725 742F                    je 00412756\par
-:00412727 6A00                    push 00000000\par
-:00412729 6A10                    push 00000010\par
-\par
-* Possible StringData Ref from Data Obj ->"The registration number is \par
-                                           invalid."\par
-                                  |\par
-:0041272B 6814BF4200              push 0042BF14               <- we land \par
-                       here(just one possible place) if reg-key is wrong.\par
-\par
-* Reference To: MFC42.MFC42:NoName0170, Ord:04B0h\par
-                                  |\par
-:00412730 E813E00000              Call 00420748\par
-:00412735 8D4C2404                lea ecx, dword ptr [esp+04]\par
-:00412739 C7442410FFFFFFFF        mov [esp+10], FFFFFFFF\par
-\par
-* Reference To: MFC42.MFC42:NoName0094, Ord:0320h\par
-                                  |\par
-:00412741 E83ADE0000              Call 00420580\par
-:00412746 8B4C2408                mov ecx, dword ptr [esp+08]\par
-:0041274A 64890D00000000          mov dword ptr fs:[00000000], ecx\par
-:00412751 5E                      pop esi\par
-:00412752 83C410                  add esp, 00000010\par
-:00412755 C3                      ret\par
-\par
-\par
-\par
-* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
-|:00412725(C)\par
-|\par
-:00412756 8B4C2404                mov ecx, dword ptr [esp+04]\par
-:0041275A 57                      push edi\par
-\par
-* Reference To: KERNEL32.WritePrivateProfileStringA, Ord:027Fh\par
-                                  |\par
-:0041275B 8B3D301C4300            mov edi, dword ptr [00431C30]\par
-:00412761 51                      push ecx\par
-\par
-* Possible StringData Ref from Data Obj ->"17203264" <--|\par
-                                  |\tab\tab\tab |\par
-:00412762 6808BF4200              push 0042BF08     <- What could that be?\par
-\par
-* Possible StringData Ref from Data Obj ->"RegNum"\par
-                                  |\par
-:00412767 68B8B74200              push 0042B7B8\par
-\par
-* Possible StringData Ref from Data Obj ->"Reg"\par
-                                  |\par
-:0041276C 68B4B74200              push 0042B7B4\par
-:00412771 FFD7                    call edi\par
-:00412773 8B542408                mov edx, dword ptr [esp+08]\par
-:00412777 8B4660                  mov eax, dword ptr [esi+60]\par
-:0041277A 52                      push edx\par
-:0041277B 50                      push eax\par
-\par
-* Possible StringData Ref from Data Obj ->"Name"\par
-                                  |\par
-:0041277C 68ACB74200              push 0042B7AC\par
-\par
-* Possible StringData Ref from Data Obj ->"Reg"\par
-                                  |\par
-:00412781 68B4B74200              push 0042B7B4\par
-:00412786 FFD7                    call edi\par
-:00412788 6A00                    push 00000000\par
-:0041278A 6A40                    push 00000040\par
-\par
-* Possible StringData Ref from Data Obj ->"Thank you for registering Power-\par
-                                            Zip!"\par
-                                  |\par
-:0041278C 68E4BE4200              push 0042BEE4      <- if we reach that\par
-                                             we are 100% reggedregistered!\par
-\par
-* Reference To: MFC42.MFC42:NoName0170, Ord:04B0h\par
-                                  |\par
-:00412791 E8B2DF0000              Call 00420748\par
-\par
-\par
-it's always good  to look a bit  above and down to get a better look at the\par
-code and to better understand the protection\par
-\par
-we'll se that:\par
-\par
-:00412719 E82CDE0000              Call 0042054A\par
-:0041271E 817E6440800601          cmp dword ptr [esi+64], 01068040\par
-:00412725 742F                    je 00412756\par
-:00412727 6A00                    push 00000000\par
-:00412729 6A10                    push 00000010\par
-\par
-* Possible StringData Ref from Data Obj ->"The registration number is inva-\par
-                                            lid."\par
-\par
-:00412731 xxxx               xxxxxx            <- here we know that our key\par
-                                               <- was wrong\par
-\par
-a bit below\par
-\par
-* Possible StringData Ref from Data Obj ->"Thank you for registering Power-\par
-                                           Zip!"\par
-                                  |\par
-:0041278C 68E4BE4200              push 0042BEE4      <- 100% correct key\par
-\par
-\par
-after that jump:\par
-\par
-:00412725 742F                    je 00412756\par
-\par
-jumps over the code which calls the prog if the key is wrong we can  assume\par
-the protection looks like that:\par
-\par
-good code\par
-good code\par
-call-check if key ok or not\par
-je good code\par
-\par
-bad code\par
-bad code\par
-\par
-good code\par
-good code\par
-\par
-so what to do? the je only  jumps if the key is correct, so we could change\par
-that  to a jmp  which always  jumps, no matter if key is wrong or right, so \par
-load the file in hiew and change that je to jmp, start the cracked exe, reg\par
-ister  and it works!  look in the powerzip  directory, there's a file named \par
-powerzip.reg, whats inside? our name and key, cool, so no need to crack the\par
-app actually just give that file out and it works too.\par
-\par
-\par
-something more interesting now, what ws that:\par
-\par
-:00412761 51                      push ecx\par
-* Possible StringData Ref from Data Obj ->"17203264"\par
-    |\par
-:00412762 6808BF4200              push 0042BF08\par
-\par
-delete powerzip.reg, and try to reg again, now use that number( 17203264 ),\par
-doesnt work, hmm ok does fit to any name it seems...nevermind :)\par
-\par
-[note from translator: original author putted some  things like,  shareware \par
-author deserves it and so on, i wont translate  that  since its  not useful \par
-hehe, anyways i included the german original text\par
-\par
-"und naja, da\'df cracken eigentlich total unfair ist, das sollte euch sowieso\par
-klar sein. denn wir zerst\'f6ren die harte arbeit von shareware codern.... das\par
-ist eigentlich sogar ziemlich  arschig. naja,  das einzige,  was man da tun \par
-kann um sich sein gewissen ein wenig zu erleichtern, ist:  eine mail an den\par
-shareware-coder und ihm gleich mal erkl\'e4rt wo er seine protection verbesse-\par
-rn sollte (ABER ACHTUNG! lieber nicht vom eigenen eMail account aus... au\'df-\par
-er  man ist drauf  scharf, bei seinen freunden damit anzugeben, da\'df man von\par
-den COPs erwischt wurde und mama jetzt in den knast mu\'df...."]\par
-\par
-so now up to the  next protection, CD-CHECKS, u should be able to cope with\par
-easy key checks right now, eh?\par
-\par
-what else could u try:\par
-\par
--starcraft the game, protection something like bootscroller, pretty easy\par
- though\par
-\par
--Security Setup V.1.00\par
-\par
--HexWorkshop V.2.00 (registration)\par
-tip: u  wont  find the string in the sdr's, look for it with 'search', u'll \par
-   find the link to it and see a DLG_item Nr xxx, now search for that again\par
-\par
-something general for all msg-boxes etc.:\par
-\par
-start prog with w32dsm debugger, enter key, msg-box with error appears, ba-\par
-ck to w32dsm press F7 and u'll land in the right code :)\par
-\par
-\par
-thats it.....up to the next protection\par
-\par
-note from translator: it was a pleasure for me to translate that text :)\par
-hehe... note from the autor.. thanks haez ;)\par
-\pard\par
-=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\cf0\lang3079\f1\fs20\par
-}
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+-=-=-=-=-=-=-=-=-
+SIMPLE KEY CHECK
+-=-=-=-=-=-=-=-=-
+
+How to recognize?
+
+well, generally u recognize a key check at the fact that a certain key will
+be verified :) that means if u choose register  option or something u  will
+be asked for one of the following things:
+
+-either  u have  to enter your  name and a key,  the key will be calculated
+ from the name (in most cases  at least), sometimes  the key  is calculated 
+ from even more entered informations, just check the help or website to fi-
+ nd out which infos are used for calculating the key :)
+
+-or u have to enter a key calculated by other informations, like in ms-off-
+ ice products where the sum of digits has to be 7, or just every second nu-
+ mber  will be  checked, but we shouldn't care about the way how the key is 
+ calculated at the moment. it will be  important  if we are going to code a 
+ keygen (keygen=little prog that calculates the correct key for any name/
+ company and so on)
+
+of course  there are other  strabge key checks  from timt to time, some are 
+right after the  program start,  others will give  u msg-boxes (nag screens 
+even) which tell u that  the key is wrong and u have to do this and that...
+..and it's important as well in what language the program was written (del-
+phi, c++, vb...) and so on......
+
+what does the code look like?
+
+thats pretty differnet, thats why i will be only showing some possibilities
+but dont fear if u are into that quite for a time u will recognize it some-
+how ;) best if i track it down in 'trottel-code'
+
+lets assume the only protection in a prog is a key check, if ya enter wrong
+key a message-box will appear telling u the given key is wrong,  that could
+look like in 'trottel-code' somehow like that:
+
+___________________________________________________________________________
+
+good code
+good code
+good code
+call-check if key ok
+test eax,eax (or cmp or anything, willche ck what the call returns)
+jne WRONG! (or any other conditional jump)
+
+msg THX for registration
+good code
+good code
+jmp Start regged programm
+
+WRONG! :
+msg WRONG KEY!
+bad code
+bad code
+jmp start un-regged programm
+
+code
+code
+code
+
+little explanation:
+we are right in the code of the key  checking routine,  u enter the key and
+press ok, and we land right into our code shown above, it starts with norm-
+al stuff we dont need to care about that (good code), then a sub-routine is
+called (call-check if key ok) which checks if the  entered key is ok, if it
+isnt ok the prog will jump to WRONG! (jne WRONG!), u get to the WRONG! sec-
+tion, a msg - box will appear telling u that the key is wrong and jumps now
+to the place where the prog is executed in shareware mode (jmp start un-re-
+gged programm). in case your key is ok then the jne WRONG! wont be executed
+and u will get to the place where  the program knows u got a  valid key (of
+course its not that easy everytime because many progs use other check-rout-
+ines too, which for example check on startup if key is right, or whena cer-
+tian  function  is called, like saving, shareware protectionists always got
+new ideas ;)
+
+after that theres only some  code which doesnt  matter and finally the jump
+to our regged programm :)
+
+but hey! it could be the other way around:
+___________________________________________________________________________
+
+good code
+good code
+good code
+cal-check if key valid
+test eax,eax
+JE GOOD KEY (or any other conditional jump)
+
+bad code
+bad code
+msg-WRONG KEY!
+jmp-unregged version
+
+GOOD KEY:
+
+good code
+good code
+msd-THX FOR REGISTERING blabla
+good code
+good code
+jmp-regged version
+
+explanation:
+same as above :), well call checks if key is ok, if  it is it jumps to GOOD
+key and the regged version will be executed, else it wont jump and go dire-
+ctly to the bad code and execute unregged programm
+
+___________________________________________________________________________
+
+there  are, once again :) , often more protections or harder protections in 
+the programm, but if u are newby check for the easy progs first, u'll learn
+a lot and can go on later with the harder progs, just ask if u didn't learn
+anything :P
+
+well now the real interesting part :) how would we defeat such a protection
+? or maybe we just bypass this protection? :) lets see
+
+___________________________________________________________________________
+
+how to defeat/bypass that kind of protection?
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+lets look at the important code once again:
+
+call-check if key ok
+test eax, eax
+je GOOD KEY
+
+u know whats up over here :) call-->subroutine checking for code or calcul-
+ating the code, test--> checks if eax is 0, if so it jumps to good key  and
+we are regged. now what the hell is up with that eax, does it matter if its
+0 or something, and why 0??? well the call will return a certain value (of-
+ten 0 = true, 1=false, or something alike) so if the call could succesfully 
+check the key it will return 0 in EAX,  else it will return  something else
+:), now the important part is what the jump is going to do :), je will jump
+to good key if eax=0 (je can also be jz, that  means jump if  zero while je
+means jump if equal, its the same code :))
+
+now if we enter our fake code the sub-routine(call-check if key ok) wont r-
+eturn eax=0 and je wont jump :( what to do? one possibilitie would be to a-
+lter the jump, je(=jz) jumps if eax=0, and a jne(=jnz=jump if not zero) wo-
+uld jump when eax is not 0, so we could change je(=jz) to jne(=jnz) :)
+but we could also make it jump  every time to  GOOD KEY, so we just  change
+the conditional je to an unconditional jmp, that is a jump which will be a-
+lways executed.
+
+all we have to do now in changing the code in a hex editor from je(74xx) to
+jne(75xx) or jmp(ebxx) so we can register with any key we want :)
+other possibilitie would be to change the call itself, we could  make it to
+give  always eax=0 back, we would have to look for the return place ( ret )
+for that call and put a mov ex,0 right  before that, so eax would be 0  and
+the je  could be executed, but we'll have alook on that in a  other time :)
+
+if the protection is the other way around, so it jumps when the key is wro-
+ng we would also have to change the jump (je to jne or jne to je) or we co-
+uld just  nop the jump out :) nop= no operation....more down in the example
+
+___________________________________________________________________________
+
+there was  a problem with animagic once, there was no way to bypass the key
+check, the time limit could be defeated and the prog was regged after that,
+well there was still a little hint thats its not regged in a about box som-
+ewhere but u could use it without any problems by nw, so thats fine if u c-
+rack for yourself and dont want to rls it :)
+
+anyways there a lotsa other things u could try, more to that later, read h-
+aez's (a great +cracker; notice from  translator ;) ) tutorials u will find
+another another approach there
+
+and  there could  be on the restart of the prog (that happens quite often!)
+another check, so it's unregged again or nags ya with silly msg-boxes
+
+___________________________________________________________________________
+
+pretty  easy  so  far, eh? :) now  the  next step, maybe the most important
+(in your life!?)
+
+hehe, lets have a look
+
+-heXc-
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+ HOW DO I FIND THE RIGHT PLACE???
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+i dunno, go fuck yourself :P nah j/k
+it always depends on the prog and on the protection of course :)
+the tools are quite important too :)
+
+what we need is a start :), something we can start to look at, if we look 
+at that kind of protection we'll recognize that we receive a lot of msg-
+boxes, telling us the code is wrong and so on....now thats a good start :)
+
+-=-=-=-=-=-=-
+--=W32DSM=--
+-=-=-=-=-=-=-
+
+start the prog u wanna crack, enter any key and watch the error msg, write
+down that message and go to to w32dsm, disassemble the exe and then check 
+sdr's (string/data references) for that string, if ya find it double click 
+on it and it will take u to the right code.....
+
+now double-click again on the string and check if there are other occure-
+nces of thet string in the prog somewhere. lets assume we find the string 
+only once, so where arew e now? please pay attention maybe we are going in
+the important part right now ;)  we prolly se something like that:
+
+:00433078 8B45F8                  mov eax, dword ptr [ebp-08]
+:0043307B 80780239                cmp byte ptr [eax+02], 39
+:0043307F 741A                    je 0043309B
+:00433081 6A10                    push 00000010
+
+* Possible StringData Ref from Code Obj ->"BAD KEY"
+                                  |
+:00433083 B924314300              mov ecx, 00433124
+
+* Possible StringData Ref from Code Obj ->"REG-Key WRONG, CYA! "
+                                  |
+:00433088 BA94314300              mov edx, 00433194
+:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]
+:00433092 8B00                    mov eax, dword ptr [eax]
+:00433094 E82767FFFF              call 004297C0
+:00433099 EB5A                    jmp 004330F5
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0043307F(C)
+|
+:0043309B E8A4FDFFFF              call 00432E44
+:004330A0 6A01                    push 00000001
+___________________________________________________________________________
+
+lets say we entered a key and we got a msg box which says "REG-Key WRONG, 
+CYA! " then we'd look for that string in the String/data references and we
+would land on the place 00433088 (in that example), we would be right in 
+the code where the program already knows that we've entered a wrong code, 
+so we have to avoid that piece code somehow, lets take a look at the trot-
+tel code again:
+
+call check if key ok
+test eax,eax
+JE GOOD KEY
+
+bad code
+msg WRONG KEY!		<----here we are with w32dsm(00433088)
+jmp unregged version
+
+GOOD KEY:
+msg THX FOR REGISTERING
+good code
+	.	
+	.
+	.
+
+so we know where we are in the protection routine, but what the protection
+looks like exactly, well we dont have a clue about that yet :)
+well its often good tomake a little sketch :) that will help to understand
+how the code works, but u could also look in the SDR's for good strings 
+like 'registration key OK' or something alike ;) often that code wont be 
+far away from the bad code, so just check it out, now if u take a brighter
+look at the code again u'll recognize following lines:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+  |:0043307F(C) (Offsett is something else everytme depending on the prog-
+   ramm, of course ;))
+
+that  tells u that  the code below that  lines is reached through a jump at
+43307f, if  u check the jump  out u will find  something like je or jne now
+there could be 2 possibilities concerning that jump:
+
+A: it's a conditional jump to		B:the bad code is not between the 							good code, but only jumps to				good code, but right after it:
+good code if key is ok, else 
+it wont jump and just goes on:
+
+ .----------------------.		.-----------------------------.
+ |                      |		|                             |
+ |     Good  Code       |               |      good  code             |
+ |                      |		|                             |
+ |                      |               .---------------------------- .
+ .----------------------.		.-----------------------------.
+ .----------------------.		|                             |
+ |                      |		|         good  code          |
+ |      Bad   Code      |		|                             |
+ .----------------------.		.-----------------------------.
+ .----------------------.		.-----------------------------.
+ |                      |		|        bad code	      |
+ |                      |		|        bad codea            |
+ |     Good  Code       |      		.-----------------------------.
+ |                      |
+ .----------------------.
+
+all we had to do to crack it is to change the jump which decides if the key
+is good or wrong, so we had several possibilites again to change the code
+(mostly a change to its opposite will be enough ;)
+
+--=SOFTICE=--
+
+oh lotsa approaches possible here :) u could set a breakpoint on message-
+boxa or dialogboxa, so lets assume the programm gives us a messagebox after
+we entered a wrog code, so set a breakpoint on 'messageboxa' (bpx messag-
+eboxa), we would land in the same code where we landed with w32dsm, u had
+to take a look at the code above and below and check for the jump to alter
+(in my opinion that checking is much easier in w32dsm :)
+
+so:
+:00433088 BA94314300              mov edx, 00433194
+:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]
+:00433092 8B00                    mov eax, dword ptr [eax]
+:00433094 E82767FFFF              call 004297C0
+:00433099 EB5A                    jmp 004330F5
+
+with our breakpoint on messageboxa we will land at the line  
+:00433094 E82767FFFF              call 004297C0
+
+, but before that we will have t press f12 first which will take us back in
+the main-prog to that line, short explanation, why f12 :) if u set a  brea-
+kpoint on a api function sice will break right into that api function, that 
+means it will break into that dll where the code  for this api function  is
+stored (kernel32.dll, user32.dll and  so on), so now  we want to go to  the
+programm which called that  api function, we do it  with f12 :) and get  to
+our main - prog. now the rest is he same as in w32dsm, look at the sketches
+and explanations there :)
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+--=ADVANTAGES and DISADVANTAGES=--
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+advantage of w32dsm is it's pretty clear and u can do  a lot with just some
+plain mouse clicks, the nice  arrangement  ;) is cool to,  colors will tell
+ya if its a call or a jump or just plain code :) so u wont get lost in that
+code :) disadvantage is u cant easily set breakpoints on certain  api  fun-
+ctions  and debug like sice, and even worse sometimes w32dsm doesnt work at
+all :( so wont get any code to look at
+
+advantage  of softice  is u can  enter the prog anywhere and anytime, u can
+change all while the programm is running
+
+disadvantage is its's not that clear and it  takes a time to be  able to do
+something eitht hat prog, it's kinda tricky to learn the basics :)
+
+---------------------------------------------------------------------------
+
+enough theory so farm check other tuts as well, everyone got his own little
+trick and will explain that and that in another way  so maybe u will figure
+out sometnig much more faster :) and it helps u to cope with other protect-
+ions too casue u need more knowledge to defeat them...they are not the same
+everytime :)
+
+so lets practise that sh*t, we'll try with w32dasm
+
+-heXc-
+
+-=-=-=-=-=-=-=-=-=-=-=-=-=-
+-Practice:Simple key-check-
+-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+Target: Bootscroller V1.91 
+protection: simple key check
+Music: Garbage 'The world is not enough' (note from translator: the origin-
+al author got something else here, but i dont like the music he listens to,
+so we take garbage instead, it's much more elite ;) (back note from the ed-
+itor, i am the original author.. and imho the translator is not right!  the
+former  music, added to this article is much better and elite then  garbage
+.. but who listens to a weird newby - cracker from austria ;)
+
+u know hot the basic functions in w32dsm work and u know what easy key che-
+cks look like :) if not read the aboce  stuff once  again and  find tuts on
+how to use w32dsm :P
+
+lets check the prog first, start bootscroller.exe, ok, nothing so far......
+you'll see in the  tasklist that there's a prog running, but no icon or any 
+other sign of that...hmm....cancel that prog with taskmanager, lets  take a
+second look at the bootscroller directory, you' ll find a preferencies.exe,
+start that :) now we see whats up....on the bottom we see the button 'regi-
+ster', so  enter any key  and click the button, a msg-box appears telling u 
+registration failed, seems its a simple key check, and ther's a msg-box  as
+well, shouldn be that hard :) check for any other protections too, like na-
+gs  or trial  time, nothing :) great,  now if the prog isn't a visual basic 
+one we shouldnt have any probs with w32dsm now......
+
+start w32dsm, disassemble preferencies.exe and wait while disassembling....
+lalala..garbage is cool, eh?
+
+ah done.... look in the SDR's for the text from the messagebox, there it is
+'registrierung gescheitert - bitte' , now duoble click  on that and you' ll
+land here:
+
+:00432FE6 BA34314300              mov edx, 00433134
+
+double click again to see if there are more occurences and u'll find that:
+
+:00433088 BA94314300              mov edx, 00433194
+
+and double click again, we are  at the first  occurence, k so we know there
+are two possibilites which could call our msg-box, now we need to know whi-
+ch is the correct messagebox for us ;)
+
+start the w32dsm debugger, check the sdr's again, double click on it when u
+land on the first occurence press F2 (that will set a breakpoint), then cl-
+ick on the sdr's again to come to the second place and set another breakpo-
+int with F2.
+
+now  press F9, that will  start the programm, go to register, enter any key
+and u'll be back in w32dsm right here:
+
+:00433088 BA94314300              mov edx, 00433194
+
+another  time F9 and the msg-box will appear, now we know where  we have to
+look :) (00433088) now quit the program. go to the adress, lets take a look
+at that code:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0043301D(C)
+|
+:00433057 8BC7                    mov eax, edi           <- still good code
+:00433059 B90D000000              mov ecx, 0000000D
+:0043305E 99                      cdq
+:0043305F F7F9                    idiv ecx
+:00433061 85D2                    test edx, edx
+:00433063 751C                    jne 00433081        <- if wrong key, goto
+                                                      <- bad code
+:00433065 8D55F8                  lea edx, dword ptr [ebp-08]
+:00433068 A130674300              mov eax, dword ptr [00436730]
+:0043306D 8B8048020000            mov eax, dword ptr [eax+00000248]
+:00433073 E82C7EFEFF              call 0041AEA4
+:00433078 8B45F8                  mov eax, dword ptr [ebp-08]
+:0043307B 80780239                cmp byte ptr [eax+02], 39  <- wtf is that
+:0043307F 741A                    je 0043309B         <- if correct key, go
+                                                      <- to good code
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:     
+|:00433063(C)
+|
+:00433081 6A10                    push 00000010           <- Start bad code
+
+* Possible StringData Ref from Code Obj ->"RegRobot Report"
+                                  |
+:00433083 B924314300              mov ecx, 00433124
+
+* Possible StringData Ref from Code Obj -> "Registrierung gescheitert-bitte
+                                  |
+:00433088 BA94314300              mov edx, 00433194            <- thats our
+                                                                Breakpoint
+:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]
+:00433092 8B00                    mov eax, dword ptr [eax]
+:00433094 E82767FFFF              call 004297C0
+:00433099 EB5A                    jmp 004330F5
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0043307F(C)
+|
+:0043309B E8A4FDFFFF              call 00432E44          <- next good code
+:004330A0 6A01                    push 00000001
+
+___________________________________________________________________________
+
+now with explanation:
+
+* Possible StringData Ref from Code Obj ->"Registrierung gescheitert - 
+                                           bitte "
+                                  |
+:00433088 BA94314300              mov edx, 00433194             <- here we
+                                                          are (BreakPoint)
+:0043308D A1C85A4300              mov eax, dword ptr [00435AC8]
+:00433092 8B00                    mov eax, dword ptr [eax]
+:00433094 E82767FFFF              call 004297C0
+:00433099 EB5A                    jmp 004330F5
+
+lets look at that in easy explnantions again:
+
+good code     how do i know that? :) well i look where the bad code was ca-
+lled,  its  just a 	      good code      few lines  above,  a bit under 
+the jump to bad code there's another jump  which bad  code      jumps  over 
+he bad code. good code      how  do  i  know where the bad code stops? well 
+because the jmp 004330f5 jumps good code     somewhere and the that code is
+done. now lets remember the sketch and remember how  we bypass the protect-
+ion ;) we need to destroy the jump  to bad code :) and to  be more  safe we
+change je 0043309B in unconditional jump (jmp 0043309B).
+
+now the patching :) make a  copy of the  preferencies.exe  exe and  laod in
+hiew, go to the correct offset of the bad jump  (@000032463 in that  case),
+now we want to nop that jump out, we need to change to 9090 then,  press F3
+and enter 9090 :) and change the second  jump into  jmp, we  will have that
+right now:
+
+:00433063 90                      nop         <- if bad key do nothing
+:00433064 90                      nop         <-      ''        ''
+
+:0043307F 741A                    jmp 0043309B         <- if good key goto
+                                                       <- good code
+
+try it, start the prog, enter any key (digits only) and register, all works
+great, restart the prog and its still regged :) great!
+ 
+now another little thing, it doesnt matter yet  but we shuold take alook at
+that anyways, cause its just too clear ;) whats that:
+
+:0043307B 80780239                cmp byte ptr [eax+02], 39  <- wtf is that
+:0043307F 741A                    je 0043309B           <- if good key goto
+                                                           good code
+
+well eax+02 gets compared with 39, maybe its the sum of digits, lets try :)
+first delete bootler.cfg that stores if we  are  regged or not,  lets start
+the original preferencies.exe, enter any key where the sum of digits is 39,
+for example 99993 and it works, more of that later in the key-ripping sect-
+ion :)
+
+so we are going to the next walkthrough now....that one shouldn't have been
+to hard to follow i hope :) anyways up to the next one.
+
+-heXc-
+
+target: powerzip v.4.02
+protection: simple key check (hardcoded key)
+music: Underworld  Second toughest in the infants (note from translator: 
+the author choosed something else, but believe me that music is much cooler
+ :P )
+
+[Devoted to Gizmo (authors cat) and jackie- (authors brother), while we are
+devoting i (the translator) want to devote that to ähm....INES (dont ask:)
+
+actually thats freeware but u need to register if u are going to use it for
+a company, anyway crack it check for the protection first, help/about/...
+register/, u have to enter name and key
+
+start up w32dsm with that thing, lets try with fake key  and write down the
+error msg from the msg-box, check the sdr' s in w32dsm for  that  error and
+u'll land here:
+
+:00412719 E82CDE0000              Call 0042054A
+:0041271E 817E6440800601          cmp dword ptr [esi+64], 01068040
+:00412725 742F                    je 00412756
+:00412727 6A00                    push 00000000
+:00412729 6A10                    push 00000010
+
+* Possible StringData Ref from Data Obj ->"The registration number is 
+                                           invalid."
+                                  |
+:0041272B 6814BF4200              push 0042BF14               <- we land 
+                       here(just one possible place) if reg-key is wrong.
+
+* Reference To: MFC42.MFC42:NoName0170, Ord:04B0h
+                                  |
+:00412730 E813E00000              Call 00420748
+:00412735 8D4C2404                lea ecx, dword ptr [esp+04]
+:00412739 C7442410FFFFFFFF        mov [esp+10], FFFFFFFF
+
+* Reference To: MFC42.MFC42:NoName0094, Ord:0320h
+                                  |
+:00412741 E83ADE0000              Call 00420580
+:00412746 8B4C2408                mov ecx, dword ptr [esp+08]
+:0041274A 64890D00000000          mov dword ptr fs:[00000000], ecx
+:00412751 5E                      pop esi
+:00412752 83C410                  add esp, 00000010
+:00412755 C3                      ret
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00412725(C)
+|
+:00412756 8B4C2404                mov ecx, dword ptr [esp+04]
+:0041275A 57                      push edi
+
+* Reference To: KERNEL32.WritePrivateProfileStringA, Ord:027Fh
+                                  |
+:0041275B 8B3D301C4300            mov edi, dword ptr [00431C30]
+:00412761 51                      push ecx
+
+* Possible StringData Ref from Data Obj ->"17203264" <--|
+                                  |			|
+:00412762 6808BF4200              push 0042BF08     <- What could that be?
+
+* Possible StringData Ref from Data Obj ->"RegNum"
+                                  |
+:00412767 68B8B74200              push 0042B7B8
+
+* Possible StringData Ref from Data Obj ->"Reg"
+                                  |
+:0041276C 68B4B74200              push 0042B7B4
+:00412771 FFD7                    call edi
+:00412773 8B542408                mov edx, dword ptr [esp+08]
+:00412777 8B4660                  mov eax, dword ptr [esi+60]
+:0041277A 52                      push edx
+:0041277B 50                      push eax
+
+* Possible StringData Ref from Data Obj ->"Name"
+                                  |
+:0041277C 68ACB74200              push 0042B7AC
+
+* Possible StringData Ref from Data Obj ->"Reg"
+                                  |
+:00412781 68B4B74200              push 0042B7B4
+:00412786 FFD7                    call edi
+:00412788 6A00                    push 00000000
+:0041278A 6A40                    push 00000040
+
+* Possible StringData Ref from Data Obj ->"Thank you for registering Power-
+                                            Zip!"
+                                  |
+:0041278C 68E4BE4200              push 0042BEE4      <- if we reach that
+                                             we are 100% reggedregistered!
+
+* Reference To: MFC42.MFC42:NoName0170, Ord:04B0h
+                                  |
+:00412791 E8B2DF0000              Call 00420748
+
+it's always good  to look a bit  above and down to get a better look at the
+code and to better understand the protection
+
+we'll se that:
+
+:00412719 E82CDE0000              Call 0042054A
+:0041271E 817E6440800601          cmp dword ptr [esi+64], 01068040
+:00412725 742F                    je 00412756
+:00412727 6A00                    push 00000000
+:00412729 6A10                    push 00000010
+
+* Possible StringData Ref from Data Obj ->"The registration number is inva-
+                                            lid."
+
+:00412731 xxxx               xxxxxx            <- here we know that our key
+                                               <- was wrong
+
+a bit below
+
+* Possible StringData Ref from Data Obj ->"Thank you for registering Power-
+                                           Zip!"
+                                  |
+:0041278C 68E4BE4200              push 0042BEE4      <- 100% correct key
+
+after that jump:
+
+:00412725 742F                    je 00412756
+
+jumps over the code which calls the prog if the key is wrong we can  assume
+the protection looks like that:
+
+good code
+good code
+call-check if key ok or not
+je good code
+
+bad code
+bad code
+
+good code
+good code
+
+so what to do? the je only  jumps if the key is correct, so we could change
+that  to a jmp  which always  jumps, no matter if key is wrong or right, so 
+load the file in hiew and change that je to jmp, start the cracked exe, reg
+ister  and it works!  look in the powerzip  directory, there's a file named 
+powerzip.reg, whats inside? our name and key, cool, so no need to crack the
+app actually just give that file out and it works too.
+
+something more interesting now, what ws that:
+
+:00412761 51                      push ecx
+* Possible StringData Ref from Data Obj ->"17203264"
+    |
+:00412762 6808BF4200              push 0042BF08
+
+delete powerzip.reg, and try to reg again, now use that number( 17203264 ),
+doesnt work, hmm ok does fit to any name it seems...nevermind :)
+
+[note from translator: original author putted some  things like,  shareware 
+author deserves it and so on, i wont translate  that  since its  not useful 
+hehe, anyways i included the german original text
+
+"und naja, daß cracken eigentlich total unfair ist, das sollte euch sowieso
+klar sein. denn wir zerstören die harte arbeit von shareware codern.... das
+ist eigentlich sogar ziemlich  arschig. naja,  das einzige,  was man da tun 
+kann um sich sein gewissen ein wenig zu erleichtern, ist:  eine mail an den
+shareware-coder und ihm gleich mal erklärt wo er seine protection verbesse-
+rn sollte (ABER ACHTUNG! lieber nicht vom eigenen eMail account aus... auß-
+er  man ist drauf  scharf, bei seinen freunden damit anzugeben, daß man von
+den COPs erwischt wurde und mama jetzt in den knast muß...."]
+
+so now up to the  next protection, CD-CHECKS, u should be able to cope with
+easy key checks right now, eh?
+
+what else could u try:
+
+-starcraft the game, protection something like bootscroller, pretty easy
+ though
+
+-Security Setup V.1.00
+
+-HexWorkshop V.2.00 (registration)
+tip: u  wont  find the string in the sdr's, look for it with 'search', u'll 
+   find the link to it and see a DLG_item Nr xxx, now search for that again
+
+something general for all msg-boxes etc.:
+
+start prog with w32dsm debugger, enter key, msg-box with error appears, ba-
+ck to w32dsm press F7 and u'll land in the right code :)
+
+thats it.....up to the next protection
+
+note from translator: it was a pleasure for me to translate that text :)
+hehe... note from the autor.. thanks haez ;)
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
  

@@ -1258,8 +1258,51 @@ LZ0_ART = [
     "| |___| | | | |  __/ /_|  __/ |  | |_| |",
     "|_____|_|_| |_|\\___/____\\___|_|   \\___/ ",
 ]
-add_simple_ezine(LZ0, 'lz0', 'lz0', 'LineZer0', LZ0_ART, '1999',
-                 lambda e: f'LineZer0 #{re.sub(r"[^0-9]", "", e.replace("lz0", "")) or e}')
+def lz0_title_from_header(path, fallback):
+    lines = read_text(path).splitlines()[:25]
+    for l in lines:
+        s = re.sub(r'[=\-<>/\\~+*\[\]\xb0\xba\xdf\xfe\xfc\xfa\xb1\xb2\xb3\xdb]+', ' ', l)
+        s = re.sub(r'\s+', ' ', s).strip(' .:;,|_')
+        if not s or len(s) < 4: continue
+        if re.search(r'(linezer0\s+network|crashercrasher|^by\s+|members of linezer0)', s, re.I): continue
+        if re.search(r'[A-Za-z]{3}', s):
+            return s[:85]
+    return fallback
+
+if os.path.isdir(LZ0):
+    for n, iid, yr in ((1, 'lz0-lz01', '1999'), (2, 'lz0-lz02', '1999')):
+        base = os.path.join(LZ0, f'lz0-{n}')
+        if not os.path.isdir(base): continue
+        # parse official TOC from ezine001.txt if present
+        toc = {}
+        p1 = ci_resolve(base, 'ezine001.txt')
+        if p1:
+            for line in read_text(p1).splitlines():
+                m = re.match(r'^\s*(ezine\d{3})\.{2,}\s*(.+?)\s*$', line, re.I)
+                if m: toc[m.group(1).lower()] = m.group(2).strip()
+        files = walk_files(base)
+        txts = sorted((f for f in files if is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: os.path.basename(x).lower())
+        editorial, articles = [], []
+        for fp in txts:
+            bn = os.path.basename(fp)
+            stem = os.path.splitext(bn)[0].lower()
+            mnum = re.fullmatch(r'ezine(\d{3})', stem)
+            if mnum:
+                num = mnum.group(1)
+                raw_t = toc.get(stem) or lz0_title_from_header(fp, bn)
+                title = f'Article #{num} — {raw_t}'
+                it = mk_item(fp, title)
+                if num.startswith('0'): editorial.append(it)
+                else: articles.append(it)
+            else:
+                editorial.append(mk_item(fp, smart_title(fp)))
+        secs = []
+        if editorial: secs.append({'key':'editorial','name':'Editorial','items':editorial})
+        if articles: secs.append({'key':'articles','name':'Articles','items':articles})
+        diz = read_diz(base, '\n'.join(LZ0_ART) + f'\n\n  [ LineZer0 #{n} - {yr} ]')
+        issues.append({'id': iid, 'ezine': 'lz0', 'name': f'LineZer0 #{n}', 'year': yr, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
 
 def simple_banner(name):
     return f"╔══════════════════════════╗\n║  {name:<22s}  ║\n╚══════════════════════════╝"

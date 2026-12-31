@@ -1,446 +1,427 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f17\froman\fcharset238\fprq2 Times New Roman CE;}{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
-\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo7\dy3\hr13\min10}
-{\revtim\yr2000\mo7\dy3\hr13\min10}{\version2}{\edmins0}{\nofpages6}{\nofwords2811}{\nofchars16027}{\*\company  }{\nofcharsws19682}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\viewkind4\viewscale100 
-\fet0\sectd \linex0\headery709\footery709\colsx709\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}
-{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16\cgrid0 
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par 
-\par -=-=-=-=-=-=-=-=-=-=-=-=-
-\par some REVERSE ENGINEERING
-\par -=-=-=-=-=-=-=-=-=-=-=-=-
-\par 
-\par well, i am not absolutely sure if my explanation of the word reverse engine-
-\par ering is absolutely right. if it is not, plz correct me. imo reverse engin-
-\par eering  is to get from a  ready compiled  .exe back to it's source code...
-\par 
-\par well, not a good explaination.. but, have a look at this article, maybe you
-\par know  more after reading it... :) nts will first show you how to get rid of
-\par notepads warning that the file is too big etc. he will show you how to make
-\par notepad to automaticallly open too big files with wordpad. after that i will
-\par show you how to get notepad to stay ALWAYS ON TOP. ok, but let's first go to
-\par nts's part...
-\par 
-\par -stupid heXc-
-\par 
-\par ___________________________________________________________________________
-\par 
-\par ATTENTION: i have the german version of windows.. so i cant show u the text
-\par \tab    from the textbox exactly
-\par 
-\par so, everbody knows the problem with win95 notepad. you want to open a text-
-\par file thats bigger than 32 KB. hmm, an  error message appears  and ask if we
-\par want to open  the file in Word Pad. we can speed  this up with cracking. ;)
-\par how we do this? i will show it in this tutorial:
-\par 
-\par lets check the whole thing. open a textfile thats bigger than 32KB. notepad
-\par screams:
-\par    __________________________________________
-\par    |ERROR____________________________________|
-\par    |The file cant be opened! its too big!    |
-\par    |do u want to open it with wordpad?       |
-\par    |                                         |
-\par    |        *YES*        *NO*                |
-\par    -------------------------------------------
-\par (or something like this) ;)
-\par 
-\par so now we only can press the YES button.. its hard work.. we must  move the
-\par mouse to yes and click with the finger!! its stressy! lets  automate this a 
-\par lil bit!
-\par 
-\par write down this  string! make a  backup from  notepad.exe! disassemble  the 
-\par backup file and search in the string references  for the string! found? 
-\par then click onit! ;) klick oncemore to get  sure that it only is called once
-\par 
-\par F*ck.. its  called more than one time, or  second time etc.. lets try some-
-\par thing  other! we need another method.. lets  think (my brain hurts) ~:]
-\par 
-\par hmm.. i think  i have it.. it was  a common  msgbox.. wasnt  it? lets think
-\par about the api "messageboxA".. with this it's called! try it in Softice!
-\par 
-\par w32dasm has a useful function: -Import Functions-  in the menu! lets do it
-\par the next time! the api is called from  USER32! lets  have a look at USER32!
-\par ahh there is it! (USER32!MessageBoxA)
-\par 
-\par lets have a look at an api reference (only for information!)it looks like
-\par this:
-\par 
-\par int MessageBoxA(
-\par 
-\par     HWND hWnd,          // handle of owner window
-\par     LPCTSTR lpText,     // address of text in message box
-\par     LPCTSTR lpCaption,  // address of title of message box  
-\par     UINT uType          // style of message box
-\par    );
-\par 
-\par so we know what the api looks like!
-\par 
-\par klick on it! you land here:
-\par 
-\par ;_________CODE STARTS______________________________________________________
-\par 
-\par 
-\par * Reference To: USER32.MessageBoxA, Ord:0176h
-\par 
-\par :00402D61 FF1530744000            Call dword ptr [00407430] ;show the msg
-\par :00402D67 83F806                  cmp eax, 00000006         ;pressed yes?
-\par :00402D6A 0F85A9000000            jne 00402E19              ;jmp if not
-\par \tab \tab \tab \tab \tab \tab \tab     ;(so nothing 
-\par \tab \tab \tab \tab \tab \tab \tab     ;pressed!)
-\par 
-\par ;at this  time it ends notepad gives the parameters to wordpad and opens it
-\par 
-\par :00402D70 6804010000              push 00000104
-\par :00402D75 8D85B8FEFFFF            lea eax, dword ptr [ebp+FFFFFEB8]
-\par :00402D7B 50                      push eax
-\par 
-\par * Reference To: USER32.LoadStringA, Ord:0168h
-\par 
-\par :00402D7C 8B1DB0734000            mov ebx, dword ptr [004073B0]
-\par :00402D82 837D1001                cmp dword ptr [ebp+10], 00000001
-\par :00402D86 1BFF                    sbb edi, edi
-\par 
-\par * Possible Reference to String Resource ID=00056: "wordpad.exe"
-\par 
-\par ;______CODE ENDS___________________________________________________________
-\par 
-\par so, the messagebox should not be shown! thats easy.. lets nop the call! 
-\par but below this call it  decides if yes or no is pressed! so we also 
-\par can nop the CMP and the JNE because under these 3 instructions wordpad will
-\par be loaded!
-\par 
-\par write  down the offset and load the file in hiew and edit it! thats all for
-\par this tutorial.. and if u dont  know how to edit a file, plz read an another
-\par tutorial from me!
-\par 
-\par thats all folks!
-\par 
-\par -Nostradmus-
-\par 
-\par 
-\par ___________________________________________________________________________
-\par 
-\par 
-\par i love it, when a window stays always on top, until i resize it or put it to
-\par the taskbar... well, here i will show you how to get notepad to do that..;)
-\par i think you can also make this with any other program you want...
-\par 
-\par to create a window, windows uses an API function. let's have a look at that
-\par API function (CreateWindowEx). My Api Help tells me the following about it:
-\par 
-\par 
-\par The CreateWindowEx  function creates an overlapped, pop-up, or child window 
-\par with an extended style; otherwise, this function is identical to the Creat-
-\par eWindow function.  For more information about creating a window and for full
-\par descriptions of the other parameters of CreateWindowEx, see CreateWindow. 
-\par 
-\par HWND CreateWindowEx(
-\par 
-\par     DWORD  dwExStyle,\tab           // extended window style
-\par     LPCTSTR  lpszClassName,\tab  // address of registered class name
-\par     LPCTSTR  lpszWindowName,\tab // address of window name
-\par     DWORD  dwStyle,\tab        // window style
-\par     int  x,\tab               // horizontal position of window
-\par     int  y,\tab              // vertical position of window
-\par     int  nWidth,\tab     // window width
-\par     int  nHeight,\tab    // window height
-\par     HWND  hwndParent,\tab   // handle of parent or owner window
-\par     HMENU  hmenu,\tab  // handle of menu, or child-window identifier
-\par     HINSTANCE  hinst,\tab // handle of application instance
-\par     LPVOID  lpvParam   // address of window-creation data
-\par    );
-\par 
-\par 
-\par well, let's have a look at the CreateWindow function too:
-\par The  CreateWindow function  creates an overlapped,  pop-up, or child window. 
-\par It specifies the window class, window title, window style, and (optionally)
-\par the  initial  position and  size of the window. The function also specifies 
-\par the window's parent or owner, if any, and the window's menu.
-\par 
-\par HWND CreateWindow(
-\par 
-\par     LPCTSTR  lpszClassName,\tab   // address of registered class name
-\par     LPCTSTR  lpszWindowName,\tab  // address of window name
-\par     DWORD  dwStyle,\tab         // window style
-\par     int  x,\tab                // horizontal position of window
-\par     int  y,\tab               // vertical position of window
-\par     int  nWidth,\tab      // window width
-\par     int  nHeight,\tab     // window height
-\par     HWND  hwndParent,\tab    // handle of parent or owner window
-\par     HMENU  hmenu,\tab   // handle of menu or child-window identifier
-\par     HANDLE  hinst,\tab  // handle of application instance
-\par     LPVOID  lpvParam \tab // address of window-creation data
-\par    );
-\par 
-\par Ok, if we aren't sure about what API is used by notepad.exe we can set a BP
-\par on both API functions using SICE, and just check out, which one is used to
-\par create notepad's window.. let's do that. ok, the used API is CreateWindowEx.
-\par ok, now have a look at the description. for us could be interesting:
-\par 
-\par DWORD  dwExStyle,\tab           // extended window style  and
-\par DWORD  dwStyle,\tab                  // window style.
-\par 
-\par let's have a look in the API help again and let's see what extended styles
-\par we could get:
-\par 
-\par Style\tab Description
-\par WS_EX_ACCEPTFILES\tab Specifies that a window created with this style ac-
-\par                         cepts drag-drop files. 
-\par WS_EX_DLGMODALFRAME\tab Creates  a window  with a double border. Unlike the 
-\par                         WS_DLGFRAME  style, an application can also specify 
-\par                         the WS_CAPTION  style to create a title bar for the 
-\par                         window.
-\par WS_EX_NOPARENTNOTIFY\tab Specifies that a child window created with this st-
-\par                         yle will  not  send the  WM_PARENTNOTIFY message to 
-\par                         its parent window when either created or destroyed.
-\par WS_EX_TOPMOST\tab         Specifies that a window created with this style sh-
-\par                         ould be placed above all non-topmost windows and s-
-\par                         tay above them even when the window is deactivated.
-\par 
-\par ok, and now a look for the common styles:
-\par 
-\par The following window styles can be specified in the dwStyle parameter: 
-\par 
-\par Style\tab Meaning
-\par WS_BORDER\tab Creates a window that has a thin-line border.
-\par WS_CAPTION\tab Creates a window that has a title bar (includes the WS_BOR-
-\par                 DER style).
-\par WS_CHILD\tab Creates a child window.  This style cannot be used with the 
-\par                 WS_POPUP style.
-\par WS_CHILDWINDOW\tab Same as the WS_CHILD style.
-\par WS_CLIPCHILDREN\tab Excludes  the area  occupied by  child windows when drawing 
-\par                 occurs  within the  parent window.  This style is used when 
-\par                 creating the parent window.
-\par WS_CLIPSIBLINGS\tab Clips child windows relative to each other; that is, when a
-\par                 particular child window receives a WM_PAINT message, the WS
-\par                 _CLIPSIBLINGS style clips all other overlapping child wind-
-\par                 ows out of the region of the child window to be updated. If
-\par                 WS_CLIPSIBLINGS is not specified and child windows overlap,
-\par                 it  is possible,  when  drawing within the client area of a 
-\par                 child window, to draw within the client area of a neighbor-
-\par                 ing child window.
-\par WS_DISABLED\tab Creates a window that is initially disabled. A disabled wi-
-\par                 ndow cannot receive input from the user.
-\par WS_DLGFRAME\tab Creates a window that has a border of a style typically us-
-\par                 ed with dialog boxes. A  window with this style cannot have 
-\par                 a title bar.
-\par WS_GROUP\tab Specifies the first control of a group of controls. The us-
-\par                 er can  change the  keyboard focus from  one control in the 
-\par                 group to the next by using the direction keys. All controls
-\par                 defined with the WS_GROUP style after the first control be-
-\par                 long to  the same group. The next control with the WS_GROUP 
-\par                 style ends the group and starts the next group.
-\par WS_HSCROLL\tab Creates a window that has a horizontal scroll bar.
-\par WS_MAXIMIZE\tab Creates a window that is initially maximized.
-\par WS_MAXIMIZEBOX\tab Creates a window that has a Maximize button.
-\par WS_MINIMIZE\tab Creates a window that is initially minimized.
-\par WS_MINIMIZEBOX\tab Creates a window that has a Minimize button.
-\par WS_OVERLAPPED\tab Creates  an  overlapped  window. An overlapped window has a 
-\par                 title bar and a border.
-\par WS_OVERLAPPEDWINDOW\tab Creates an overlapped window with the WS_OVERLAPPED,
-\par                 WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and
-\par                 WS_MAXIMIZEBOX styles.
-\par WS_POPUP\tab Creates a pop-up window. This style cannot be used with the
-\par                 WS_CHILD style.
-\par WS_POPUPWINDOW\tab Creates a pop-up window with WS_BORDER, WS_POPUP, and WS_SY
-\par                 SMENU styles. The WS_CAPTION and WS_POPUPWINDOW styles must
-\par                 be combined to make the System menu visible.
-\par WS_SYSMENU\tab Creates  a  window  that has a System-menu box in its title 
-\par                 bar. The WS_CAPTION style must also be specified.
-\par WS_TABSTOP\tab Specifies a control that can receive the keyboard focus wh-
-\par                 en the user presses the TAB key. Pressing the TAB key chan-
-\par                 ges the keyboard focus to the next control with the WS_TAB-
-\par                 STOP style.
-\par WS_THICKFRAME\tab Creates a window that has a sizing border.
-\par WS_VISIBLE\tab Creates a window that is initially visible.
-\par WS_VSCROLL\tab Creates a window that has a vertical scroll bar.
-\par 
-\par lefz.. quite  a lot of different styles. the only one that i was interested
-\par in was the one, that let's the window always stay on top. here' s how i did
-\par it.. (i found it per accident ;). 
-\par 
-\par the style i wanted to have was:
-\par 
-\par WS_EX_TOPMOST\tab         Specifies that a window created with this style sh-
-\par                         ould be placed above all non-topmost windows and s-
-\par                         tay above them even when the window is deactivated.
-\par 
-\par it is located in the styles of DWORD  dwExStyle. ok.. now where can we find
-\par that one? again a look at the API:
-\par 
-\par HWND CreateWindowEx(
-\par 
-\par     DWORD  dwExStyle,\tab           // extended window style
-\par     LPCTSTR  lpszClassName,\tab  // address of registered class name
-\par     LPCTSTR  lpszWindowName,\tab // address of window name
-\par     DWORD  dwStyle,\tab        // window style
-\par     int  x,\tab               // horizontal position of window
-\par     int  y,\tab              // vertical position of window
-\par     int  nWidth,\tab     // window width
-\par     int  nHeight,\tab    // window height
-\par     HWND  hwndParent,\tab   // handle of parent or owner window
-\par     HMENU  hmenu,\tab  // handle of menu, or child-window identifier
-\par     HINSTANCE  hinst,\tab // handle of application instance
-\par     LPVOID  lpvParam   // address of window-creation data
-\par    );
-\par 
-\par we see that dwExStyle is the first parameter.  what does that  mean for us?
-\par yep, it is the last one that is PUSHed before the CALL to the API function.
-\par the whole API function looks like that:
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:004026E7(C)
-\par |
-\par 
-\par :00402709 6A00                    push 00000000
-\par :0040270B 56                      push esi
-\par :0040270C 6A00                    push 00000000
-\par :0040270E 6A00                    push 00000000
-\par :00402710 6A00                    push 00000000
-\par :00402712 6800000080              push 80000000
-\par :00402717 6A00                    push 00000000
-\par 
-\par * Reference To: USER32.CreateWindowExA, Ord:0050h
-\par                                   |
-\par :00402719 8B3DC4734000            mov edi, dword ptr [004073C4]
-\par :0040271F 6800000080              push 80000000
-\par :00402724 680000CF00              push 00CF0000
-\par :00402729 6888614000              push 00406188
-\par 
-\par * Possible StringData Ref from Data Obj ->"Notepad"
-\par                                   |
-\par :0040272E 6820604000              push 00406020
-\par :00402733 6A00                    push 00000000
-\par :00402735 FFD7                    call edi
-\par 
-\par how do i know that this is the CreateWindowEx function. ;) first of all be-
-\par cause of the Reference to it. Now, what do all that  pushes do? the  pushes
-\par push the information for the CreateWindowEx  function to the stack.  But in 
-\par the Upside Down Order. that means..
-\par 
-\par :00402733 6A00                    push 00000000
-\par pushes the info for  DWORD  dwExStyle
-\par 
-\par :0040272E 6820604000              push 00406020
-\par pushes      LPCTSTR  lpszClassName
-\par 
-\par and so on and so on.. do you understand what i mean? as i only need the st-
-\par uff from dwExStyle, i focus  on the last  push before the CALL to the api..
-\par that's this one: 
-\par 
-\par :00402733 6A00                    push 00000000
-\par 
-\par ok... but we can't push any words now. all we can push is heXadecimal code.
-\par so, but which heXadecimal code stands for 'WS_EX_TOPMOST'??? well, that is
-\par the tricky part ;). just try it out yourself.
-\par 
-\par break  on the createwindowexa  function, using SICE. go back to notepad F12
-\par and write down the address of the push. then load a copy of notepad.exe in-
-\par to hiew and change the push. i tried a lot, till i found the WS_EX_TOPMOST.
-\par it  was 0F. why  that? i don't know... just try it out.. 
-\par 
-\par :00402733 6A0F                    push 0F
-\par 
-\par if you know of  any documentation of  that pushes.. plz let me know ;). ok.. 
-\par hope you understood  that little  reversing lesson.. if not.. contact me on 
-\par #Lz0 on efnet or undernet. thanks a lot and 1000 greets to my bro nTs. btw.
-\par try to push FF. that's what i call camouflaged notepad ;))
-\par 
-\par -heXc-
-\par 
-\par 
-\par }{\f2\fs16\cf16\cgrid0 .how to reverse startclean to give us the real serial in a messagebox.
-\par 
-\par What we need: -a lil brain
-\par \tab \tab       -softice, maybe w32dasm, hiew
-\par \tab \tab       -pen & paper
-\par 
-\par                      -This Tutorial is For Beginners-
-\par 
-\par 
-\par TARGET: startclean 1.2
-\par }{\f29\fs16\cf16\cgrid0 AUTOR:  NoStrAdAmuS <Lz\'d8NT>
-\par }{\f2\fs16\cf16\cgrid0 
-\par startclean is a lil programm that can crack everybody. it's very easy.  but
-\par lets do something other with it.. start startclean. a window pops up with a 
-\par button to register. i decidet to klick this button ;)  oh a dialog to enter
-\par some things.good lets crack! at first when we enter a false serial a msgbox 
-\par appears with "incorrect code".good place to start!we can use this msgbox to
-\par show the real serial.this programm is very easy to reverse!becouse you find
-\par the registration key very quick and the register or address where it stores 
-\par will not change.so the only thing we must do is to change the address where 
-\par the msgbox will push the "incorrect code".thats all.at first we set a break
-\par point on getdlgitemtexta! type in any name and any fake serial and press ok
-\par then one time F5 and then F11. normally we are here: (now we wont sniff out 
-\par the serial number  or change some flags to register. we want to  this place
-\par where a messagebox will be shown.!
-\par 
-\par 0137:004011C7\tab PUSH\tab 406030\tab \tab \tab ;nothing in  here for now!!
-\par 0137:004011CC\tab PUSH\tab 406130\tab \tab \tab ;d 406130 - our name
-\par 0137:004011D1\tab CALL\tab 401280\tab \tab \tab ;call for regcalculation
-\par 0137:004011D6\tab LEA\tab EAX,[ESP+18]\tab \tab ;false key to eax(d eax)
-\par 0137:004011DA\tab ADD\tab ESP,08\tab \tab \tab ;restore the stack
-\par 0137:004011DD\tab PUSH\tab EAX\tab \tab \tab ;our key on the stack\tab 
-\par 0137:004011DE\tab PUSH\tab 406030\tab \tab \tab ;the right key, write down  
-\par \tab \tab \tab \tab \tab \tab ;the address.. its good!
-\par 0137:004011E3\tab CALL\tab [KERNEL32!lstrcmp]\tab ;APIfunction STRING Compare
-\par 0137:004011E9\tab TEST\tab EAX,EAX\tab \tab \tab ;gives eax 0 or 1
-\par 0137:004011EB\tab JNZ\tab 401271\tab ---|\tab \tab ;if not 0 goto bad cracker
-\par                                    |
-\par        some good code\tab            |
-\par                                    |
-\par 0137:00401271\tab XOR\tab EAX,EAX <--|\tab  \tab ;set eax to zero
-\par 0137:00401273\tab POP \tab EDI\tab \tab \tab ;edi from stack
-\par 0137:00401274\tab POP \tab ESI\tab \tab \tab ;esi from stack
-\par 0137:00401275\tab ADD\tab ESP,0000020C\tab \tab ;restore something (stack)
-\par 0137:0040127B\tab RET\tab -----------|\tab    \tab ;ret
-\par                                    |
-\par        some normal code            |
-\par                                    |
-\par 0137:0040279E\tab ADD\tab ESP,04  <--|\tab \tab ;again restore
-\par 0137:004027A1\tab TEST\tab EAX,EAX\tab \tab \tab ;again eax test
-\par 0137:004027A3\tab JZ\tab 004027C1 --|\tab \tab ;is it 0,  yes:  jmp to bad
-\par                                    |
-\par        some good code              |
-\par                                    |
-\par 0137:004027C1\tab PUSH\tab 00  <------|
-\par 0137:004027C3\tab PUSH\tab 00
-\par 0137:004027C5\tab PUSH\tab 004063AC\tab \tab ;d 4063AC, Incorrect code
-\par \tab \tab \tab \tab \tab \tab ;string.  we have to change 
-\par \tab \tab \tab \tab \tab \tab ;it to the serial address
-\par 0137:004027CA\tab PUSH\tab ESI\tab \tab \tab 
-\par 0137:004027CB\tab CALL\tab [USER32!MessageBoxA]\tab ;CAll API MEssageboxa
-\par 
-\par so you see that the address  406030 will never change  in this code. so you
-\par only have to change at 004027C5 the PUSH 004063AC  into PUSH 00406030.. and
-\par it will work . but how we can do this.?
-\par 
-\par You can  dissasemble  the programm with w32dasm  and goto  the  string refs 
-\par and look for  this code part, so you will get  the offset and only  have to 
-\par change it. but what would you do if it dont show you the string?
-\par 
-\par you have to go to this code part with w32dasm and write down the hexcode of 
-\par this part.  take the  above 2  commands and the  main command and maybe the
-\par command under the main. its:
-\par 
-\par \tab 6A00 6A00 68AC634000 56
-\par          |     |       |      |
-\par      push 00  push 00  |   push esi
-\par \tab           push 004063AC
-\par 
-\par ok.  load the file in hiew press F4  and take HEX. then press F7 and search
-\par in !HEX! for the string. if you find it press F4 again and take decode mode
-\par now you are at this part and only have to change this  bytes. its easy!isnt
-\par it? but this is the easiest programm i think  to reverse! but try it out at
-\par other progis! learn! thats  all for now.!  thnx for reading  my tutorial. i
-\par hope you have learned something from it!
-\par 
-\par }{\f29\fs16\cf16\cgrid0 NoStrAdAmuS <Lz\'d8NT> [cD] '99
-\par }{\f2\fs16\cf16\cgrid0 
-\par }{\f2\fs16\cf16\lang3079\cgrid0 =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\f2\fs16\cf16\cgrid0 
-\par }}
+
+-=-=-=-=-=-=-=-=-=-=-=-=-
+some REVERSE ENGINEERING
+-=-=-=-=-=-=-=-=-=-=-=-=-
+
+well, i am not absolutely sure if my explanation of the word reverse engine-
+ering is absolutely right. if it is not, plz correct me. imo reverse engin-
+eering  is to get from a  ready compiled  .exe back to it's source code...
+
+well, not a good explaination.. but, have a look at this article, maybe you
+know  more after reading it... :) nts will first show you how to get rid of
+notepads warning that the file is too big etc. he will show you how to make
+notepad to automaticallly open too big files with wordpad. after that i will
+show you how to get notepad to stay ALWAYS ON TOP. ok, but let's first go to
+nts's part...
+
+-stupid heXc-
+
+___________________________________________________________________________
+
+ATTENTION: i have the german version of windows.. so i cant show u the text
+	   from the textbox exactly
+
+so, everbody knows the problem with win95 notepad. you want to open a text-
+file thats bigger than 32 KB. hmm, an  error message appears  and ask if we
+want to open  the file in Word Pad. we can speed  this up with cracking. ;)
+how we do this? i will show it in this tutorial:
+
+lets check the whole thing. open a textfile thats bigger than 32KB. notepad
+screams:
+   __________________________________________
+   |ERROR____________________________________|
+   |The file cant be opened! its too big!    |
+   |do u want to open it with wordpad?       |
+   |                                         |
+   |        *YES*        *NO*                |
+   -------------------------------------------
+(or something like this) ;)
+
+so now we only can press the YES button.. its hard work.. we must  move the
+mouse to yes and click with the finger!! its stressy! lets  automate this a 
+lil bit!
+
+write down this  string! make a  backup from  notepad.exe! disassemble  the 
+backup file and search in the string references  for the string! found? 
+then click onit! ;) klick oncemore to get  sure that it only is called once
+
+F*ck.. its  called more than one time, or  second time etc.. lets try some-
+thing  other! we need another method.. lets  think (my brain hurts) ~:]
+
+hmm.. i think  i have it.. it was  a common  msgbox.. wasnt  it? lets think
+about the api "messageboxA".. with this it's called! try it in Softice!
+
+w32dasm has a useful function: -Import Functions-  in the menu! lets do it
+the next time! the api is called from  USER32! lets  have a look at USER32!
+ahh there is it! (USER32!MessageBoxA)
+
+lets have a look at an api reference (only for information!)it looks like
+this:
+
+int MessageBoxA(
+
+    HWND hWnd,          // handle of owner window
+    LPCTSTR lpText,     // address of text in message box
+    LPCTSTR lpCaption,  // address of title of message box  
+    UINT uType          // style of message box
+   );
+
+so we know what the api looks like!
+
+klick on it! you land here:
+
+;_________CODE STARTS______________________________________________________
+
+* Reference To: USER32.MessageBoxA, Ord:0176h
+
+:00402D61 FF1530744000            Call dword ptr [00407430] ;show the msg
+:00402D67 83F806                  cmp eax, 00000006         ;pressed yes?
+:00402D6A 0F85A9000000            jne 00402E19              ;jmp if not
+							    ;(so nothing 
+							    ;pressed!)
+
+;at this  time it ends notepad gives the parameters to wordpad and opens it
+
+:00402D70 6804010000              push 00000104
+:00402D75 8D85B8FEFFFF            lea eax, dword ptr [ebp+FFFFFEB8]
+:00402D7B 50                      push eax
+
+* Reference To: USER32.LoadStringA, Ord:0168h
+
+:00402D7C 8B1DB0734000            mov ebx, dword ptr [004073B0]
+:00402D82 837D1001                cmp dword ptr [ebp+10], 00000001
+:00402D86 1BFF                    sbb edi, edi
+
+* Possible Reference to String Resource ID=00056: "wordpad.exe"
+
+;______CODE ENDS___________________________________________________________
+
+so, the messagebox should not be shown! thats easy.. lets nop the call! 
+but below this call it  decides if yes or no is pressed! so we also 
+can nop the CMP and the JNE because under these 3 instructions wordpad will
+be loaded!
+
+write  down the offset and load the file in hiew and edit it! thats all for
+this tutorial.. and if u dont  know how to edit a file, plz read an another
+tutorial from me!
+
+thats all folks!
+
+-Nostradmus-
+
+___________________________________________________________________________
+
+i love it, when a window stays always on top, until i resize it or put it to
+the taskbar... well, here i will show you how to get notepad to do that..;)
+i think you can also make this with any other program you want...
+
+to create a window, windows uses an API function. let's have a look at that
+API function (CreateWindowEx). My Api Help tells me the following about it:
+
+The CreateWindowEx  function creates an overlapped, pop-up, or child window 
+with an extended style; otherwise, this function is identical to the Creat-
+eWindow function.  For more information about creating a window and for full
+descriptions of the other parameters of CreateWindowEx, see CreateWindow. 
+
+HWND CreateWindowEx(
+
+    DWORD  dwExStyle,	          // extended window style
+    LPCTSTR  lpszClassName,	 // address of registered class name
+    LPCTSTR  lpszWindowName,	// address of window name
+    DWORD  dwStyle,	       // window style
+    int  x,	              // horizontal position of window
+    int  y,	             // vertical position of window
+    int  nWidth,	    // window width
+    int  nHeight,	   // window height
+    HWND  hwndParent,	  // handle of parent or owner window
+    HMENU  hmenu,	 // handle of menu, or child-window identifier
+    HINSTANCE  hinst,	// handle of application instance
+    LPVOID  lpvParam   // address of window-creation data
+   );
+
+well, let's have a look at the CreateWindow function too:
+The  CreateWindow function  creates an overlapped,  pop-up, or child window. 
+It specifies the window class, window title, window style, and (optionally)
+the  initial  position and  size of the window. The function also specifies 
+the window's parent or owner, if any, and the window's menu.
+
+HWND CreateWindow(
+
+    LPCTSTR  lpszClassName,	  // address of registered class name
+    LPCTSTR  lpszWindowName,	 // address of window name
+    DWORD  dwStyle,	        // window style
+    int  x,	               // horizontal position of window
+    int  y,	              // vertical position of window
+    int  nWidth,	     // window width
+    int  nHeight,	    // window height
+    HWND  hwndParent,	   // handle of parent or owner window
+    HMENU  hmenu,	  // handle of menu or child-window identifier
+    HANDLE  hinst,	 // handle of application instance
+    LPVOID  lpvParam 	// address of window-creation data
+   );
+
+Ok, if we aren't sure about what API is used by notepad.exe we can set a BP
+on both API functions using SICE, and just check out, which one is used to
+create notepad's window.. let's do that. ok, the used API is CreateWindowEx.
+ok, now have a look at the description. for us could be interesting:
+
+DWORD  dwExStyle,	          // extended window style  and
+DWORD  dwStyle,	                 // window style.
+
+let's have a look in the API help again and let's see what extended styles
+we could get:
+
+Style	Description
+WS_EX_ACCEPTFILES	Specifies that a window created with this style ac-
+                        cepts drag-drop files. 
+WS_EX_DLGMODALFRAME	Creates  a window  with a double border. Unlike the 
+                        WS_DLGFRAME  style, an application can also specify 
+                        the WS_CAPTION  style to create a title bar for the 
+                        window.
+WS_EX_NOPARENTNOTIFY	Specifies that a child window created with this st-
+                        yle will  not  send the  WM_PARENTNOTIFY message to 
+                        its parent window when either created or destroyed.
+WS_EX_TOPMOST	        Specifies that a window created with this style sh-
+                        ould be placed above all non-topmost windows and s-
+                        tay above them even when the window is deactivated.
+
+ok, and now a look for the common styles:
+
+The following window styles can be specified in the dwStyle parameter: 
+
+Style	Meaning
+WS_BORDER	Creates a window that has a thin-line border.
+WS_CAPTION	Creates a window that has a title bar (includes the WS_BOR-
+                DER style).
+WS_CHILD	Creates a child window.  This style cannot be used with the 
+                WS_POPUP style.
+WS_CHILDWINDOW	Same as the WS_CHILD style.
+WS_CLIPCHILDREN	Excludes  the area  occupied by  child windows when drawing 
+                occurs  within the  parent window.  This style is used when 
+                creating the parent window.
+WS_CLIPSIBLINGS	Clips child windows relative to each other; that is, when a
+                particular child window receives a WM_PAINT message, the WS
+                _CLIPSIBLINGS style clips all other overlapping child wind-
+                ows out of the region of the child window to be updated. If
+                WS_CLIPSIBLINGS is not specified and child windows overlap,
+                it  is possible,  when  drawing within the client area of a 
+                child window, to draw within the client area of a neighbor-
+                ing child window.
+WS_DISABLED	Creates a window that is initially disabled. A disabled wi-
+                ndow cannot receive input from the user.
+WS_DLGFRAME	Creates a window that has a border of a style typically us-
+                ed with dialog boxes. A  window with this style cannot have 
+                a title bar.
+WS_GROUP	Specifies the first control of a group of controls. The us-
+                er can  change the  keyboard focus from  one control in the 
+                group to the next by using the direction keys. All controls
+                defined with the WS_GROUP style after the first control be-
+                long to  the same group. The next control with the WS_GROUP 
+                style ends the group and starts the next group.
+WS_HSCROLL	Creates a window that has a horizontal scroll bar.
+WS_MAXIMIZE	Creates a window that is initially maximized.
+WS_MAXIMIZEBOX	Creates a window that has a Maximize button.
+WS_MINIMIZE	Creates a window that is initially minimized.
+WS_MINIMIZEBOX	Creates a window that has a Minimize button.
+WS_OVERLAPPED	Creates  an  overlapped  window. An overlapped window has a 
+                title bar and a border.
+WS_OVERLAPPEDWINDOW	Creates an overlapped window with the WS_OVERLAPPED,
+                WS_CAPTION, WS_SYSMENU, WS_THICKFRAME, WS_MINIMIZEBOX, and
+                WS_MAXIMIZEBOX styles.
+WS_POPUP	Creates a pop-up window. This style cannot be used with the
+                WS_CHILD style.
+WS_POPUPWINDOW	Creates a pop-up window with WS_BORDER, WS_POPUP, and WS_SY
+                SMENU styles. The WS_CAPTION and WS_POPUPWINDOW styles must
+                be combined to make the System menu visible.
+WS_SYSMENU	Creates  a  window  that has a System-menu box in its title 
+                bar. The WS_CAPTION style must also be specified.
+WS_TABSTOP	Specifies a control that can receive the keyboard focus wh-
+                en the user presses the TAB key. Pressing the TAB key chan-
+                ges the keyboard focus to the next control with the WS_TAB-
+                STOP style.
+WS_THICKFRAME	Creates a window that has a sizing border.
+WS_VISIBLE	Creates a window that is initially visible.
+WS_VSCROLL	Creates a window that has a vertical scroll bar.
+
+lefz.. quite  a lot of different styles. the only one that i was interested
+in was the one, that let's the window always stay on top. here' s how i did
+it.. (i found it per accident ;). 
+
+the style i wanted to have was:
+
+WS_EX_TOPMOST	        Specifies that a window created with this style sh-
+                        ould be placed above all non-topmost windows and s-
+                        tay above them even when the window is deactivated.
+
+it is located in the styles of DWORD  dwExStyle. ok.. now where can we find
+that one? again a look at the API:
+
+HWND CreateWindowEx(
+
+    DWORD  dwExStyle,	          // extended window style
+    LPCTSTR  lpszClassName,	 // address of registered class name
+    LPCTSTR  lpszWindowName,	// address of window name
+    DWORD  dwStyle,	       // window style
+    int  x,	              // horizontal position of window
+    int  y,	             // vertical position of window
+    int  nWidth,	    // window width
+    int  nHeight,	   // window height
+    HWND  hwndParent,	  // handle of parent or owner window
+    HMENU  hmenu,	 // handle of menu, or child-window identifier
+    HINSTANCE  hinst,	// handle of application instance
+    LPVOID  lpvParam   // address of window-creation data
+   );
+
+we see that dwExStyle is the first parameter.  what does that  mean for us?
+yep, it is the last one that is PUSHed before the CALL to the API function.
+the whole API function looks like that:
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:004026E7(C)
+|
+
+:00402709 6A00                    push 00000000
+:0040270B 56                      push esi
+:0040270C 6A00                    push 00000000
+:0040270E 6A00                    push 00000000
+:00402710 6A00                    push 00000000
+:00402712 6800000080              push 80000000
+:00402717 6A00                    push 00000000
+
+* Reference To: USER32.CreateWindowExA, Ord:0050h
+                                  |
+:00402719 8B3DC4734000            mov edi, dword ptr [004073C4]
+:0040271F 6800000080              push 80000000
+:00402724 680000CF00              push 00CF0000
+:00402729 6888614000              push 00406188
+
+* Possible StringData Ref from Data Obj ->"Notepad"
+                                  |
+:0040272E 6820604000              push 00406020
+:00402733 6A00                    push 00000000
+:00402735 FFD7                    call edi
+
+how do i know that this is the CreateWindowEx function. ;) first of all be-
+cause of the Reference to it. Now, what do all that  pushes do? the  pushes
+push the information for the CreateWindowEx  function to the stack.  But in 
+the Upside Down Order. that means..
+
+:00402733 6A00                    push 00000000
+pushes the info for  DWORD  dwExStyle
+
+:0040272E 6820604000              push 00406020
+pushes      LPCTSTR  lpszClassName
+
+and so on and so on.. do you understand what i mean? as i only need the st-
+uff from dwExStyle, i focus  on the last  push before the CALL to the api..
+that's this one: 
+
+:00402733 6A00                    push 00000000
+
+ok... but we can't push any words now. all we can push is heXadecimal code.
+so, but which heXadecimal code stands for 'WS_EX_TOPMOST'??? well, that is
+the tricky part ;). just try it out yourself.
+
+break  on the createwindowexa  function, using SICE. go back to notepad F12
+and write down the address of the push. then load a copy of notepad.exe in-
+to hiew and change the push. i tried a lot, till i found the WS_EX_TOPMOST.
+it  was 0F. why  that? i don't know... just try it out.. 
+
+:00402733 6A0F                    push 0F
+
+if you know of  any documentation of  that pushes.. plz let me know ;). ok.. 
+hope you understood  that little  reversing lesson.. if not.. contact me on 
+#Lz0 on efnet or undernet. thanks a lot and 1000 greets to my bro nTs. btw.
+try to push FF. that's what i call camouflaged notepad ;))
+
+-heXc-
+
+.how to reverse startclean to give us the real serial in a messagebox.
+
+What we need: -a lil brain
+		      -softice, maybe w32dasm, hiew
+		      -pen & paper
+
+                     -This Tutorial is For Beginners-
+
+TARGET: startclean 1.2
+AUTOR:  NoStrAdAmuS <LzØNT>
+
+startclean is a lil programm that can crack everybody. it's very easy.  but
+lets do something other with it.. start startclean. a window pops up with a 
+button to register. i decidet to klick this button ;)  oh a dialog to enter
+some things.good lets crack! at first when we enter a false serial a msgbox 
+appears with "incorrect code".good place to start!we can use this msgbox to
+show the real serial.this programm is very easy to reverse!becouse you find
+the registration key very quick and the register or address where it stores 
+will not change.so the only thing we must do is to change the address where 
+the msgbox will push the "incorrect code".thats all.at first we set a break
+point on getdlgitemtexta! type in any name and any fake serial and press ok
+then one time F5 and then F11. normally we are here: (now we wont sniff out 
+the serial number  or change some flags to register. we want to  this place
+where a messagebox will be shown.!
+
+0137:004011C7	PUSH	406030			;nothing in  here for now!!
+0137:004011CC	PUSH	406130			;d 406130 - our name
+0137:004011D1	CALL	401280			;call for regcalculation
+0137:004011D6	LEA	EAX,[ESP+18]		;false key to eax(d eax)
+0137:004011DA	ADD	ESP,08			;restore the stack
+0137:004011DD	PUSH	EAX			;our key on the stack	
+0137:004011DE	PUSH	406030			;the right key, write down  
+						;the address.. its good!
+0137:004011E3	CALL	[KERNEL32!lstrcmp]	;APIfunction STRING Compare
+0137:004011E9	TEST	EAX,EAX			;gives eax 0 or 1
+0137:004011EB	JNZ	401271	---|		;if not 0 goto bad cracker
+                                   |
+       some good code	           |
+                                   |
+0137:00401271	XOR	EAX,EAX <--|	 	;set eax to zero
+0137:00401273	POP 	EDI			;edi from stack
+0137:00401274	POP 	ESI			;esi from stack
+0137:00401275	ADD	ESP,0000020C		;restore something (stack)
+0137:0040127B	RET	-----------|	   	;ret
+                                   |
+       some normal code            |
+                                   |
+0137:0040279E	ADD	ESP,04  <--|		;again restore
+0137:004027A1	TEST	EAX,EAX			;again eax test
+0137:004027A3	JZ	004027C1 --|		;is it 0,  yes:  jmp to bad
+                                   |
+       some good code              |
+                                   |
+0137:004027C1	PUSH	00  <------|
+0137:004027C3	PUSH	00
+0137:004027C5	PUSH	004063AC		;d 4063AC, Incorrect code
+						;string.  we have to change 
+						;it to the serial address
+0137:004027CA	PUSH	ESI			
+0137:004027CB	CALL	[USER32!MessageBoxA]	;CAll API MEssageboxa
+
+so you see that the address  406030 will never change  in this code. so you
+only have to change at 004027C5 the PUSH 004063AC  into PUSH 00406030.. and
+it will work . but how we can do this.?
+
+You can  dissasemble  the programm with w32dasm  and goto  the  string refs 
+and look for  this code part, so you will get  the offset and only  have to 
+change it. but what would you do if it dont show you the string?
+
+you have to go to this code part with w32dasm and write down the hexcode of 
+this part.  take the  above 2  commands and the  main command and maybe the
+command under the main. its:
+
+	6A00 6A00 68AC634000 56
+         |     |       |      |
+     push 00  push 00  |   push esi
+	          push 004063AC
+
+ok.  load the file in hiew press F4  and take HEX. then press F7 and search
+in !HEX! for the string. if you find it press F4 again and take decode mode
+now you are at this part and only have to change this  bytes. its easy!isnt
+it? but this is the easiest programm i think  to reverse! but try it out at
+other progis! learn! thats  all for now.!  thnx for reading  my tutorial. i
+hope you have learned something from it!
+
+NoStrAdAmuS <LzØNT> [cD] '99
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

@@ -1,59 +1,48 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f18\froman\fcharset238\fprq2 Times New Roman CE;}{\f19\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f21\froman\fcharset161\fprq2 Times New Roman Greek;}{\f22\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f23\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f30\fmodern\fcharset238\fprq1 Courier New CE;}{\f31\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f33\fmodern\fcharset161\fprq1 Courier New Greek;}{\f34\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f35\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
-\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy28\hr7\min43}{\revtim\yr2000\mo6\dy28\hr7\min44}{\version2}{\edmins0}{\nofpages1}{\nofwords330}{\nofchars1882}
-{\*\company  }{\nofcharsws2311}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\viewkind1\viewscale90 \fet0\sectd \linex0\headery709\footery709\colsx709\sectdefaultcl {\*\pnseclvl1
-\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
-\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16\cgrid0 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par 
-\par before we start
-\par -=-=-=-=-=-=-=-
-\par 
-\par well, now we should be ready to start. only a few preparations and things to
-\par check. but first a cigarette :]
-\par 
-\par k, what should you now have on your 'puter?
-\par 
-\par -SICE should be installed and winice.dat should be prepared.
-\par -W32Dasm should be installed
-\par -hiew.exe or a link should be copied to c:\\windows\\sendto
-\par 
-\par ok, some additional things you should do:
-\par you should always make a backup of the program you try to crack. i also make
-\par a 2nd backup.one is called dasm.exe and the other one crackme.exe. why that?
-\par because  when you disassemble the .exe you get it' s asm code. i think thats
-\par clear :) then  you save the asm-listing. when you then patch the .exe, it' s
-\par code differs from the saved code of the disassembly listing? can you imagine
-\par why  it' s good to have a 2nd backup? ye, you might be wondering in  w32dasm
-\par debug mode,why theres a jmp, but it never jumps. ye, because you changed the
-\par .exe,but the disassembly listing is still the old one. ok, think you got it.
-\par 
-\par ok, another important factor is the music. always listen to music when crac-
-\par king something. this gives you some more inspiration. 'rage against the mac-
-\par hine' should do it now :)
-\par 
-\par ok, now here follows a quite big tutorial. as the writers mother-language is
-\par not english, there could (will sure) be some mistakes in the text. plz don't
-\par recognize them, or tell us where the mistakes are. and the 2nd thing is,that
-\par there  could also be mistakes in the explaination of some protections or asm
-\par stuff or whatever. plz contact us, if you find such mistakes. we will change
-\par the particular section then. thanks!
-\par 
-\par the next thing is,that there are always differnet ways of cracking something
-\par . every cracker prefers other methods, so it could happen that you say:'hey
-\par man, i would crack it like that..'. if yes and you want to add it to this t-
-\par utorial, plz mail us!
-\par 
-\par well,i think we can now start with our lovely tutor.note that the protectors
-\par aren' t sleeping, and so there are always new or other kinds of protections,
-\par so our tutorial can never show you all the protections, only some basic ones
-\par . ok, but now finally lets start...
-\par 
-\par -heXc-
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+before we start
+-=-=-=-=-=-=-=-
+
+well, now we should be ready to start. only a few preparations and things to
+check. but first a cigarette :]
+
+k, what should you now have on your 'puter?
+
+-SICE should be installed and winice.dat should be prepared.
+-W32Dasm should be installed
+-hiew.exe or a link should be copied to c:\windows\sendto
+
+ok, some additional things you should do:
+you should always make a backup of the program you try to crack. i also make
+a 2nd backup.one is called dasm.exe and the other one crackme.exe. why that?
+because  when you disassemble the .exe you get it' s asm code. i think thats
+clear :) then  you save the asm-listing. when you then patch the .exe, it' s
+code differs from the saved code of the disassembly listing? can you imagine
+why  it' s good to have a 2nd backup? ye, you might be wondering in  w32dasm
+debug mode,why theres a jmp, but it never jumps. ye, because you changed the
+.exe,but the disassembly listing is still the old one. ok, think you got it.
+
+ok, another important factor is the music. always listen to music when crac-
+king something. this gives you some more inspiration. 'rage against the mac-
+hine' should do it now :)
+
+ok, now here follows a quite big tutorial. as the writers mother-language is
+not english, there could (will sure) be some mistakes in the text. plz don't
+recognize them, or tell us where the mistakes are. and the 2nd thing is,that
+there  could also be mistakes in the explaination of some protections or asm
+stuff or whatever. plz contact us, if you find such mistakes. we will change
+the particular section then. thanks!
+
+the next thing is,that there are always differnet ways of cracking something
+. every cracker prefers other methods, so it could happen that you say:'hey
+man, i would crack it like that..'. if yes and you want to add it to this t-
+utorial, plz mail us!
+
+well,i think we can now start with our lovely tutor.note that the protectors
+aren' t sleeping, and so there are always new or other kinds of protections,
+so our tutorial can never show you all the protections, only some basic ones
+. ok, but now finally lets start...
+
+-heXc-
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

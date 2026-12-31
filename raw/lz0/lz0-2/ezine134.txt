@@ -1,243 +1,233 @@
-{\rtf1\ansi\deff0{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}}
-{\colortbl ;\red192\green192\blue192;}
-\viewkind4\uc1\pard\cf1\lang3079\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[\b LineZer0 Network 99\b0 ]=-=\par
-                                                      ?    ?    ?        \par
-                                                        ?  ____  \par
-                                                          /    \\ ?\par
-     \b  A phreaky macro primer v0.1                     \b0 ?  / \\ _  \\  ?\par
-      .by jackie / Metaphase                       ( .\b o o\b0 .  ) ___\par
-                                                      __/   ^    \\/   \\\par
-                                                     /  \\___o____      \\\par
-=-=[ \b Project 98 \b0 ]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
-\par
-     .Introduction to Project macros\par
-     .The 'Project' basics\par
-     .Infection hooks for Project\par
-     .Resisdent Project infection\par
-     .Stealth technics for Project\par
-                                \par
-   [ \b Music\b0  ]\par
-\par
-     .Earth Crisis .Destroy the machines\par
-     .The Faculty .Soundtrack\par
-\par
-\par
-\b .Introduction to Project macros\par
-\b0\par
-On Oct 26, 1999  Data Fellows  first reported the birth  of a new infection\par
-platform. Someone wrote a piece of code that was able to infect the MS Pro-\par
-ject application. Corner,  it's name,  is a cross application macro between\par
-Word97 / 2K and Project98.  The only information about  this virus is taken\par
-from Data  Fellows virus information page.  I wanted to give you the source\par
-here, but it seems that only the  AV  community has the source.  If someone\par
-has it, please mail it to me!  Accourding to Data Fellow virus description,\par
-Corner (original name in virus code is 'Closer') infects Word in the common\par
-way, and is not resident in the template of Project98. It adds a blank pro-\par
-ject file  and infects it.  I think that all cross  infection is done  with\par
-ActiveX communication between the two applications.  Well to get on the our\par
-point, MS Project is a nice new infection platform. And oh, by the way, the\par
-first resisdent Project infector ever  was written by me for 29A #4,  wanna\par
-say hello to 29A now,  especially to Mr D.  MS Project has also a template,\par
-which we can infect and get resisdent.\par
-\par
-\par
-\b .The 'Project' basics\par
-\b0\par
-    Well, Project is also part of the Office family, so the basic commands\par
-are kinda the same as in the other ones.\par
-\par
-\tab Application.EnableCancelKey = pjDisabled\par
-\par
-    First you have to know that  you can stop the execution of any macro by\par
-pressing ESC. So if the user does this, our macro will show errors and that\par
-is not good. Use this little command to disable the ESC key. So there is no\par
-bypass key anymore until you deactivate this option again.\par
-\par
-\tab Application.DisplayAlerts = False\par
-\par
-  This command turns off any alerts. If something not common happens really\par
-nothing will happen. This command will be active until you deactivate it.\par
-\par
-\tab Application.MacroVirusProtection = False\par
-\par
-    As you see, it is equal to Word, w here we had the possiblility to turn\par
-off the virus protection as easy as here in Project.  \par
-\par
-\tab Application.DisplayStatusBar = False\par
-\par
-To hide the status bar at the bottom of the window, that our user\par
-doesn't see when the book is saved or whatever.\par
-\par
-    Ok, now I made here a little sceme  which should show you how we infect\par
-Project.\par
-\par
-\par
-  .------------.       .------------.\par
-  |  Project   |       |  Template  |       A  document  infected  with our\par
-  .------------.  ---> `------------\'b4       macro and a  'clean'  template.\par
-  |   Macro    |                            Now  the  macro  stored  in the\par
-  `------------\'b4                            document  trys  to  infect  the\par
-                                            template.  First  it  checks if\par
-                                            it is already  installed if not\par
-                                            install!\par
-\par
-  .------------.        .-----------.\par
-  |  Project   |        |  Template |       Our macro infected project  has\par
-  .------------.  --->  .-----------.       now infected the template. Both\par
-  |   Macro    |        |   Macro   |       contain now the virulant macro.\par
-  `------------\'b4        `-----------\'b4      \par
-\par
-    As you see, basic infection sceme everytime. For infection from the te-\par
-mplate to project file just replace the names, I am too tired to do a gfx.\par
-\par
-\par
-\b .Infection hooks for Project\par
-\b0\par
-    Well, infection hooks should be clear for you, so let us take a look on\par
-the hooks which make some kind of sense for a macro in Project.\par
-\par
-    -Project_Activate\par
-     \par
-     Whenever our infected project book gets activated,  due change of win-\par
-dows, or opening, whatever.\par
-\par
-    -Project_Deactivate\par
-\par
-     This hook gets active when our infected project book is the active one\par
-and a new one gets opened, or selected, whatever.\par
-\par
-    -Project_Close\par
-\par
-     Like the name says,  when our project book gets closed, this hook does\par
-it's work.\par
-\par
-    -Project_Open\par
-\par
-     The same as close but only on opening a project book.\par
-\par
-\par
-\b .Resisdent Project Infection\par
-\b0\par
- \i .Checking and Infecting template\par
-\i0\par
-    As I got this application  and heard that the first  macro of this kind\par
-is not resisdent in the template, my main goal was to make it resisdent. ;)\par
-So I took a seat,  looked at the whole help file and  found more sand in my\par
-pocket than help on  how to access this global template  in this help file.\par
-After starring hours and hours into the screen I got an idea and it worked!\par
-Due the cause that you can't access this global template as easy as in Word\par
-you have to use some tricks.\par
-\par
-    So first I took a look at the project window of the Visual Basic Editor\par
-looked and looked,  then some idea popped up in my mind: ' What if I access\par
-the project? ' This idea worked out as you can see below...\par
-\par
-    With Application.VBE.VBProjects(1).VBComponents(1).CodeModule\par
-\par
-    The first project  is always the global template project,  so we access\par
-this to get access to the class object 'ThisProject' of the global template\par
-You can also use ' ProjectGlobal ' instead of the '1' in VBProjects for the\par
-case that someone renames the VBA Project,  which seems where unlikely.  So\par
-it's a good decision to use the '1'.\par
-\par
-      If .Lines(1, 1) <> "'Project" Then\par
-\par
-\i Check if the first line isn't equal to our marker\par
-\i0\par
-          .DeleteLines 1, .CountOfLines\par
- \par
-\i Delete all lines if the marker isn't right\par
-\i0\par
-          .InsertLines 1, OurCode\par
-\par
-\i Insert our viral code then\par
-\i0\par
-      End If\par
-     End With\par
-\par
-This works good. So here you have the code to make a resident macro bug for\par
-MS Project but remember, I did it first...hehe.\par
-\par
-\par
-\b .Checking and infecting projects\par
-\b0\par
-    It is a good  idea infecting all open  project books at once.  So there\par
-are a few things you should look  out for but I will explain them.  It is a\par
-problem to save the infected book after infection,  cause you can only save\par
-the active project  file. So you need to activate it  before saving, other-\par
-wise all books will be saved under the same names.\par
-\par
-To infect all open projects just do a simple 'for/next' loop:\par
-\par
-    For x = 1 To Projects.Count\par
-\par
-\i Create a loop from one to the number of all opened project files\par
-\i0\par
-     With Projects(x).VBProject.VBComponents(1).CodeModule\par
-      If .Lines(1, 1) <> "'Project" Then\par
-\par
-\i If the first line in the class object 'ThisProject' isn't equal to\par
-our marker, then\par
-\i0\par
-          .DeleteLines 1, .CountOfLines\par
-\par
-\i delete all lines in the class\par
-\i0\par
-          .InsertLines 1, OurCode\par
-\par
-\i and insert our viral code there.\par
-\i0\par
-          Projects(x).Activate\par
-\par
-\i Activate the current infected project file to prepare everything\par
-for saving it.\par
-\i0\par
-          FileSaveAs Projects(x).FullName\par
-\par
-\i Save the file under it's fullname.\par
-\i0\par
-      End If\par
-    End With\par
-   Next\par
-\par
-\i Jump next file.\par
-\i0\par
-We need to activate the project file, that it is saved under the right name\par
-otherwise all files will be saved under the name of the activated project.\par
-\par
-\par
-\b .Stealth technics for Project\par
-\b0\par
-    Well, the stealth for Project is a small one, and as in every MS app we\par
-can disable some menus. The important for Project are:\par
-\par
-    CommandBars("Tools").Controls(9).Enabled = False\par
-    CommandBars("Tools").Controls(12).Enabled = False\par
-\par
-    Use this to have a bit of basic  stealth for your Project macro bug. It\par
-disables Tools/Macro and Tools/Options.\par
-\par
-    Another one would be to disable all windows and menus in the VBEditor.\par
-Use this one:\par
-\par
-    For y = 1 to VBE.Windows.Count\par
-     VBE.Windows(y).Visible = False\par
-    Next\par
-    VBE.CommandBars(1).Enabled = False\par
-    VBE.CommandBars(1).Enabled = False\par
-\par
-    This one is nice, use it ;)\par
-\par
-    Ok, now you know everything I know about MS Project infection, at least\par
-a bit ;-) The first virus that infected was Cross.Corner aka Closer written\par
-by Anti State Tortouse (Hi there!) and it was not resisdent, the first res-\par
-isdent one was written by me for the fourth issue of 29A zine,  so I am not\par
-able to include the source code with this version of the tutorial. Allright\par
-kids,  that is all I  have to say for this issue ... Now spotlight on Visio\par
-viruses.\par
-\par
-                               -End Of Part #6-\par
-\par
-=-=[\b EOF\b0 ]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[\b LineZer0 Network 99\b0 ]=-=\par
-}
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+                                                      ?    ?    ?        
+                                                        ?  ____  
+                                                          /    \ ?
+      A phreaky macro primer v0.1                     ?  / \ _  \  ?
+      .by jackie / Metaphase                       ( .o o.  ) ___
+                                                      __/   ^    \/   \
+                                                     /  \___o____      \
+=-=[ Project 98 ]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+     .Introduction to Project macros
+     .The 'Project' basics
+     .Infection hooks for Project
+     .Resisdent Project infection
+     .Stealth technics for Project
+                                
+   [ Music ]
+
+     .Earth Crisis .Destroy the machines
+     .The Faculty .Soundtrack
+
+.Introduction to Project macros
+
+On Oct 26, 1999  Data Fellows  first reported the birth  of a new infection
+platform. Someone wrote a piece of code that was able to infect the MS Pro-
+ject application. Corner,  it's name,  is a cross application macro between
+Word97 / 2K and Project98.  The only information about  this virus is taken
+from Data  Fellows virus information page.  I wanted to give you the source
+here, but it seems that only the  AV  community has the source.  If someone
+has it, please mail it to me!  Accourding to Data Fellow virus description,
+Corner (original name in virus code is 'Closer') infects Word in the common
+way, and is not resident in the template of Project98. It adds a blank pro-
+ject file  and infects it.  I think that all cross  infection is done  with
+ActiveX communication between the two applications.  Well to get on the our
+point, MS Project is a nice new infection platform. And oh, by the way, the
+first resisdent Project infector ever  was written by me for 29A #4,  wanna
+say hello to 29A now,  especially to Mr D.  MS Project has also a template,
+which we can infect and get resisdent.
+
+.The 'Project' basics
+
+    Well, Project is also part of the Office family, so the basic commands
+are kinda the same as in the other ones.
+
+	Application.EnableCancelKey = pjDisabled
+
+    First you have to know that  you can stop the execution of any macro by
+pressing ESC. So if the user does this, our macro will show errors and that
+is not good. Use this little command to disable the ESC key. So there is no
+bypass key anymore until you deactivate this option again.
+
+	Application.DisplayAlerts = False
+
+  This command turns off any alerts. If something not common happens really
+nothing will happen. This command will be active until you deactivate it.
+
+	Application.MacroVirusProtection = False
+
+    As you see, it is equal to Word, w here we had the possiblility to turn
+off the virus protection as easy as here in Project.  
+
+	Application.DisplayStatusBar = False
+
+To hide the status bar at the bottom of the window, that our user
+doesn't see when the book is saved or whatever.
+
+    Ok, now I made here a little sceme  which should show you how we infect
+Project.
+
+  .------------.       .------------.
+  |  Project   |       |  Template  |       A  document  infected  with our
+  .------------.  ---> `------------´       macro and a  'clean'  template.
+  |   Macro    |                            Now  the  macro  stored  in the
+  `------------´                            document  trys  to  infect  the
+                                            template.  First  it  checks if
+                                            it is already  installed if not
+                                            install!
+
+  .------------.        .-----------.
+  |  Project   |        |  Template |       Our macro infected project  has
+  .------------.  --->  .-----------.       now infected the template. Both
+  |   Macro    |        |   Macro   |       contain now the virulant macro.
+  `------------´        `-----------´      
+
+    As you see, basic infection sceme everytime. For infection from the te-
+mplate to project file just replace the names, I am too tired to do a gfx.
+
+.Infection hooks for Project
+
+    Well, infection hooks should be clear for you, so let us take a look on
+the hooks which make some kind of sense for a macro in Project.
+
+    -Project_Activate
+     
+     Whenever our infected project book gets activated,  due change of win-
+dows, or opening, whatever.
+
+    -Project_Deactivate
+
+     This hook gets active when our infected project book is the active one
+and a new one gets opened, or selected, whatever.
+
+    -Project_Close
+
+     Like the name says,  when our project book gets closed, this hook does
+it's work.
+
+    -Project_Open
+
+     The same as close but only on opening a project book.
+
+.Resisdent Project Infection
+
+ .Checking and Infecting template
+
+    As I got this application  and heard that the first  macro of this kind
+is not resisdent in the template, my main goal was to make it resisdent. ;)
+So I took a seat,  looked at the whole help file and  found more sand in my
+pocket than help on  how to access this global template  in this help file.
+After starring hours and hours into the screen I got an idea and it worked!
+Due the cause that you can't access this global template as easy as in Word
+you have to use some tricks.
+
+    So first I took a look at the project window of the Visual Basic Editor
+looked and looked,  then some idea popped up in my mind: ' What if I access
+the project? ' This idea worked out as you can see below...
+
+    With Application.VBE.VBProjects(1).VBComponents(1).CodeModule
+
+    The first project  is always the global template project,  so we access
+this to get access to the class object 'ThisProject' of the global template
+You can also use ' ProjectGlobal ' instead of the '1' in VBProjects for the
+case that someone renames the VBA Project,  which seems where unlikely.  So
+it's a good decision to use the '1'.
+
+      If .Lines(1, 1) <> "'Project" Then
+
+Check if the first line isn't equal to our marker
+
+          .DeleteLines 1, .CountOfLines
+ 
+Delete all lines if the marker isn't right
+
+          .InsertLines 1, OurCode
+
+Insert our viral code then
+
+      End If
+     End With
+
+This works good. So here you have the code to make a resident macro bug for
+MS Project but remember, I did it first...hehe.
+
+.Checking and infecting projects
+
+    It is a good  idea infecting all open  project books at once.  So there
+are a few things you should look  out for but I will explain them.  It is a
+problem to save the infected book after infection,  cause you can only save
+the active project  file. So you need to activate it  before saving, other-
+wise all books will be saved under the same names.
+
+To infect all open projects just do a simple 'for/next' loop:
+
+    For x = 1 To Projects.Count
+
+Create a loop from one to the number of all opened project files
+
+     With Projects(x).VBProject.VBComponents(1).CodeModule
+      If .Lines(1, 1) <> "'Project" Then
+
+If the first line in the class object 'ThisProject' isn't equal to
+our marker, then
+
+          .DeleteLines 1, .CountOfLines
+
+delete all lines in the class
+
+          .InsertLines 1, OurCode
+
+and insert our viral code there.
+
+          Projects(x).Activate
+
+Activate the current infected project file to prepare everything
+for saving it.
+
+          FileSaveAs Projects(x).FullName
+
+Save the file under it's fullname.
+
+      End If
+    End With
+   Next
+
+Jump next file.
+
+We need to activate the project file, that it is saved under the right name
+otherwise all files will be saved under the name of the activated project.
+
+.Stealth technics for Project
+
+    Well, the stealth for Project is a small one, and as in every MS app we
+can disable some menus. The important for Project are:
+
+    CommandBars("Tools").Controls(9).Enabled = False
+    CommandBars("Tools").Controls(12).Enabled = False
+
+    Use this to have a bit of basic  stealth for your Project macro bug. It
+disables Tools/Macro and Tools/Options.
+
+    Another one would be to disable all windows and menus in the VBEditor.
+Use this one:
+
+    For y = 1 to VBE.Windows.Count
+     VBE.Windows(y).Visible = False
+    Next
+    VBE.CommandBars(1).Enabled = False
+    VBE.CommandBars(1).Enabled = False
+
+    This one is nice, use it ;)
+
+    Ok, now you know everything I know about MS Project infection, at least
+a bit ;-) The first virus that infected was Cross.Corner aka Closer written
+by Anti State Tortouse (Hi there!) and it was not resisdent, the first res-
+isdent one was written by me for the fourth issue of 29A zine,  so I am not
+able to include the source code with this version of the tutorial. Allright
+kids,  that is all I  have to say for this issue ... Now spotlight on Visio
+viruses.
+
+                               -End Of Part #6-
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
  

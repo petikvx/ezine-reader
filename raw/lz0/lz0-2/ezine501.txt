@@ -1,115 +1,103 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f250\froman\fcharset238\fprq2 Times New Roman CE;}{\f251\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f253\froman\fcharset161\fprq2 Times New Roman Greek;}{\f254\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f255\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f262\fmodern\fcharset238\fprq1 Courier New CE;}{\f263\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f265\fmodern\fcharset161\fprq1 Courier New Greek;}
-{\f266\fmodern\fcharset162\fprq1 Courier New Tur;}{\f267\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
-\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
-\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid \snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}
-{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy19\hr17\min14}{\revtim\yr2000\mo6\dy19\hr17\min14}{\version2}{\edmins0}{\nofpages2}{\nofwords511}{\nofchars2916}{\*\company  }{\nofcharsws3581}{\vern73}}
-\paperw11906\paperh16838\margl1417\margr1417\margt1417\margb1134 \deftab708\widowctrl\ftnbj\aenddoc\hyphhotz425\formshade\viewkind4\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1
-\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
-\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par 
-\par  Frequently Asked Questions of UNDERNET #virus
-\par 
-\par =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
-\par 
-\par ! Please check this carefully before asking basic questions in #Virus. !
-\par   
-\par -Do you guys write viruses? 
-\par 
-\par  Some of us write viruses, some of us collect/trade viruses, some of us are
-\par  just interested. 
-\par   
-\par -Can I have Ops? 
-\par  
-\par  No. If you deserve it, someone will give it to you. 
-\par   
-\par -Does anyone have the 'Insert your favourite here' virus? 
-\par 
-\par  Probably. Why not download the logs of a virus trader and see? 
-\par   
-\par -Will you send me a virus? 
-\par 
-\par  No. A trader may trade with you though. 
-\par   
-\par -Where do i get a virus in the first place, so that I may trade? 
-\par 
-\par  Try a search engine.  Hotbot is good for an exact match (for anything, not
-\par  just viruses). 
-\par   
-\par -What do I search for to find a virus? 
-\par 
-\par  Try 'virus', 'viruses', 'virii', 'vx'. 
-\par   
-\par -Why can't I find any sites that let me download without trading? 
-\par 
-\par  You aren't looking hard enough. They exist, even if they are somewhat rare
-\par   
-\par -Can't you just send me one? 
-\par 
-\par  No.  Everyone else searched  and traded  their way up,  why shouldn't you?
-\par  Besides, you learn alittle about the scene in general while you're search-
-\par  ing, that can only be a good thing. 
-\par   
-\par -I only want  a virus to destroy my ex-employer / ex-girlfriend / ex-mate's
-\par  computer. 
-\par 
-\par  Get a life, there are easier ways to be a sad and pathetic individual. 
-\par   
-\par -What are some good virus authors homepages? 
-\par 
-\par  Links to nearly every page (good or bad) can be found at The Virus Trading
-\par  Center. 
-\par   
-\par -Will you teach me how to write viruses? 
-\par 
-\par  No,  there are tutorials around  to do that.  They are easier to find than
-\par  actual viruses. Try VDAT for a start. 
-\par   
-\par -What is VDAT? 
-\par 
-\par  A collection of  virus information,  including tutorials,  essays, author/
-\par  group information, interviews and much more. 
-\par   
-\par -But VDAT is 8Mb, do I have to download it? 
-\par 
-\par  Yes.  If you can't be bothered to download it,  don't expect anyone  to be
-\par  bothered to help you out. 
-\par   
-\par -But VDAT is an EXE, how do I know it's not infected/a trojan? 
-\par 
-\par  Trust us,  or go away, we don't care which.  How much code do you think it
-\par  takes to write a trojan anyway? 8Mb? I don't think so. 
-\par   
-\par -How do I really piss you guys off? 
-\par 
-\par  Keep asking  stupid questions in  the middle of a discussion forum such as
-\par  an IRC channel, or join and then complain about the channel, but not leave
-\par  
-\par   
-\par -Do you guys really hate the AV? 
-\par 
-\par  That depends on who you're talking to and who you're talking about.  There
-\par  is not many people like certain AV staff,  but that's not because of their
-\par  job. Some of us have great respect and get on well with some AV. 
-\par   
-\par -What is the correct plural of virus? 
-\par 
-\par  Aaarrrrgggg!  It's Viruses.  Virii is not correct. Some of us use the term
-\par  Virii as a kind of slang,  we know it's not right,  it's just something we
-\par  say to try and be trendy.  People don't whinge about 'warez' being spelled
-\par  with a 'Z' though do they? 
-\par   
-\par -I am a FED who's going to try and prosecute you, you've just encouraged
-\par  people to write/collect/spread viruses haven't you? 
-\par 
-\par  No, I've just encouraged people who know nothing about the something to go
-\par  and try doing something  for themselves instead of bug me about it all the
-\par  time.  'Yes your honour,  it was encitement ... encitement to get the hell
-\par  outta  my face'.  How about  you put  down your  twinkie  and go  catch  a
-\par  murderer? 
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+ Frequently Asked Questions of UNDERNET #virus
+
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+
+! Please check this carefully before asking basic questions in #Virus. !
+  
+-Do you guys write viruses? 
+
+ Some of us write viruses, some of us collect/trade viruses, some of us are
+ just interested. 
+  
+-Can I have Ops? 
+ 
+ No. If you deserve it, someone will give it to you. 
+  
+-Does anyone have the 'Insert your favourite here' virus? 
+
+ Probably. Why not download the logs of a virus trader and see? 
+  
+-Will you send me a virus? 
+
+ No. A trader may trade with you though. 
+  
+-Where do i get a virus in the first place, so that I may trade? 
+
+ Try a search engine.  Hotbot is good for an exact match (for anything, not
+ just viruses). 
+  
+-What do I search for to find a virus? 
+
+ Try 'virus', 'viruses', 'virii', 'vx'. 
+  
+-Why can't I find any sites that let me download without trading? 
+
+ You aren't looking hard enough. They exist, even if they are somewhat rare
+  
+-Can't you just send me one? 
+
+ No.  Everyone else searched  and traded  their way up,  why shouldn't you?
+ Besides, you learn alittle about the scene in general while you're search-
+ ing, that can only be a good thing. 
+  
+-I only want  a virus to destroy my ex-employer / ex-girlfriend / ex-mate's
+ computer. 
+
+ Get a life, there are easier ways to be a sad and pathetic individual. 
+  
+-What are some good virus authors homepages? 
+
+ Links to nearly every page (good or bad) can be found at The Virus Trading
+ Center. 
+  
+-Will you teach me how to write viruses? 
+
+ No,  there are tutorials around  to do that.  They are easier to find than
+ actual viruses. Try VDAT for a start. 
+  
+-What is VDAT? 
+
+ A collection of  virus information,  including tutorials,  essays, author/
+ group information, interviews and much more. 
+  
+-But VDAT is 8Mb, do I have to download it? 
+
+ Yes.  If you can't be bothered to download it,  don't expect anyone  to be
+ bothered to help you out. 
+  
+-But VDAT is an EXE, how do I know it's not infected/a trojan? 
+
+ Trust us,  or go away, we don't care which.  How much code do you think it
+ takes to write a trojan anyway? 8Mb? I don't think so. 
+  
+-How do I really piss you guys off? 
+
+ Keep asking  stupid questions in  the middle of a discussion forum such as
+ an IRC channel, or join and then complain about the channel, but not leave
+ 
+  
+-Do you guys really hate the AV? 
+
+ That depends on who you're talking to and who you're talking about.  There
+ is not many people like certain AV staff,  but that's not because of their
+ job. Some of us have great respect and get on well with some AV. 
+  
+-What is the correct plural of virus? 
+
+ Aaarrrrgggg!  It's Viruses.  Virii is not correct. Some of us use the term
+ Virii as a kind of slang,  we know it's not right,  it's just something we
+ say to try and be trendy.  People don't whinge about 'warez' being spelled
+ with a 'Z' though do they? 
+  
+-I am a FED who's going to try and prosecute you, you've just encouraged
+ people to write/collect/spread viruses haven't you? 
+
+ No, I've just encouraged people who know nothing about the something to go
+ and try doing something  for themselves instead of bug me about it all the
+ time.  'Yes your honour,  it was encitement ... encitement to get the hell
+ outta  my face'.  How about  you put  down your  twinkie  and go  catch  a
+ murderer? 
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

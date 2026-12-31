@@ -1,352 +1,227 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f17\froman\fcharset238\fprq2 Times New Roman CE;}{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}
-{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}
-{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
-\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
-\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext0 heading 1;}{\s2\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 2;}{
-\s3\qj\keepn\nowidctlpar\widctlpar\adjustright \ul\cgrid \sbasedon0 \snext0 heading 3;}{\*\cs10 \additive Default Paragraph Font;}{\s15\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext15 Body Text;}{\*\cs16 \additive \ul\cf2 \sbasedon10 
-Hyperlink;}}{\*\listtable{\list\listtemplateid67698705\listsimple{\listlevel\levelnfc0\leveljc0\levelfollow0\levelstartat1\levelspace0\levelindent0{\leveltext\'02\'00);}{\levelnumbers\'01;}\fbias0 \fi-360\li360\jclisttab\tx360 }{\listname 
-;}\listid633753667}{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}
-{\*\listoverridetable{\listoverride\listid633753667\listoverridecount0\ls1}{\listoverride\listid1382359558\listoverridecount0\ls2}}{\info{\title Hello there crackers }{\author Preferred Customer}{\operator Multivitaminsaft}
-{\creatim\yr2000\mo6\dy27\hr21\min46}{\revtim\yr2000\mo6\dy28\hr7\min33}{\version3}{\edmins0}{\nofpages6}{\nofwords3477}{\nofchars19824}{\*\company Micron Electronics, Inc.}{\nofcharsws24345}{\vern73}}\margl1417\margr1417\margt1417\margb1134 
-\widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\formshade\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2
-\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6
-\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par The seductive keygen
-\par 
-\par 
-\par Hello there crackers ! Welcome to my seventh tutorial! In this tutorial, I will be discussing keygens, and how to write a simple keygen to a crackme test, written by Cruehead (MIB). You can get the crackme from many places on the net.
-\par 
-\par }{\b\f2\fs16\ul\cf16 Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab \tab The approach I will be using here will be a little different as you may have noticed, t
-o the other cracking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something a
-nd you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
- but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, 
-and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I don\rquote 
-t know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don
-\rquote t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
-\par 
-\par }{\b\f2\fs16\ul\cf16 A little about the program}{\f2\fs16\cf16  : Well\'85the program is a small crackme test, which is just another excerise for us crackers to see how good we are ;o)
-\par 
-\par }{\b\f2\fs16\ul\cf16 C}{\f2\fs16\ul\cf16 ontents :}{\f2\fs16\cf16  Deals complet
-ely with writing a simple keygen for this crackme file. A lot of assembly reading is involved as well as interpreting the code in a high level language. The reader will be left with a better understanding of assembly and how a programmer\rquote 
-s mind works when writing algorithms for serial number calculation.
-\par 
-\par 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\ul\cf16 The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
-\par }\pard\plain \s15\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
-\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls2\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls2\adjustright {\f2\fs16\cf16 
-A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
-ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000000000}}}{\fldrslt {\cs16\f2\fs16\ul\cf16 
-http://soundream.esoterica.pt/crack{\*\bkmkstart _Hlt464618132}_{\*\bkmkend _Hlt464618132}tools.htm}}}{\f2\fs16\cf16 
-\par 
-\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Knowledge of assembly is a must !
-\par 
-\par }{\b\f2\fs16\ul\cf16 A keygen ? What the heck is that ? 
-\par 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 By now, you should be knowing what a keygen is. Well, if you don\rquote 
-t, go read up on it. Hehe, just kidding. What am I here for ? Well, a keygen is basically a small program written by crackers for protections such as those requiring a name and serial number 
-in order to register the software. This program, will have the same algorithm the actual program has, to calculate the actual serial number from the name you just typed in, and compare that to the serial number you typed in after the name. This is program
- 
-can be written in either ASM itself, or by using a high level language of your choice. I will be using C++ for my examples. How does this name and serial number combination work ? Well, when you input a name in the registration box, and the serial number,
- and then click \lquote ok\rquote  or press \lquote enter\rquote , the name you just entered is used by an algorithm in the program, and some calculations are done on the name. For example, if you typed in \rdblquote SopheCumen\'94 as the name and 
-\lquote 18107\rquote  as the serial number, the first letter may be taken, its ascii character found, and all the ascii characters of all the names may be stored somewhere, and compared to the numbers entered as the serial number by you, i.e. \lquote 
-18107\rquote . Keygens arent going to be this easy, trust me, but this was a simple
- example for you to understand how it works. So what do we have to do ? We have to understand completely the algorithm that uses this name we entered, and how this algorithm works, so that we can write an exact algorithm in ASM (by copying the original so
-u
-rce) or by rewriting it in C/C++/Pascal/Even Visual basic , so that in the program we just made, when we type in the name we want to use as the name for the registration procedure, will find the corresponging serial number ! So we now can enter the name a
-n
-d the serial number in the actual registration box, and the software is registered, since the algorithm in the actual program will do the same calculation, and come up with the same registration name we came up with by using our own C++ program. Understan
-ding the main algorithm is thus essential when it comes to writing a keygen.
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 Ok, lets get to work.}{\f2\fs16\ul\cf16  
-\par }{\f2\fs16\cf16 
-\par By now, you should be quite familiar with getting to the actual comparison routine, since that is what I have explained in my previous three tutorials. If 
-you havent read them, I recommend you to do so. First, lets run this crackme and get all the information we need. What do you see ? A \lquote file\rquote  and \lquote help\rquote 
- is all you see, (what more do you expect ? This is only a crackme, not an entire program ! ;) ) Go to \lquote help\rquote -> \lquote register\rquote  and you will see \lquote name\rquote  and \lquote serial number\rquote 
- fields. Input some garbage values, and you\rquote ll see the messagebox \lquote No luck there mate\rquote \'85.well, the guy must be Australian, that is our first clue (heheh just kidding ;) ). This message can be chec
-ked out in Wdasm or you can put a bpx on Getdlgitemtexta, whichever you prefer. But you will easily find the comparison routine (not the exact one, but a call, which checks to see if the serial is correct or not). This is where our fun begins :-
-\par 
-\par 
-\par * Referenced by a CALL at Address: }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  interesting call }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
-\f14\fs16}}}{\f2\fs16\cf16 
-\par |:00401245   
-\par |
-\par :00401362 6A00                    push 00000000
-\par 
-\par * Reference To: USER32.MessageBeep, Ord:0000h
-\par                                   |
-\par :00401364 E8AD000000      Call 00401416
-\par :00401369 6A30                    push 00000030
-\par 
-\par * Possible StringData Ref from Data Obj ->"No luck!"  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  referring to the message on the \lquote No luck there\'85.\rquote 
- messagebox. Basically, we should not get to this point, so what do we do ? Check for a conditional jump which jumps over this routine. No jumps seen above, so lets check out that call which makes us get here\'85it is at address \rdblquote |:00401245\'94
- as you can see above (in the first line of this snippet of code)
-\par                                   |
-\par :0040136B 6860214000              push 00402160
-\par 
-\par * Possible StringData Ref from Data Obj ->"No luck there, mate!" }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Invalid serial
-\par                                   |
-\par :00401370 6869214000              push 00402169
-\par :00401375 FF7508                      push [ebp+08]
-\par 
-\par * Reference To: USER32.MessageBoxA, Ord:0000h
-\par                                   |
-\par :00401378 E8BD000000              Call 0040143A
-\par :0040137D C3    \tab                   ret
-\par 
-\par }{\f2\fs16\ul\cf16 So, here\rquote s we are}{\f2\fs16\cf16  :
-\par 
-\par :0040121E E87D020000             Call 004014A0
-\par :00401223 83F800                 \tab      cmp eax, 00000000
-\par :00401226 74BE                          je 004012E6
-\par :00401228 688E214000              push 0040218E
-\par :0040122D E84C010000            call 0040137E
-\par :00401232 50                              push eax
-\par :00401233 687E214000              push 0040217E
-\par :00401238 E89B010000             call 004013D8
-\par :0040123D 83C404                    add esp, 00000004
-\par :00401240 58                              pop eax
-\par :00401241 3BC3                        cmp eax, ebx 
-\par :00401243 7407                        je 0040124C }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  This jump is what determines whether the correct serial was entered. The call two lines 
-above, is the comparison routine. If eax is \lquote 00000000\rquote , the wrong serial was entered, and it will jump to the evil message \lquote No luck\'85\rquote . If it was wrong, it will continue with the code below. 
-\par 
-\par :00401245 E818010000             call 00401362 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  here\rquote s that call which will take us to
-\par \tab \tab \tab \tab \tab \tab \tab that \lquote No luck there mate\rquote  message.
-\par :0040124A EB9A                      jmp 004011E6
-\par 
-\par We can see that this call is very important, since the code which actually checks if our serial number is correct has to be executed before this call ismade. The jump at 00401243 is also very important, since the check to see if \lquote eax\rquote 
- is equal to \lquote ebx\rquote  tells us that, this check must be what actually determines whether our name entered is the same as our serial n
-umber after the calculation. Well, sometimes it is not this damn easy. Since this is a crackme for a newbie, the code is comparatively easy. Well, the next thing that comes to our little minds, is that if there is a comparison, with eax and ebx, the call 
-just above that comparison could well be the call which checks to see if we have actually input the correct name corresponding with our correct serial number. That is the most obvious thing as we take a look at the code. So let\rquote 
-s go to that call shall we ?
-\par 
-\par }{\b\f2\fs16\ul\cf16 What I typed in :
-\par }{\f2\fs16\cf16 
-\par }{\f2\fs16\ul\cf16 Name : SopheCumen
-\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \ul\cgrid {\f2\fs16\cf16 Serial : 18107
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par If you\rquote re using W32Dasm, just go to that call by pressing the right cursor key. Here\rquote s the code :
-\par 
-\par :004013D8 33C0                    xor eax, eax   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Make everything zero
-\par :004013DA 33FF                    xor edi, edi
-\par :004013DC 33DB                   xor ebx, ebx
-\par :004013DE 8B742404            mov esi, dword ptr [esp+04] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  esi is loaded with the
-\par }\pard \li5760\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 address of the memory location which contains the  serial number and name I entered ! The name is below the serial number in memory.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par :004013E2 B00A                    mov al, 0A\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  al = 10 (0A in hex = 10 in decimal)
-\par :004013E4 8A1E                    mov bl, byte ptr [esi]  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  bl now has the ascii value for
-\par }\pard \li5040\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 \lquote 1\rquote \'85the first digit of the serial number I typed in ! Ascii of 4 is \lquote 49\rquote .
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013E6 84DB                    test bl, bl  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  I entered a zero ? Nope\'85
-so no jump below
-\par :004013E8 740B                     je 004013F5
-\par :004013EA 80EB30                sub bl, 30\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Some calculation here\'85substract 30
-\par }\pard \li4320\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 from the ascii value of \lquote 1\rquote  (remember I typed in \lquote 18107\rquote  as the serial !)
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013ED 0FAFF8                imul edi, eax }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  multiply ax with di. ax=0A (10 in
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par }\pard \li4320\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 decimal) and edi = 0 for now. Store result in \lquote edi\rquote  (which you should know by now)
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013F0 03FB                      add edi, ebx   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- add ebx and edi, store result in edi.
-\par :004013F2 46                           inc esi\tab            }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  esi=esi+1 (simple aint it !!)
-\par :004013F3 EBED                    jmp 004013E2 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  A loop ! Just jump back to mov al, 0A 
-\par }\pard \li4320\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-and keep going in a loop until end of my serial number is reached. The calculation will go on for 1-8-1-0-7 and when it comes to the 6th digit, which does not exist, bl=0 and at 004013e6 the test is made and if z
-ero, the loop is exited. Check it out above.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013F5 81F734120000       xor edi, 00001234 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Interesting ! Edi holds the value of 
+The seductive keygen
 
-\par }\pard \li4320\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 all the calculations which you can see if you follow the algorithm above. Just do a dry run, i.e put the values \lquote 18107\rquote 
- as input for serial number, and with softice, you can trace and see how edi gets the value it holds. The multiplications, substractions and others are all used to give EDI the final value of the calculation. Edi therefore holds 
-the answer. Here, the answer and 00001234(hex) is XORed together, and edi holds the new value.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013FB 8BDF                    mov ebx, edi  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Now the value is stored in ebx and
+Hello there crackers ! Welcome to my seventh tutorial! In this tutorial, I will be discussing keygens, and how to write a simple keygen to a crackme test, written by Cruehead (MIB). You can get the crackme from many places on the net.
 
-\par \tab \tab \tab \tab \tab \tab  program is exited.
-\par :004013FD C3                         ret  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Return from that call tothis code.
-\par 
-\par So, now you saw how the registration code we entered is messed around with and how \lquote edi\rquote  is given a certain value. Now before this, we should have seen how the name we entered gets it\rquote 
-s value. However, since I was following our thought process, we got to this point first. Not to worry, now we get to the first part !
-\par 
-\par Now after the return from this call, keep tracing with softice and you will see that there is a \lquote pop eax\rquote  and then eax is compared to ebx before the decision to jump over the \lquote no luck there mate\rquote 
- screen or not is made. So why did a \lquote pop eax\rquote  happen ? Because eax obviously has some value with which the value of edi (later stored in ebx) is compared with. So, my first guess was that \lquote eax\rquote 
- had the value of the calculations for \lquote SopheCumen\rquote , which is the name I input. There is a call above the \lquote push eax\rquote  which actually pushes the value of \lquote eax\rquote  which is retrieved a few lines later for the c
-omparison. So, eax gets its value from that call, just above the call we just analyzed ! Let\rquote s check out that call shall we ? 
-\par 
-\par :0040122D E84C010000              \tab call 0040137E   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Let\rquote s check out this call
-\par :00401232 50                      \tab \tab push eax\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Eax is saved for comparison !
-\par :00401233 687E214000          \tab push 0040217E
-\par :00401238 E89B010000              \tab call 004013D8\tab  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  We just checked out this call
-\par :0040123D 83C404                  \tab add esp, 00000004  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Stack clearance
-\par :00401240 58                      \tab \tab pop eax\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Ahhhh..popped here !
-\par :00401241 3BC3                    \tab \tab cmp eax, ebx  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Compare !
-\par :00401243 7407                    \tab \tab je 0040124C  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Good guy or bad guy ??
-\par 
-\par }{\b\f2\fs16\ul\cf16 We\rquote re inside the call at 0040122D : (Get an Ascii chart if you get confused)
-\par }{\f2\fs16\cf16 
-\par :0040137E 8B742404                \tab }{\b\f2\fs16\cf16 mov esi, dword ptr [esp+04]}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Any guesses ? The
-\par }\pard \li3600\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 name I input ofcourse ! The memory location that contains that name is stored in esi.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :00401382 56                      \tab \tab }{\b\f2\fs16\cf16 push esi}{\f2\fs16\cf16    }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  Store my sweet name
-\par :00401383 8A06                    \tab \tab }{\b\f2\fs16\cf16 mov al, byte ptr [esi]}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Move first letter \endash  \lquote S
-\rquote 
-\par :00401385 84C0                    \tab \tab }{\b\f2\fs16\cf16 test al, al}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  End of string or zero ?
-\par :00401387 7413                    \tab \tab }{\b\f2\fs16\cf16 je 0040139C}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  If yes, jump here
-\par }\pard \fi-3600\li3600\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :00401389 3C41                   \tab }{\b\f2\fs16\cf16 cmp al, 41}{\f2\fs16\cf16    }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}
-{\f2\fs16\cf16  Compare first letter to hex value 41, which is the same as decimal value 65. And what is 65 ? It\rquote s the ascii value for capital \lquote A\rquote 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :0040138B 721F   \tab \tab }{\b\f2\fs16\cf16             jb 004013AC}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  Jump is ascii value is less  
-\par }\pard \fi-3600\li4320\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 \tab \tab than 65 (i.e. capital \lquote A\rquote )
-\par }\pard \fi-3600\li3600\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :0040138D 3C5A                    \tab }{\b\f2\fs16\cf16 cmp al, 5A}{\f2\fs16\cf16    }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}
-}{\f2\fs16\cf16  Ascii value is greater than capitol Z ? This check is made to see if we entered any simple letters. The idea of this code is to convert simple letters to capitols. If you\rquote re in the range of  A-Z you\rquote re fine. But if you
-\rquote re in the simple letters region, these lines of code will convert everything in \lquote SopheCumen\rquote  to capitols.
-\par :0040138F 7303                    \tab }{\b\f2\fs16\cf16 jnb 00401394}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- If greater than the ascii value of Z, then jump to 00401394
-\par :00401391 46                      \tab }{\b\f2\fs16\cf16 inc esi}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Increment esi, so that \lquote o\rquote 
- will be checked next in \lquote SopheCumen\rquote ..then comes \lquote p\rquote  then \lquote h\rquote  then \lquote e\rquote  and so on.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :00401392 EBEF                    \tab \tab }{\b\f2\fs16\cf16 jmp 00401383}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  Loop back to beginning
-\par }\pard \fi-3600\li3600\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :00401394 E839000000              \tab }{\b\f2\fs16\cf16 call 004013D2}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt
-\f14\fs16}}}{\f2\fs16\cf16  This is a call that converts all letters to capitols, as shown above in 0040138F
-\par :00401399 46                      \tab }{\b\f2\fs16\cf16 inc esi}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  
-The previous line wont be reached if the above jump was made, so esi is incremented here.
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :0040139A EBE7                    \tab }{\b\f2\fs16\cf16 jmp 00401383}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  Loop back to beginning
-\par }\pard \fi-3600\li3600\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :0040139C 5E                      \tab }{\b\f2\fs16\cf16 pop esi}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  esi has the address of the name in capitals, i.e. \lquote SOPHECUMEN\rquote 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :0040139D E820000000              }{\b\f2\fs16\cf16 \tab call 004013C2}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
-\f2\fs16\cf16  Aahhh\'85..the actual call atlast !!
-\par :004013A2 81F778560000            \tab }{\b\f2\fs16\cf16 xor edi, 00005678
-\par }{\f2\fs16\cf16 :004013A8 8BC7                    }{\b\f2\fs16\cf16 \tab mov eax, edi
-\par }{\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 Lets check out the call at 0040139D which actually does the calculation !
-\par }{\f2\fs16\cf16 
-\par :004013C2 33FF                    }{\b\f2\fs16\cf16 xor edi, edi}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Edi = 0
-\par :004013C4 33DB                   }{\b\f2\fs16\cf16 xor ebx, ebx}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Ebx = 0
-\par :004013C6 8A1E                   }{\b\f2\fs16\cf16 mov bl, byte ptr [esi] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ascii value for \lquote S\rquote  is moved to bl 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 (Remember that the ascii value is stored in its equivalent hex format in a register, not in decimal. Do a ?hex to see the decimal value in softice\'85
-or use the Accessories->Calculator for calculations)
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013C8 84DB                  }{\b\f2\fs16\cf16  test bl, bl}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- End of string reached ? 
-\par :004013CA 7405                    }{\b\f2\fs16\cf16 je 004013D1}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  If yes, jump to end
-\par :004013CC 03FB                   }{\b\f2\fs16\cf16 add edi, ebx }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  edi=ascii value of \lquote S\rquote  then edi=ascii value 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 of \lquote S\rquote  + ascii value of \lquote O\rquote  and so on\'85.in other words, edi=edi+ascii values of \lquote SOPHECUMEN\rquote  (bl is the lower bytes of the ebx register. Don
-\rquote t get confused, they\rquote re the same in general)
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 :004013CE 46                        }{\b\f2\fs16\cf16 inc esi}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- Get the next letter by incrementing esi
-\par :004013CF EBF5                  }{\b\f2\fs16\cf16  jmp 004013C6}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Our good old loop back to start !
-\par :004013D1 C3                       ret
-\par 
-\par So, this algorithm is so simple that we should be able to understand it simply by looking at it, and should be able to make code it in a high level language of your choice. Or you could simple write it straight in assembly. I have used C++ in my example. 
-However let me first tell you what exactly we have to do here. 
-\par 
-\par }{\b\f2\fs16\ul\cf16 Pay attention here ! Concentrate.
-\par }{\f2\fs16\cf16 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 You type in your username and serial number right ? Now you know that the program checks to see if you have typed in the proper serial number corresponding t
-o the name that you have typed in. For registering the software (not this crackme, but real software) you have to send them your name, and with the calculation, which we just saw, they will give you the serial number. When you enter the name and serial nu
-m
-ber, the program itself calculates to see if it is properly corressponding to each other. If it is, the program assumes that the author has given you your serial number, but little does it know that a smart cracker has done it instead ! So when you enter 
-\lquote SopheCumen\rquote , it is converted into \lquote SOPHECUMEN\rquote 
- and a calculation done on the ascii values. Basically they are just added up and XORed with 00005678 to give a value, which is compared to the value obtained from your serial number which you had input and aft
-er being calculated apon. To my utmost surprise, the only calculation the programmer has done to our \lquote 18107\rquote 
- serial number is, no calculation at all ! The code I explained at the start (in the first call we analyzed) just does the task of converting \lquote 18107\rquote  from the character variables we entered, to \lquote 18107\rquote 
- in decimal  and is stored in the edi register as \lquote 6CA47\rquote  in hexadecimal !! That\rquote s it ! Then edi is XORed and that is where we get some value which is stored in ebx, and compared with the XORed value after the calculation done to 
-\lquote SOPHECUMEN\rquote . Not difficult to understand, just read over if you don\rquote t. 
-\par 
-\par Now you should have understood what\rquote s going on here ! I have written a C++ code to do the serial number calculation from the name we input. Basically, what WE have to do is :
-\par 
-\par {\pntext\pard\plain\s15 \f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 1)\tab}}\pard \s15\fi-360\li360\nowidctlpar\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec\pnstart1\pnindent360\pnhang{\pntxta )}}\ls1\adjustright {
-\f2\fs16\cf16 Find the XOR of our name : \lquote SOPHECUMEN\rquote 
-\par {\pntext\pard\plain\s15 \f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 2)\tab}}\pard \s15\fi-360\li360\nowidctlpar\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec\pnstart1\pnindent360\pnhang{\pntxta )}}\ls1\adjustright {
-\f2\fs16\cf16 This xor should be the same as the xor done to our \lquote 18107\rquote  eventually, which is what the code below (which you saw earlier) implies :}{\i\f2\fs16\cf16 
-\par }\pard\plain \nowidctlpar\widctlpar{\*\pn \pnlvlcont\ilvl0\ls0\pnrnot0\pndec }\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par :00401240 58                              pop eax
-\par :00401241 3BC3                        cmp eax, ebx }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Both the xor values are compared
-\par }\pard\plain \s15\nowidctlpar\widctlpar{\*\pn \pnlvlcont\ilvl0\ls0\pnrnot0\pndec }\adjustright \cgrid {\f2\fs16\cf16 :00401243 7407                         je 0040124C
-\par 
-\par {\pntext\pard\plain\s15 \f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 3)\tab}}\pard \s15\fi-360\li360\nowidctlpar\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec\pnstart1\pnindent360\pnhang{\pntxta )}}\ls1\adjustright {
-\f2\fs16\cf16 So  we know that both the xor values have to be the same, of both \lquote SOPHECUMEN\rquote  calculation and \lquote 18107\rquote calculation to give the \lquote Correct Serial number\rquote  message.
-\par {\pntext\pard\plain\s15 \f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 4)\tab}}\pard \s15\fi-360\li360\nowidctlpar\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec\pnstart1\pnindent360\pnhang{\pntxta )}}\ls1\adjustright {
-\f2\fs16\cf16 So, if we look at the first chunk of code again, which does the serial number calculation, we should get the same serial number converted to hex ( do a ?register to see th
-e hex value on the left which is stored in the register, and the corresponding decimal value on the right), to the answer we get if we do a de-xor to the xor on the calculated answer to \lquote SOPHECUMEN\rquote 
-. A de-xor is removing the previous xor. This is done by simply XORing again. A double xor is the same as doing one xor and removing it.}{\i\f2\fs16\cf16 
-\par {\pntext\pard\plain\s15 \f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 5)\tab}}\pard \s15\fi-360\li360\nowidctlpar\widctlpar\jclisttab\tx360{\*\pn \pnlvlbody\ilvl0\ls1\pnrnot0\pndec\pnstart1\pnindent360\pnhang{\pntxta )}}\ls1\adjustright {
-\f2\fs16\cf16 So, when we xor the answer to \lquote SOPHECUMEN\rquote  (since the answer to \lquote SOPHECUMEN\rquote  is the same as the answer to \lquote 18107\rquote ) we get the hex value \lquote 6CA47\rquote  = \lquote 18107\rquote 
- in decimal !! That is the serial number we require for the name and serial number to be corresponding to each other !! (That\rquote 
-s what I entered as my serial number too, since I knew it before hand. The difference is that another serial number will give you the \lquote no luck there mate\rquote 
- message, because it does not correspond to the name entry. Whether the serial number is correct or not is not important. You have to understand how the code works !)}{\i\f2\fs16\cf16 
-\par }\pard \s15\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par So this is basically what this keygen does. All we have to do is to get the serial number, in this case \lquote 18107\rquote  from \lquote SopheCumen\rquote , which is all explained above. If we entered \lquote Einstein\rquote 
- for example, we will require the serial number corresponding to that name. The code below is developed AFTER understanding both the chunks of code resulting from the two calls, which I just analyzed earlier. Understand that to understand what\rquote 
-s explained below }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par 
-\par 
-\par 
-\par 
-\par }{\b\f2\fs16\ul\cf16 The code in C++ is shown below }{\f2\fs16\cf16 :
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16\cgrid0 # include <iostream.h>
-\par # include <conio.h>
-\par # include <string.h>
-\par void main()
-\par \{int edi=0, ebx=0, ascii,length,ans=0,serial;
-\par char name[16];
-\par clrscr();
-\par cout<<"\\n\\nPlease type in your name : ";
-\par cin >>name;
-\par length=strlen(name); //get length of name entered
-\par for (int count=0;count<=length;count++)
-\par \{ascii=name[count]; //get ascii values, one by one
-\par if (ascii>=97 && ascii<=122) 
-\par \{ascii=ascii-32; // convert to capitals
-\par name[count]=ascii;\}\} //restore name with capitols
-\par for (int count2=0;count2<=length;count2++) //loop
-\par \{ebx=name[count2]; //ebx=ascii of first character
-\par edi=edi+ebx;\} //edi=edi+ascii of first, second, third\'85\'85
-\par ans=edi^0x5678; //edi XORed with hex value 00005678
-\par serial=ans^0x1234; //serial number is the previous answer XORed with 
-\par \tab \tab \tab \tab //hex value 00001234
-\par cout<<"\\nYour serial number is    : "<<serial<<"\\n\\t\\t\\t\\t\\tEnjoy !:-";
-\par getch(); \} Compile this program and run it }{\f2\fs16\cf16\lang1024\cgrid0 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\cgrid0  
-\par 
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 There you go ! The keygen is such a small program in C++/C/Pascal/asm and you\rquote 
-re done ! You just have to understand the concept, get the the RIGHT code, and understand and observe how the
- code is implemented in the program to calculate the serial no. and compare. I have used a lot of repetition in my explanation of how the code works because a beginner to ASM and to understanding ASM code will find it a little difficult to understand. I h
-ave repeated to clarify and emphasise further on my point.
-\par 
-\par That\rquote s all for now folks !! Looking forward to seeing you again in my 8th tutorial ! Bye for now then ! }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\ul\cf16 ACKNOWLEDGEMENTS
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par I want to thank #Cracking4Newbies on E
-fnet for providing me with saviours in crisis situations I sometimes get myself into. Thanks also go out to Cruehead for his great crackmes, and specially this one, which is a very good one for beginners. Thanks also go out to heXc for encouraging me to p
-ublish my tutorials on his very resourceful LineZer0 website and all the members of LineZer0 !!
-\par 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 COPYRIGHT NOTICE : 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote 
-s me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
-\par 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 WHAT THE HECK DO WE CRACK FOR ??!
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of bet
-ter software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are crack
-e
-d for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee. This tutorial is only for educational purposes for people to understand how to
- crack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
-\par 
-\par }{\b\f2\fs16\ul\cf16 CONTACT ME :
-\par }{\f2\fs16\cf16 
-\par I can be contacted at }{\cs16\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
-\par Or you may see me on MIRC in the #Cracking , #Computers or #Phil
-osophy channel on Undernet. I would like to hear about further Window$ cracks or any others, and also comments on this tutorial, being bad or good ! Would you like further tutorials like these, which includes the \lquote thought\rquote 
- processes crackers go through ? Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
-\par }\pard \fi720\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par - SopheCumen
-\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+Introduction :		The approach I will be using here will be a little different as you may have noticed, to the other cracking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code MOV [EBP],00000001 but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, dont be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+
+A little about the program : Well…the program is a small crackme test, which is just another excerise for us crackers to see how good we are ;o)
+
+Contents : Deals completely with writing a simple keygen for this crackme file. A lot of assembly reading is involved as well as interpreting the code in a high level language. The reader will be left with a better understanding of assembly and how a programmers mind works when writing algorithms for serial number calculation.
+
+The tools required are     	- 	W32Dasm(8.9 is the version I use)
+-	SoftIce
+-   	A hex editor (Hex WorkShop is good)
+				
+-	A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+
+Get all these at http://soundream.esoterica.pt/crack_tools.htm
+
+Note 				-  	Knowledge of assembly is a must !
+
+A keygen ? What the heck is that ? 
+
+By now, you should be knowing what a keygen is. Well, if you dont, go read up on it. Hehe, just kidding. What am I here for ? Well, a keygen is basically a small program written by crackers for protections such as those requiring a name and serial number in order to register the software. This program, will have the same algorithm the actual program has, to calculate the actual serial number from the name you just typed in, and compare that to the serial number you typed in after the name. This is program can be written in either ASM itself, or by using a high level language of your choice. I will be using C++ for my examples. How does this name and serial number combination work ? Well, when you input a name in the registration box, and the serial number, and then click ok or press enter, the name you just entered is used by an algorithm in the program, and some calculations are done on the name. For example, if you typed in SopheCumen” as the name and 18107 as the serial number, the first letter may be taken, its ascii character found, and all the ascii characters of all the names may be stored somewhere, and compared to the numbers entered as the serial number by you, i.e. 18107. Keygens arent going to be this easy, trust me, but this was a simple example for you to understand how it works. So what do we have to do ? We have to understand completely the algorithm that uses this name we entered, and how this algorithm works, so that we can write an exact algorithm in ASM (by copying the original source) or by rewriting it in C/C++/Pascal/Even Visual basic , so that in the program we just made, when we type in the name we want to use as the name for the registration procedure, will find the corresponging serial number ! So we now can enter the name and the serial number in the actual registration box, and the software is registered, since the algorithm in the actual program will do the same calculation, and come up with the same registration name we came up with by using our own C++ program. Understanding the main algorithm is thus essential when it comes to writing a keygen.
+
+Ok, lets get to work. 
+
+By now, you should be quite familiar with getting to the actual comparison routine, since that is what I have explained in my previous three tutorials. If you havent read them, I recommend you to do so. First, lets run this crackme and get all the information we need. What do you see ? A file and help is all you see, (what more do you expect ? This is only a crackme, not an entire program ! ;) ) Go to help-> register and you will see name and serial number fields. Input some garbage values, and youll see the messagebox No luck there mate….well, the guy must be Australian, that is our first clue (heheh just kidding ;) ). This message can be checked out in Wdasm or you can put a bpx on Getdlgitemtexta, whichever you prefer. But you will easily find the comparison routine (not the exact one, but a call, which checks to see if the serial is correct or not). This is where our fun begins :-
+
+* Referenced by a CALL at Address:  interesting call 
+|:00401245   
+|
+:00401362 6A00                    push 00000000
+
+* Reference To: USER32.MessageBeep, Ord:0000h
+                                  |
+:00401364 E8AD000000      Call 00401416
+:00401369 6A30                    push 00000030
+
+* Possible StringData Ref from Data Obj ->"No luck!"   referring to the message on the No luck there…. messagebox. Basically, we should not get to this point, so what do we do ? Check for a conditional jump which jumps over this routine. No jumps seen above, so lets check out that call which makes us get here…it is at address |:00401245” as you can see above (in the first line of this snippet of code)
+                                  |
+:0040136B 6860214000              push 00402160
+
+* Possible StringData Ref from Data Obj ->"No luck there, mate!"  Invalid serial
+                                  |
+:00401370 6869214000              push 00402169
+:00401375 FF7508                      push [ebp+08]
+
+* Reference To: USER32.MessageBoxA, Ord:0000h
+                                  |
+:00401378 E8BD000000              Call 0040143A
+:0040137D C3    	                  ret
+
+So, heres we are :
+
+:0040121E E87D020000             Call 004014A0
+:00401223 83F800                 	     cmp eax, 00000000
+:00401226 74BE                          je 004012E6
+:00401228 688E214000              push 0040218E
+:0040122D E84C010000            call 0040137E
+:00401232 50                              push eax
+:00401233 687E214000              push 0040217E
+:00401238 E89B010000             call 004013D8
+:0040123D 83C404                    add esp, 00000004
+:00401240 58                              pop eax
+:00401241 3BC3                        cmp eax, ebx 
+:00401243 7407                        je 0040124C  This jump is what determines whether the correct serial was entered. The call two lines above, is the comparison routine. If eax is 00000000, the wrong serial was entered, and it will jump to the evil message No luck…. If it was wrong, it will continue with the code below. 
+
+:00401245 E818010000             call 00401362  heres that call which will take us to
+							that No luck there mate message.
+:0040124A EB9A                      jmp 004011E6
+
+We can see that this call is very important, since the code which actually checks if our serial number is correct has to be executed before this call ismade. The jump at 00401243 is also very important, since the check to see if eax is equal to ebx tells us that, this check must be what actually determines whether our name entered is the same as our serial number after the calculation. Well, sometimes it is not this damn easy. Since this is a crackme for a newbie, the code is comparatively easy. Well, the next thing that comes to our little minds, is that if there is a comparison, with eax and ebx, the call just above that comparison could well be the call which checks to see if we have actually input the correct name corresponding with our correct serial number. That is the most obvious thing as we take a look at the code. So lets go to that call shall we ?
+
+What I typed in :
+
+Name : SopheCumen
+Serial : 18107
+
+If youre using W32Dasm, just go to that call by pressing the right cursor key. Heres the code :
+
+:004013D8 33C0                    xor eax, eax    Make everything zero
+:004013DA 33FF                    xor edi, edi
+:004013DC 33DB                   xor ebx, ebx
+:004013DE 8B742404            mov esi, dword ptr [esp+04]  esi is loaded with the
+address of the memory location which contains the  serial number and name I entered ! The name is below the serial number in memory.
+
+:004013E2 B00A                    mov al, 0A	 al = 10 (0A in hex = 10 in decimal)
+:004013E4 8A1E                    mov bl, byte ptr [esi]   bl now has the ascii value for
+1…the first digit of the serial number I typed in ! Ascii of 4 is 49.
+:004013E6 84DB                    test bl, bl   I entered a zero ? Nope…so no jump below
+:004013E8 740B                     je 004013F5
+:004013EA 80EB30                sub bl, 30	 Some calculation here…substract 30
+from the ascii value of 1 (remember I typed in 18107 as the serial !)
+:004013ED 0FAFF8                imul edi, eax  multiply ax with di. ax=0A (10 in
+decimal) and edi = 0 for now. Store result in edi (which you should know by now)
+:004013F0 03FB                      add edi, ebx    add ebx and edi, store result in edi.
+:004013F2 46                           inc esi	            esi=esi+1 (simple aint it !!)
+:004013F3 EBED                    jmp 004013E2  A loop ! Just jump back to mov al, 0A 
+and keep going in a loop until end of my serial number is reached. The calculation will go on for 1-8-1-0-7 and when it comes to the 6th digit, which does not exist, bl=0 and at 004013e6 the test is made and if zero, the loop is exited. Check it out above.
+:004013F5 81F734120000       xor edi, 00001234  Interesting ! Edi holds the value of 
+all the calculations which you can see if you follow the algorithm above. Just do a dry run, i.e put the values 18107 as input for serial number, and with softice, you can trace and see how edi gets the value it holds. The multiplications, substractions and others are all used to give EDI the final value of the calculation. Edi therefore holds the answer. Here, the answer and 00001234(hex) is XORed together, and edi holds the new value.
+:004013FB 8BDF                    mov ebx, edi   Now the value is stored in ebx and
+						 program is exited.
+:004013FD C3                         ret   Return from that call tothis code.
+
+So, now you saw how the registration code we entered is messed around with and how edi is given a certain value. Now before this, we should have seen how the name we entered gets its value. However, since I was following our thought process, we got to this point first. Not to worry, now we get to the first part !
+
+Now after the return from this call, keep tracing with softice and you will see that there is a pop eax and then eax is compared to ebx before the decision to jump over the no luck there mate screen or not is made. So why did a pop eax happen ? Because eax obviously has some value with which the value of edi (later stored in ebx) is compared with. So, my first guess was that eax had the value of the calculations for SopheCumen, which is the name I input. There is a call above the push eax which actually pushes the value of eax which is retrieved a few lines later for the comparison. So, eax gets its value from that call, just above the call we just analyzed ! Lets check out that call shall we ? 
+
+:0040122D E84C010000              	call 0040137E    Lets check out this call
+:00401232 50                      		push eax	 Eax is saved for comparison !
+:00401233 687E214000          	push 0040217E
+:00401238 E89B010000              	call 004013D8	  We just checked out this call
+:0040123D 83C404                  	add esp, 00000004   Stack clearance
+:00401240 58                      		pop eax	 Ahhhh..popped here !
+:00401241 3BC3                    		cmp eax, ebx   Compare !
+:00401243 7407                    		je 0040124C   Good guy or bad guy ??
+
+Were inside the call at 0040122D : (Get an Ascii chart if you get confused)
+
+:0040137E 8B742404                	mov esi, dword ptr [esp+04]  Any guesses ? The
+name I input ofcourse ! The memory location that contains that name is stored in esi.
+:00401382 56                      		push esi    Store my sweet name
+:00401383 8A06                    		mov al, byte ptr [esi]   Move first letter  S
+:00401385 84C0                    		test al, al   End of string or zero ?
+:00401387 7413                    		je 0040139C  If yes, jump here
+:00401389 3C41                   	cmp al, 41    Compare first letter to hex value 41, which is the same as decimal value 65. And what is 65 ? Its the ascii value for capital A
+:0040138B 721F   		            jb 004013AC   Jump is ascii value is less  
+		than 65 (i.e. capital A)
+:0040138D 3C5A                    	cmp al, 5A    Ascii value is greater than capitol Z ? This check is made to see if we entered any simple letters. The idea of this code is to convert simple letters to capitols. If youre in the range of  A-Z youre fine. But if youre in the simple letters region, these lines of code will convert everything in SopheCumen to capitols.
+:0040138F 7303                    	jnb 00401394   If greater than the ascii value of Z, then jump to 00401394
+:00401391 46                      	inc esi   Increment esi, so that o will be checked next in SopheCumen..then comes p then h then e and so on.
+:00401392 EBEF                    		jmp 00401383  Loop back to beginning
+:00401394 E839000000              	call 004013D2  This is a call that converts all letters to capitols, as shown above in 0040138F
+:00401399 46                      	inc esi  The previous line wont be reached if the above jump was made, so esi is incremented here.
+:0040139A EBE7                    	jmp 00401383  Loop back to beginning
+:0040139C 5E                      	pop esi  esi has the address of the name in capitals, i.e. SOPHECUMEN
+:0040139D E820000000              	call 004013C2   Aahhh…..the actual call atlast !!
+:004013A2 81F778560000            	xor edi, 00005678
+:004013A8 8BC7                    	mov eax, edi
+
+Lets check out the call at 0040139D which actually does the calculation !
+
+:004013C2 33FF                    xor edi, edi   Edi = 0
+:004013C4 33DB                   xor ebx, ebx  Ebx = 0
+:004013C6 8A1E                   mov bl, byte ptr [esi]  ascii value for S is moved to bl 
+(Remember that the ascii value is stored in its equivalent hex format in a register, not in decimal. Do a ?hex to see the decimal value in softice…or use the Accessories->Calculator for calculations)
+:004013C8 84DB                   test bl, bl  End of string reached ? 
+:004013CA 7405                    je 004013D1  If yes, jump to end
+:004013CC 03FB                   add edi, ebx  edi=ascii value of S then edi=ascii value 
+of S + ascii value of O and so on….in other words, edi=edi+ascii values of SOPHECUMEN (bl is the lower bytes of the ebx register. Dont get confused, theyre the same in general)
+:004013CE 46                        inc esi  Get the next letter by incrementing esi
+:004013CF EBF5                   jmp 004013C6  Our good old loop back to start !
+:004013D1 C3                       ret
+
+So, this algorithm is so simple that we should be able to understand it simply by looking at it, and should be able to make code it in a high level language of your choice. Or you could simple write it straight in assembly. I have used C++ in my example. However let me first tell you what exactly we have to do here. 
+
+Pay attention here ! Concentrate.
+
+You type in your username and serial number right ? Now you know that the program checks to see if you have typed in the proper serial number corresponding to the name that you have typed in. For registering the software (not this crackme, but real software) you have to send them your name, and with the calculation, which we just saw, they will give you the serial number. When you enter the name and serial number, the program itself calculates to see if it is properly corressponding to each other. If it is, the program assumes that the author has given you your serial number, but little does it know that a smart cracker has done it instead ! So when you enter SopheCumen, it is converted into SOPHECUMEN and a calculation done on the ascii values. Basically they are just added up and XORed with 00005678 to give a value, which is compared to the value obtained from your serial number which you had input and after being calculated apon. To my utmost surprise, the only calculation the programmer has done to our 18107 serial number is, no calculation at all ! The code I explained at the start (in the first call we analyzed) just does the task of converting 18107 from the character variables we entered, to 18107 in decimal  and is stored in the edi register as 6CA47 in hexadecimal !! Thats it ! Then edi is XORed and that is where we get some value which is stored in ebx, and compared with the XORed value after the calculation done to SOPHECUMEN. Not difficult to understand, just read over if you dont. 
+
+Now you should have understood whats going on here ! I have written a C++ code to do the serial number calculation from the name we input. Basically, what WE have to do is :
+
+1)	Find the XOR of our name : SOPHECUMEN
+2)	This xor should be the same as the xor done to our 18107 eventually, which is what the code below (which you saw earlier) implies :
+
+:00401240 58                              pop eax
+:00401241 3BC3                        cmp eax, ebx  Both the xor values are compared
+:00401243 7407                         je 0040124C
+
+3)	So  we know that both the xor values have to be the same, of both SOPHECUMEN calculation and 18107calculation to give the Correct Serial number message.
+4)	So, if we look at the first chunk of code again, which does the serial number calculation, we should get the same serial number converted to hex ( do a ?register to see the hex value on the left which is stored in the register, and the corresponding decimal value on the right), to the answer we get if we do a de-xor to the xor on the calculated answer to SOPHECUMEN. A de-xor is removing the previous xor. This is done by simply XORing again. A double xor is the same as doing one xor and removing it.
+5)	So, when we xor the answer to SOPHECUMEN (since the answer to SOPHECUMEN is the same as the answer to 18107) we get the hex value 6CA47 = 18107 in decimal !! That is the serial number we require for the name and serial number to be corresponding to each other !! (Thats what I entered as my serial number too, since I knew it before hand. The difference is that another serial number will give you the no luck there mate message, because it does not correspond to the name entry. Whether the serial number is correct or not is not important. You have to understand how the code works !)
+
+So this is basically what this keygen does. All we have to do is to get the serial number, in this case 18107 from SopheCumen, which is all explained above. If we entered Einstein for example, we will require the serial number corresponding to that name. The code below is developed AFTER understanding both the chunks of code resulting from the two calls, which I just analyzed earlier. Understand that to understand whats explained below 
+
+The code in C++ is shown below :
+# include <iostream.h>
+# include <conio.h>
+# include <string.h>
+void main()
+{int edi=0, ebx=0, ascii,length,ans=0,serial;
+char name[16];
+clrscr();
+cout<<"\n\nPlease type in your name : ";
+cin >>name;
+length=strlen(name); //get length of name entered
+for (int count=0;count<=length;count++)
+{ascii=name[count]; //get ascii values, one by one
+if (ascii>=97 && ascii<=122) 
+{ascii=ascii-32; // convert to capitals
+name[count]=ascii;}} //restore name with capitols
+for (int count2=0;count2<=length;count2++) //loop
+{ebx=name[count2]; //ebx=ascii of first character
+edi=edi+ebx;} //edi=edi+ascii of first, second, third……
+ans=edi^0x5678; //edi XORed with hex value 00005678
+serial=ans^0x1234; //serial number is the previous answer XORed with 
+				//hex value 00001234
+cout<<"\nYour serial number is    : "<<serial<<"\n\t\t\t\t\tEnjoy !:-";
+getch(); } Compile this program and run it  
+
+There you go ! The keygen is such a small program in C++/C/Pascal/asm and youre done ! You just have to understand the concept, get the the RIGHT code, and understand and observe how the code is implemented in the program to calculate the serial no. and compare. I have used a lot of repetition in my explanation of how the code works because a beginner to ASM and to understanding ASM code will find it a little difficult to understand. I have repeated to clarify and emphasise further on my point.
+
+Thats all for now folks !! Looking forward to seeing you again in my 8th tutorial ! Bye for now then ! 
+
+ACKNOWLEDGEMENTS
+
+I want to thank #Cracking4Newbies on Efnet for providing me with saviours in crisis situations I sometimes get myself into. Thanks also go out to Cruehead for his great crackmes, and specially this one, which is a very good one for beginners. Thanks also go out to heXc for encouraging me to publish my tutorials on his very resourceful LineZer0 website and all the members of LineZer0 !!
+
+COPYRIGHT NOTICE : 
+
+This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey thats me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+
+WHAT THE HECK DO WE CRACK FOR ??!
+
+Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee. This tutorial is only for educational purposes for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday :) So we do need the knowledge. So we crack.
+
+CONTACT ME :
+
+I can be contacted at SopheCumen@hotmail.com 
+Or you may see me on MIRC in the #Cracking , #Computers or #Philosophy channel on Undernet. I would like to hear about further Window$ cracks or any others, and also comments on this tutorial, being bad or good ! Would you like further tutorials like these, which includes the thought processes crackers go through ? Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+
+- SopheCumen
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

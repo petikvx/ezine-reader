@@ -1,282 +1,278 @@
-{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset2 Symbol;}}
-{\colortbl ;\red192\green192\blue192;}
-\viewkind4\uc1\pard\qc\cf1\f0\fs16 An Investigation of\par
-Cryptography\par
-by\par
-SopheCumen\par
-For the \b L\b0 i\b n\b0 e\b Z\b0 e\b r\b0 0 Network\par
-2\super nd\nosupersub  June, 2000\par
-\pard\par
-\pard\li360\ri360\sb100\sa100\qc\ul\b Table of Contents\ulnone\b0\par
-\pard\li360\ri360\sb100\sa100\b 1. Introduction\par
-2. Executive Summary \b0\par
-\b 3. Cryptography - how its used, and why we need it \b0\par
-\b 4. Monoalphabetic Ciphers \b0\par
-4.1 Why Monoalphabetic Ciphers are unsafe \par
-\b 5. Polyalphabetic Ciphers \b0\par
-5.1 How do we make it more difficult to decrypt? \par
-5.2 The security offered by Polyalphabetic Ciphers \par
-\b 6. Complexity Theory \b0\par
-\b 7. Private Key Cryptosystems \b0\par
-\b 8. The Data Encryption Standard (DES) \b0\par
-8.1 The lack of security in the DES cryptosystem \par
-\b 9. Public Key Cryptosystems \b0\par
-\b 10. The RSA Cryptosystem \b0\par
-10.1 What makes the RSA so special ? \par
-10.2 Finding Primes, and the intractability associated with the RSA \par
-10.3 The Pollard Rho Heuristic \par
-10.4 Some known RSA breaking techniques in Cryptanalysis \par
-10.5 A fast factoring algorithm \endash  The ultimatum \par
-10.6 The future of the RC5 algorithm and the RSA. \par
-\b 11. Distributed Computing \endash  The key to a brute force attack \b0\par
-11.1 The DES 56 bit Cryptosystem \par
-11.2 The RSA 56 bit Cryptosystem \par
-\b 12. PGP (Pretty good privacy) \b0\par
-\b 13. Conclusion \b0\par
-\pard\par
-\pard\qj\b 1. Introduction \par
-\b0 World War II brought with it, one of the most devastating incidents of human history \endash  The Atomic Bomb. This project was kept secret from the enemy, and a sudden revelation resulted in an immediate end to the war, destruction, and loss of a considerable number of innocent lives.\par
-The Inter-Allied intelligence Operation \endash  Enigma, "was the greatest secret of World War II after the atomic bomb" \endash  as written by a prominent American Historian. The breaking of this sophisticated, \lquote un-crackable\rquote  encryption machine was one of the most spectacular events in terms of far reaching consequences combined with difficulty. Operation Enigma was one of the powerful weapons of the Anti-Nazi war coalition, whose secrets were revealed less blatantly than the after effects of the atomic bomb, because the governments felt the need to re retain its\rquote  secrets.\par
-\par
-With the rapid expansion in the linking of computers and the broadening of the Internet, protection of your private data from the hands of intruders becomes a necessity. Although the Internet does not allow direct methods of accessing the data on a network, or the data being redirected from one computer to another, there are methods in which that information can be retrieved by anyone who really wants to. It is therefore necessary to protect the data in some way, so that no one else, but the person who sends it, and the person who retrieves it will know the actual content of that data being passed. This is method of data security is called Cryptography. A cryptosystem or cipher system is a method of disguising messages so that only certain people can see through the disguise. Cryptography is the art of creating and using such cryptosystems.\par
-\b\par
-2. Executive Summary\par
-\b0 I will begin with the simplest types of encryption mechanisms, and go on to explaining the modern cryptosystems and why they are so effective. I have concentrated mostly on the RSA cryptosystem, since it implemented in many systems in modern security organizations. Instead of including all the different types of cryptosystems out there, I will concentrate on the important ones only in this essay. I will also stress on the difference between the RSA and DES and the difference in their encryption mechanisms, implementations and underlying technical details in a way a newcomer to the subject will understand. The discussions on RSA will also enable me to explain complexity theory and stress on its vital role as the base on which cryptosystems build on. I will end with an explanation of Cryptanalysis, without which cryptography would be non existent.\par
-\b\par
-3. Cryptography - how its used, and why we need it\par
-\b0 Cryptography uses a process whereby the message or text, which is required to be kept secret, is converted into cipher text, which takes the form of disordered characters which is if no direct use to a person other than the intended recipient of that message. This ciphertext cannot be deciphered easily; i.e. the original message cannot be retrieved easily. The degree of difficulty involved in decrypting this message is what interests cryptanalysts and cryptologists. This implies that, even if the encrypted cipher text gets into the hands of a troublemaker, that person will not be able to read the message unless he decrypts it, which is infeasible (as explained later on in the essay).\par
-\par
-Cryptography is used in many other areas other than on the Internet or email applications. Some examples of where cryptography can be applied is during the withdrawal of money. The user enters his secret PIN number which is combined with his bank card number which he inserts into the teller machine to give cipher text which is compared inside the machine to verify the user\rquote s input. The cipher text ensures that no one who has access to the files of this machine will be able to decrypt the code and get the all-important PIN number, even if he has the user\rquote s bank card/bank card number. This and many other daily uses of cryptography mostly in the internet community, takes us into the discussion about how all this works, and its modern applications.\par
-\par
-Cryptography is security. We need it to have secure transactions and to have a sense of privacy. That privacy may be for personal reasons, or a whole organization may depend on it. It may be to protect your interests or to prevent unauthorized access to important data in the form of money or confidential information. I will now begin my explanation of cryptography by explaining how simple cryptosystems systems work.\par
-\b\par
-4. Monoalphabetic Ciphers \par
-\b0 To begin with, the most basic of cryptosystems are called Ciphers. They work by simply \lquote shifting\rquote  the alphabet (which could be a-z or A-Z) a few positions ahead in the alphabet. For example, consider the following sentence: \par
-\pard\b\i\par
-I teach cryptography\b0 . By shifting each letter in the sentence above, a position ahead in the alphabet, we get: \b K ufbdi dszquphsbqiz \b0\par
-\pard\qj\i0\par
-Which becomes the encrypted sentence. We can shift it as many places as required, but the basic idea is to encrypt it using cipher \lquote substitution\rquote . This method, however, is not secure. If a third party does get their hands on it, they will be able to decrypt it with not much effort. An explanation follows. \par
-\b\par
-4.1 Why Monoalphabetic Ciphers are unsafe \par
-\b0 Since we can only shift the alphabet a certain number of times, it will only take a linear amount of time to crack it. This means, as the size of the alphabet grows, the time it takes to crack this encrypted sentence grows linearly. Take an example : If the encrypted message was "phhw ph wrgdb" we can decrypt it by shifting each letter in that sentence, one place to the right to get "qiix qi xshec"\i .\i0  You shift it one more time, and you will get another combination. (Note: If you reach \lquote z\rquote  whilst shifting, begin from \lquote a\rquote  again). When you shift it 22 times, you will get "meet me today"\i .\i0  Therefore, all it requires is shifting of the letters to the right, and can be done using a simple C program as shown in the below: \par
-\par
-//Assuming the encrypted sentence is stored in the array \lquote encrypted[13]\rquote  \par
-int ASCII = 0; //To store ASCII values of the characters \par
-char letter; //To store character by character in the encrypted sentence \par
-for (int gramcheck=1; gramcheck<=25; gramcheck++) \par
-\{ \par
-\pard\li720\ri720\sb100\sa100\qj grammarCheck(decrypted); //This checks to see if the decrypted message makes sense, \par
-//if it does, the correct substitution was used, and the message was decrypted\par
-\pard\qj for (int arrayItem =1; arrayItem <13; arrayItem ++) //Loop until end of array \par
-\pard\li720\ri720\sb100\sa100\qj for (int shift = 1; shift <=25; shift++) //Cipher Substitution 25 times \par
-\{ letter = encrypted[arrayItem]; \par
-ASCII = letter; //Getting ASCII characters of letter \par
-ASCII = ASCII + shift; //Substitute 1 time, then 2 times\'85. \par
-letter = ASCII; //Convert ASCII back to character \par
-decrypted[arrayItem] = letter; //Store in decrypted array \par
-\} \par
-\pard\qj\} \par
-\b\par
-5. Polyalphabetic Ciphers \par
-\b0 The Germans used Polyalphabetic Ciphers for their Enigma System. This involved something called 'rotors\rquote  which were used to make the cryptosystem more secure than the one considered above. An explanation of the Cipher System the Enigma was based on is explored below. \par
-If we can make this cipher substitution a little bit more complicated, such as, shifting some letters by a different number of positions to other letters in the same sentence, we will not be able to crack it in the same way that I had explained earlier. These ciphers are called Polyalphabetic Ciphers. \par
-For example : The first letter of the following sentence is shifted by 3, the second by 6 and the third by 2. (Spaces are not included in this example) We continue this \i same\i0  sequence for the rest of the sentence. \par
-\ul Original \ulnone :\i  the government\i0  \ul Encrypted\ulnone  : \i wng juxhxppkpw\i0  \par
-Now if we want to crack this, we have to consider how many combinations there are. (Assuming we are attempting a \lquote brute force\rquote  crack, where we have to try all combinations). Each letter in that encrypted sentence can have from 1 to 25 shifts. This means, the number of steps required to crack it are : 25\super\b 3\b0  \nosupersub . In more general terms, its 25\super\b n\nosupersub\b0 , where n is the number of characters we can apply the algorithm at a time, since we have rotated the first three characters only, and this sequence is repeated for the rest. The \lquote 25\rquote  used above is the number of letters in the alphabet we are using (a->z). If it is with capital letters inclusive, it will be 51\super\b n\nosupersub\b0 (0->51=52). Basically what is implies is that if we crack the first 3 letters of the sentence which have a different shift, we can apply that same shift to the letters 4,5,6 and 7,8,9 etc . We will then decrypt the entire sentence! \par
-\b\par
-5.1 How do we make it more difficult to decrypt? \par
-\b0 1) One way is to increase the number of letters that have different amounts of \lquote shifts\rquote . In the above example it was three. So we could give different \lquote rotations\rquote  to about 10 letters in the sentence and continue this pattern for the rest of the sentence. The higher the block size, the harder it is to crack or decrypt. \par
-2) Another way of making the Cipher more difficult to crack, is by mapping each letter in the alphabet to one of the 25 other letters in the alphabet for encryption. For example : \par
-\b\par
-A B C D E F G \b0 H etc. : The alphabet . . . \par
-K S P R A X Q L etc. : and what it is mapped to \par
-\par
-In the above example, each character of the alphabet was mapped to one other character. We could also have one character mapped to two or more other characters, which will complicate any attempted, crack. But this second option will require an additional piece of software to get the meaning out of the decrypted sentence. Take another example: \par
-\b\par
-A B D E H I L R S T U Y \par
-\b0 K S R K J P B Z T O X Q \par
-\ul\par
-Note : Only the required alphabet was mapped in the above example. \par
-\ulnone Now if the original message read : \i ABIDE BY THE RULES \i0\par
-The encrypted message will read : \i KSPRK SQ OJK ZXBKZ \i0\par
-And on decryption, it could read: \b\i E\b0 BID\b E\b0  BY THE RUL\b A\b0 S \i0 (because A and E have the same character mapped onto it during encryption/decryption). This could be fed into a translator for a grammar/semantics check, which should give back the original sentence. \par
-This method of arbitrary mixing of the letters gives a higher complexity for cracking the program. Since each letter could be mapped onto any of the 25 other letters (as in the first example), there are 25\b !\b0  Possibilities of what the encrypted text could be. This is because the same letter cannot be used twice. If we use the second example, the number of possibilities are 25\super\b 25 \nosupersub\b0 . \par
-\b\par
-5.2 The security offered by Polyalphabetic Ciphers \par
-\b0 Although computers cannot handle such a large amount of combinations, these methods are still weak, since brute force cracking is not the only way to decrypt the code. By recognizing patterns in the encrypted text, a decryption algorithm for the above can be made by an experienced cryptanalyst. The more secure standards used in modern cryptography are discussed next. \par
-\b\par
-6. Complexity Theory \par
-\b0 To understand more complex cryptosystems, it is required for the reader to have a basic understanding of something called complexity theory. This theory is backed up with a considerable amount of research done in the computer science field, and what we need to know deals with the rates of growth of basic mathematical equations.\par
-\par
-Consider the quadratic equation x\super\b 2\nosupersub\b0 +2x+4. The member that grows the fastest in this equation is the x\super\b 2 \nosupersub\b0 value. This implies that as the variable \lquote x\rquote  becomes larger, the 2x+4 part of the equation becomes quite irrelevant, because the x\super\b 2 \nosupersub\b0 will be growing much faster and expanding more rapidly. All equations can be handled in this way, where the highest power, or the most significant member of the equation is all we have to consider. If we have \lquote x\b !\b0  + 4\rquote , the only significant part of the equation which grows most rapidly for large \lquote x\rquote  is the x\b !\b0 .\par
-Another thing to consider is the time it could take a computer to solve an equation or problem, of different complexity levels, determined by the equations considered above (and many more, such as linear, algorithmic etc.) Complexity, is therefore how complex that problem is in terms of time taken to solve it by modern computing power, which is proportional to the number of steps it has to take to solve the problem. A problem with quadratic complexity for example, is one in which the value of the output doubles for every input. Sometimes this input is measured in terms of the number of digits in the length of the input, and sometimes as the size of the input itself. For a quadratic, a computer would have to double the amount of calculations it has to do on that input, which means the processor has to double the number of steps it needs to produce an output for every input. With modern computing power, where powerful computers may operate at a rate of 20 nano seconds per execution of an instruction, this complexity of the order of n\super\b 2 \nosupersub\b0 is not much of a problem. If this complexity increases to exponential, or factorial, then that is when the problem arises.\par
-\ul\par
-Consider the data below:\par
-\ulnone n\super\b 2\nosupersub\b0  n\super\b 3\nosupersub\b0  n\super\b 6 \nosupersub\b0 2\super\b n\nosupersub\b0  n\b ! \b0\par
-\b 5 \b0 25 125 15625 32 120\par
-\b 10 \b0 100 1000 1 x 10^6 1024 3.6 x 10^6\par
-\b 15 \b0 225 3375 11 x 10^6 32768 1.3 x 10^12\par
-\b 20 \b0 400 8000 64 x 10^6 1 x 10^6 2.43x10^18\par
-\b 25\b0  625 15625 2.4 x 10^8 3.3 x 10^7 1.6 x 10^25\par
-\par
-We can see from the rates of growth above, that for inputs on the left hand side, 2\super\b n \nosupersub\b0 grows faster than the variables before it, although it gets off to a slow start. n\b ! \b0 grows the fastest, and when \lquote n\rquote  becomes larger and larger, the exponential and factorial equations grow faster than any other types of equations shown above. In fact, at large \lquote n\rquote , and as it grows larger, the amount of steps that have to be performed by an algorithm to solve a problem with a complexity greater than or equal to exponential, in a reasonable amount of time which can be calculated in seconds months or even years, becomes too large to be handled. At factorial complexity shown above, even supercomputers, or the use of distributed computing cannot solve the problem in reasonable time. This is termed \lquote intractable\rquote . Any algorithm which has a higher complexity than "n\super\b r\nosupersub\b0 " (which is said to be of polynomial complexity, and is the separator between tractable and intractable problems. Any problem before it is \lquote tractable\rquote  or is \lquote solvable\rquote  in less than polynomial time) is not solvable in a reasonable amount of time.\par
-\b\par
-7. Private Key Cryptosystems\par
-\b0 We can now discuss real applications based on cryptography. What follows is a detailed explanation of its uses in modern communications.\par
-For a secure communication through e-mail or other forms of communication, between two or more users, a public key cryptosystem forms the backbone of that \lquote private\rquote  conversation. It involves a public and private key and each individual involved in this communications process will own his or her own private key. The public key is the algorithm or program which makes the message unreadable, that becomes available to the \lquote public\rquote , or to the people who may want to send this particular person a message. It is represented diagrammatically below:\par
-In the example below, Person A wants to send a message to Person B.\par
-\b\par
-Person A --> Person B\par
-\par
-\pard{\pntext\f1\'B7\tab}{\*\pn\pnlvlblt\pnf1\pnindent360{\pntxtb\'B7}}\fi-360\li720\b0 Person B makes his public key available to the public, which includes Person A \par
-{\pntext\f1\'B7\tab}Person A encrypts the message using Person B\rquote s public key \par
-{\pntext\f1\'B7\tab}Person A sends the message through the communications medium \par
-{\pntext\f1\'B7\tab}Person B receives the message, and applies his private key to decrypt it \par
-\pard\qj\b\par
-E.g\b0  Message\b  \b0 =>\b  A \sub\b0 encrypts \nosupersub (Message) --> \b B \sub\b0 dencrypts \nosupersub (Message) => Message\par
-In the above example, A encrypts the message, and B decrypts it to get back the original message. For this to work, the encryption process must be the inverse of the decryption process.\par
-For example, lets assume that we are to encrypt a sentence by getting the ASCII characters of each letter, and then multiply it by two (assuming the alphabet is a-z for now). We would then have to make the decryption algorithm divide each of those encrypted characters by two, to obtain the original result. However, if a person were to have a look at the algorithm for encryption and saw that it was simply multiplying the ASCII values by two, he would be able to figure out that to decrypt it, all he had to do was to divide it by two, therefore for this to work in practice :\par
-\par
-\pard\fi-360\li1440\tx1440 The decryption key should not be easily retrieved from the encryption key \par
-Encryption or decryption of the message should not be too complicated \par
-The decryption key should be kept completely secret \par
-\pard\qj\par
-If a third party or person is involved in this communications process, and he is trying to obtain the information by sniffing packets on a network, or simply intercepting the message in some way, one way in which he would do it is to swap the receiver\rquote s public key with his own, and would thus be able to decrypt the messages by the sender. The process is explained below:\par
-\b\par
-Terminology\b0 : E\sub\b x \nosupersub\b0 stands for encryption with \b x\b0\rquote s public key.\par
-D\sub\b x \nosupersub\b0 stands for decryption with \b x\b0\rquote s private key.\par
-\pard In other words, encryption is used with a public key, and decryption with a private key.\par
-\pard\qj A wants to send a message to C and this message is intercepted by B. B can\rquote t do anything with the message because he does not have C\rquote s private key. The message is either sent, or kept, or re-encrypted and sent. In the last two cases, C will not be able to read the message, but A can resend it, therefore B cannot do anything about it.\par
-\pard\li720\ri720\sb100\sa100\qj\b A --> B --> C\par
-\pard\qj\b0 E\sub\b C\nosupersub\b0 (M) --> B (cant decrypt) --> \b C \b0\par
-\par
-However, if B had swapped C\rquote s public key with his own, the following would happen :\par
-\b\par
-A --> B --> C\par
-\b0\par
-E\sub\b B\nosupersub\b0 (M) --> D\sub\b B\nosupersub\b0 (M) = M \b ;\b0  M --> M2 \b ;\b0  E\sub\b C\nosupersub\b0 (M2) --> D\sub\b C\nosupersub\b0 (M2) = M2\par
-In the above scenario, the message \lquote M\rquote  is altered into \lquote M2\rquote  by \b B\b0 , and \b C\b0  gets the altered message thinking that A had sent it. This is very dangerous indeed, if we consider the situation where a war going on between two countries, and the enemy sent false messages to the other country using the method above. There is a way to avoid this problem, and will be explained below.\par
-\b\par
-8. The Data Encryption Standard (DES)\par
-\b0 he DES is a Cipher, which is based on the private key cryptosystem. It was developed during the 1970\rquote s by the United States Government and was the official encryption algorithm of the U.S. It was certified in 1976 and was widely used to secure both U.S. and international commerce. The U.S. government strongly recommended and compelled industry to use this type of encryption with a 56-bit key, which was considered to be un-crackable. I will discuss the abstract concept underlying the operation of the DES Cryptosystem below. \par
-DES operates on a 64-bit block of plain-text. It had a combination of a substitution technique (mainly for confusion) and something called a transposition technique. They keys used were 64 bits long, although only 56 bits are really needed. The standard arithmetic and logic operations are used on up to 64 bit numbers. The encryption and the decryption algorithms are the same and the decryption key is the reverse of the encryption key. Because of this, both DES and the Cipher substitution method discussed earlier should keep the keys private. \par
-\b\par
-8.1 The lack of security in the DES cryptosystem \par
-\b0 In 1998, the DES 56 bit Cryptosystem was cracked by a non-profit organization, using a machine called the EFF DES cracker. This was done using equipment worth less than U.S. $250,000 and the crack was done in 3 days, thus putting the DES system in immediate danger. The organization designed and built the EFF DES Cracker to prove the U.S. Government wrong in their claims that only multi-million dollar distributed computing efforts could crack the DES encryption standards. \par
-Since many internet browsers used the 56 bit encryption standard (because its cheap in terms of time and money), and the United States government prevented export of keys larger than this, even 40 bit DES keys were used on some products. The 40 bit keys can now be cracked in less than an hour. Mathematically, breaking a 56-bit cipher requires just 65,000 times more work than breaking a 40-bit cipher. Breaking a 128-bit cipher requires 4.7 trillion billion times as much work as one using 56 bits, providing considerable protection against brute-force attacks and technical progress. \par
-A more secure alternative would therefore be to use 128 bit keys. The triple-DES, where the same algorithm is applied three times to increase the security in its encryption is also a much more secure method than using only a 56 bit encryption key. The triple DES uses three different keys for it\rquote s three round encryption in order to provide top notch encryption security. \par
-\b\par
-9. Public Key Cryptosystems \par
-\b0 Since the encryption key and the decryption key are the inverse of one another, we can say that encrypting a message first and then decrypting it will give back the original message as shown above. This should therefore allow : \b (Decrypt(Encrypt(Decrypt(Encrypt(M))))) --> M\b0 . Basically what happens above is that the encryption and decryption \lquote cancel\rquote  each other out, giving back the original message. Regardless of how many times you encrypt \i and\i0  decrypt, you will end up with the original message M. This will allow us to go further than simply encrypting and decrypting in a communications process. It will allow us to use \lquote Signatures\rquote  which will allow a sender to specify who he is to the receiver. In the following example, John wants to send a message to Carol: \par
-John : Has Carol\rquote s \b public\b0  key \par
-Carol : Has John\rquote s \b public\b0  key \par
-\b\par
-Note: \b0 The words \lquote decrypt\rquote  means the same as \lquote encrypt\rquote  when a user applies these algorithms for the first time to a message. It basically does a set of actions which makes the message unreadable. \par
-\pard\fi-360\li1440\tx1440\par
-John first decrypts the message using his own \b private\b0  key \par
-He then encrypts the message using Carol\rquote s \b public \b0 key (which is NOT the inverse of his private key) \par
-Carol receives the message, and knowing that it is from John, decrypts the message using her \b private\b0  key \par
-Then she encrypts the message using John\rquote s \b public\b0  key (which is available to the public). This is the assurance that the message came from John. \par
-\pard\qj\par
-The involvement of a third party in this situation is pointless, as all he will be able to do is to block the message as in the previous example with the private key cryptosystem. He cannot in anyway alter, or read the message. \par
-\b\par
-10. The RSA Cryptosystem \par
-\b0 The RSA Algorithm was named after Ronald Rivest, Adi Shamir and Leonard Adelman, who first published the algorithm in April, 1977. Since that time, the algorithm has been employed in the most widely-used Internet electronic communications encryption program, Pretty Good Privacy (PGP), which I will discuss in the next section. It is also employed in both the Netscape Navigator and Microsoft Explorer web browsing programs in their implementations of the Secure Sockets Layer (SSL), and by MasterCard and VISA in the Secure Electronic Transactions (SET) protocol for credit card transactions. \par
-\b\par
-10.1 What makes the RSA so special ? \par
-\b0 To overcome this problem of being able to brute force crack a message by finding the correct key, the RSA cryptosystem adopts a method of finding the public and private keys from a number which would make its reverse an intractable process. Firstly, we will have to understand this \lquote intractable\rquote  nature involved in the RSA cryptosystem. An explanation follows. \par
-\par
-The RSA cryptosystem uses what is known as a one way system. This means that, finding the solution to a problem such as the square of 26 is easy even for a person to do without using a pen and paper. However, the square root of 676 will not be easily solved, even with a pen and paper. This is called a one way system, and the RSA uses this concept of a \lquote one way function\rquote  to its extent. It also uses a concept known as modular arithmetic. Firstly, modular arithmetic will be represented in the way shown below:\par
-\par
-\pard\qc\b 6 = (8+10) mod 12,\par
-\pard\qj\b0\par
-Where mod 12 means, 12 (or multiples of 12) are subtracted from 8+10 to give the result \lquote 6\rquote . If this idea were to be taken further, we will see that mod 12 means the same thing as divided by ten, and giving a remainder (6 in this case). The divisor is not considered. The RSA system takes the message, and uses modular arithmetic to transform that complete message, or parts of that message into its encrypted form, which is the remainder in this case.\par
-\par
-In the RSA system, the numbers are multiplied instead of adding them. I.e., instead of adding 8 with ten, the RSA system multiplies one number by itself, a certain number of times. E.g.\par
-\par
-\pard\qc\b 4 = (8*8) mod 12\par
-\par
-\pard\qj\b0 The \lquote 8\rquote  could be multiplied more than twice, to give the formula 8\super\b e \nosupersub\b0 , where \lquote e\rquote  is the number of times it is multiplied by itself. This is exactly what happens to the message \lquote M\rquote  which needs to be encrypted. It is taken as part, or in whole, and multiplied by itself a certain number of times (e) until it is large enough, then the product is divided (Or in other words, subtracted many times) by a modulus \lquote n\rquote , where \lquote n\rquote  was 12 in the previous examples. The remainder (4 in the previous example) is the remainder, the ciphertext. It can be represented by the general formula :\par
-\par
-\pard\qc\b ciphertext = (M)\super e\nosupersub  mod n\par
-\par
-\pard\qj\b0\par
-10.1.1 \ul The use of two large prime numbers \ulnone\par
-Now, this \lquote n\rquote  is a composite number which was obtained by multiplying two large prime numbers. \lquote n\rquote  is therefore very large (about 200 digits long.) To decrypt this message, we have to use the decryption key \lquote d\rquote , which is defined as : \par
-\par
-\pard\qc\b d = e\super -1\nosupersub  mod ((p-1)*(q-1)) \par
-\par
-\pard{\pntext\f1\'B7\tab}{\*\pn\pnlvlblt\pnf1\pnindent360{\pntxtb\'B7}}\fi-360\li720\b0 The pair of numbers \i (e,n)\i0  is the RSA public key. \par
-{\pntext\f1\'B7\tab}The pair of numbers \i (d,n)\i0  is the RSA secret key. \par
-\pard\qj\par
-If a person wanted to read this message by intercepting it, he would try to find \lquote d\rquote  by obtaining \lquote p\rquote  and \lquote q\rquote . To find \lquote p\rquote  and \lquote q\rquote , he would have to factor \lquote n\rquote . This is discussed next. \par
-\b\par
-10.2 Finding Primes, and the intractability associated with the RSA\par
-\b0 Since the RSA is a one way system, there has to be some way of finding the two prime numbers mentioned above (p and q). If this was to be done using the most obvious method, of dividing a number \lquote n\rquote  with all the numbers before it (excluding one), or dividing it with numbers from 2 up to the integer value of n/2, we would be fine for smaller numbers. The number 25 for example, will only need to be divided by 11 numbers (from 2 up to 12 inclusive), and the number \lquote 151\rquote  will only have to be deviled by 74 numbers before it. However, as the number of integers increase, the number of tests to be done on that number also increases. For a 150 digit number, the number of tests to be done will not be completed even if a computer runs continuously for billions of years. Even if this algorithm was made more affective it would still not allow the computation to be completed in a reasonable amount of time. \par
-\par
-10.2.1 \ul Probabilistic Prime Testing \ulnone\par
-A better algorithm to do this task makes use of \lquote probability\rquote  in mathematics. It relies on the fact that for any composite number \lquote n\rquote , half the numbers before it should divide it exactly. Assuming \lquote n\rquote  is 50, the probability of choosing a random number before 50, and that number not being a divisor of it would be 25/50, which is \'bd. If we choose another number, the probability that both the numbers are \b not \b0 divisors of 50 would be 25/50*25/50 which equals \'bc. If we keep doing this, the probability of the random numbers chosen not being a divisor of \lquote n\rquote  has the general formula : \b\'bd\super n\nosupersub\b0  where \lquote n\rquote  is the number of times we choose numbers less than the number in question. If we repeat this process many times, the probability becomes smaller and smaller, and we can eventually reach a stage where we can be quite certain that the number is not a composite number, i.e. that it is prime. Using this method, we can find prime numbers of even a 150 to 200 digit number in polynomial time, and be quite certain (even 99.9% certain depending on how large our \lquote n\rquote  is) that the number we obtained is indeed prime. Finding two such prime numbers will enable us to calculate \b p*q\b0  in the equation above, to give \lquote n\rquote . The reverse process, which is the factorization of \lquote n\rquote  to give p and q, is intractable, and is discussed in detail in the next section. In accordance with the DES cryptosystem, increasing the number of digits of \lquote n\rquote  of the RSA will lead to a longer encryption/decryption time, which is an inconvenience when speed is of the essence. \par
-\b\par
-10.3 The Pollard Rho Heuristic \par
-\b0 Now I will discuss how secure the RSA cryptosystem really is. Since the only method to crack it would be to factorize \lquote n\rquote  into \lquote p\rquote  and \lquote q\rquote , I will be describing the Pollard Rho large number factoring heuristic, which has the characteristic that it will almost always factor a large number \lquote n\rquote  in \b n\super\'bd\nosupersub  \b0 steps. The algorithm used is shown below: \par
-\par
-\pard\fi-360\li720\tx720 Choose a number, \i N\i0 , you wish to factor \par
-Pick two random numbers (mod \i N\i0 ), \i x\i0  and \i y\i0  \par
-Is the difference, \i x\i0 -\i y\i0  is 0 (mod \i N\i0 )? \par
-\par
-\pard{\pntext\f1\'B7\tab}{\*\pn\pnlvlblt\pnf1\pnindent360{\pntxtb\'B7}}\fi-360\li1440 YES - You found a factor, namely gcd(\i x\i0 -\i y\i0 , \i N\i0 ) \par
-{\pntext\f1\'B7\tab}NO - go back to step 2 \par
-\pard\qj\par
-The time required by this program to factor the products of two large prime numbers varies greatly. It depended on such things as whether the two primes were close together or not and whether the digits making up the primes were random or had a lot of repeated digits. Averaging the time taken for many factorizations, we will come up with an average time of 2.4 seconds to factor a 40 digit number. \par
-10.3.1 \ul The exhaustive search in the future. \ulnone\par
-Even when computers do get more powerful in the future, Moore\rquote s law states that the capacity of integrated circuits (memory size, number of transistors etc.) doubles yearly. This means it increases by a factor of one hundred in about ten years. Since this fact had held true from the 1970\rquote s , even if processing power reaches a hundred fold increase, the largest number that can be factored by the Pollard Rho heuristic, increases to 108 digits. This means that computers will be able to factor 8 more digits every 10 years in the same amount of time. If Moore\rquote s law continues to hold, RSA, with 200 digits will not be able to be cracked, even in the foreseeable future, or in the next few decades. \par
-\b\par
-10.4 Some known RSA breaking techniques in Cryptanalysis \par
-\b0 10.4.1 \ul The RC5 Algorithm \ulnone\par
-In order to understand Cryptanalysis, I will use the example of the RC5 algorithm incorporated in the RSA system. I will also explain the different approaches to cracking the RSA algorithm in modern research. \par
-The RC5 encryption algorithm was designed by Professor Ronald Rivest of MIT and first published in December 1994. This algorithm has attracted the attention of many of the researchers in the cryptographic community in the intention of assessing the quality of security offered by the RC5 algorithm. \par
-RC5 is a fast block cipher designed to be suitable for both software and hardware implementation. It can work on a variable block size and a variable-length secret key. This provides the opportunity for great flexibility in both the performance characteristics and the level of security. One significant feature of the design of RC5 is its simplicity; encryption is based on only three operations: addition, exclusive-or, and rotation. Thus, it makes RC5 both easy to implement, and very importantly, more amenable to analysis than many other block ciphers. \par
-\par
-10.4.2 \ul Cryptanalysis \endash  An abstract \ulnone\par
-This is an area of study, which deals with the analysis of encryption algorithms in order to find out how effective they are in providing good encryption of data with current computing standards and processing power. It deals with finding attack methods, with which an algorithm\rquote s effectiveness can be measured. \par
-I had explained exhaustive search earlier, and will be explaining the other more realistic methods used in modern Cryptanalysis. \par
-\par
-\pard{\pntext\f1\'B7\tab}{\*\pn\pnlvlblt\pnf1\pnindent360{\pntxtb\'B7}}\fi-360\li720\ul\i Differential Cryptanalysis \ulnone\i0 deals with taking two plain-texts with a certain difference between them. The difference is usually measured with an exclusive-or operation. \par
-\pard\li360\ri360\sb100\sa100\qj These two plain-texts are encrypted and the two corresponding ciphertexts are compared and their difference is associated with a constant, which has a probability of greater than half. Such a pair of the difference between the ciphertexts and the difference between the encrypted text is called a characteristic. Depending on the cipher and the analysis, the behavior of these characteristics can be useful in deriving certain bits of the key. \par
-\pard{\pntext\f1\'B7\tab}{\*\pn\pnlvlblt\pnf1\pnindent360{\pntxtb\'B7}}\fi-360\li720\ul\i Linear Cryptanalysis \ulnone\i0 is similar to cipher Cryptanalysis, in that it finds relations among certain bits of plain-text, ciphertext and key that hold with a probability of greater than half. This method also tries to exploit non-ideal behavior in the encryption form of the text (ideal would mean no information can be extracted about the encryption key from its corresponding ciphertext). In this way, it may be possible to identify linear approximations that can be used to obtain information about the encryption key, in order to crack the code. \par
-\pard\fi-360\li720\tx720\b\par
-A fast factoring algorithm \endash  The ultimatum \b0\par
-\pard\qj At present, there is no way of factorizing a large prime number, as those used in the RSA, in Polynomial time. However, there is a lot of research going on at the Concorde Organization where they are trying to solve a common factorial complexity problem. This problem is related to most other such intractable problems, and a solution to this will provide a solution to the rest of the intractable problems which are in this subset of \lquote non deterministic polynomial\rquote  problems. They have had considerable success with most large numbers dealing with that problem, but the problem still remains with some numbers in between, and therefor e the problem is not completely solved. Another approach could be quantum computing, based on quantum physics, which seems to be having a bright future, but not quite certain yet. These are all related to solving problems with similar complexities as factorization. \par
-Since the RSA relies entirely on the inability to factor large prime numbers, if a fast algorithm was indeed found for factorization, we will have to ask the question of whether this algorithm can solve very large prime numbers as those used in the RSA. If it can solve them in a reasonable amount of time (where the word \lquote reasonable\rquote  could be a time of about 2 years, depending on the significance of the encrypted message), then the RSA either: \par
-\pard\fi-360\li720\tx720 Has to increase in its key size in order to compensate for the improved factorization algorithm, or: \par
-Has to be eliminated completely, if the increase requires too much processing time and is not practical when applying it to PGP or other applications it is used for. \par
-\pard\qj We will always have a number that is too large to be factored, therefore in theory the RSA will always exist. However, with this increase, the key size will also increase and even when processing powers do increase, the situation where the key size is too inconvenient to be used, or where another cryptosystem of the future is faster at encrypting and decrypting than the RSA, which does not use factorization as its basis, may result in the elimination of the RSA. \par
-\b\par
-10.6 The future of the RC5 algorithm and the RSA. \par
-\b0 Not considering the fast factoring algorithm in the previous section, we can consider the future of the RSA with respect to current research and heading. The RC5 has the option of varying the key length, and thus the protection can be improved as needed in the future. Unnecessarily increasing the key length also introduces inconvenience because of the increase in time duration taken for encryption/decryption. Therefore, the future processing speeds will accept an increase in key size and the RSA cryptosystem can easily \lquote adapt\rquote . Some of the challenges, such as RC5 with a 40-bit, 48-bit and 56-bit keys which were carried out were solved within a number of months of the announcement of the Challenge and is discussed below. \par
-\b\par
-11. Distributed Computing \endash  The key to a brute force attack \par
-\b0 The idea behind it is the usage of hundreds of thousands of computers in order to increase the total processing power available for a decryption operation. This has indeed been done in the past with the DES cryptosystem as well as on the RSA. It is the extent of brute force attacks which implies that if the cryptosystem under scrutiny was un-crackable using the massive amounts of processing power that distributed computing provides, it will be un-crackable by any other brute force mechanisms. This mechanism utilizes \lquote idle\rquote  time on computers (if it is not a network dedicated to that particular cracking exercise) connected over a network, and uses a distributed medium on which the processing is done. This means the common task is broken up and divided amongst the many computers on that network.\par
-\b\par
-11.1 The DES 56 bit Cryptosystem\par
-\b0 Distributed computing was used to crack it by a worldwide alliance of computer enthusiasts, with nearly a 100,000 PCs around the world cracking at a rate of about 245 billion keys per second. The crack was made in 22 hours and 15 minutes.\par
-\b\par
-11.2 The RSA 56 bit Cryptosystem\par
-\b0 The distributed effort to decrypt the encoded message required massive computing power. There were 4000 teams participating in the challenge, processing over 7 billion keys each second at a combined computing power equivalent to more than 26 thousand high-end personal computers. The work was performed entirely using consumer PCs during off-hours or otherwise idle time. Add them all together, however, and you have the world's largest computer.\par
-\b\par
-12. PGP (Pretty good privacy)\par
-\b0 I would like to briefly explain PGP because of its wide acceptance by the Internet community. It is also an application of the RSA cryptosystem, and would therefore need a mention.\par
-Pretty Good Privacy is software used to encrypt a message over e-mail communications. The mechanism used in modern e-mails to encrypt its contents so that a person who gets a copy of the e-mail will not be able to read it, unless he has the private key to decrypt the message. It is also a public key cryptosystem and it uses the RSA encryption in order to hide its message. When a message is encrypted and sent, the person receiving it will be able to allow to read the message if he is the intended recipient, by using his/her private key to decrypt the message. PGP has become the de facto standard for encrypted communications over the Internet. The strong cryptographic algorithms employed, the open nature of the source code, informal peer review by civilian cryptographers, have all given PGP an aura of invincibility against potential eavesdroppers. At the present, PGP's reputation seems justified. Modern Cryptanalysis methods haven't discovered any glaring weaknesses and brute force attacks against 1024 bit and above keys is unrealistic. Barring undisclosed advances in factoring or quantum computing, we can speculate that government agencies have run into the same crypto-analytical roadblocks encountered by the civilian cryptographers.\par
-\b\par
-13. Conclusion\par
-\b0 While a strong algorithm is critical to the security of an encryption application, the general public seems to put too much faith in numbers and equations that proclaim an encrypted message can't be cracked. Popular quotes such as "it would take the amount of time the universe has existed to crack a message" or "it might be cracked with the same number of computers as there are atoms in the earth" sound like marketing hype. While computationally, the statements may be correct, they neglect a simple fact. There are numerous practical attacks that don't involve Cryptanalysis that can expose the contents of a PGP encrypted message as easy as peeling a banana. These attacks are cheap, efficient, sometimes difficult to detect, and may be elegantly simple. There's a very good chance they're currently being used during legal or unsanctioned law enforcement surveillance activities, government intelligence gathering operations, or corporate espionage efforts.\par
-\par
-It is therefore important to realize, as stated in the introduction, that although cryptography provides means in which to make a message unreadable or un-crackable by the enemy, it is only as safe as we make it. History has shown that planned attacks will eventually allow the enemy to get hold of the information although it is encrypted, if the public key mechanism is not properly and carefully utilized. This is because the only way of getting information from a source is not by cracking the encrypted messages, but also by using different mechanisms, which would fool or force the source from revealing that information.\par
-\par
-Personally, I feel Cryptography has a strong future ahead of it. Despite the advances in current research, such as what is going on at the Concorde Organization, where intractable problems are attacked, we will always be able to provide an upper limit to those problems we can solve. That upper limit will be what cryptography uses as the basis on what it builds its foundation. It is not a matter of there being a solution to every problem, but a matter of whether finding that solution is practical. That upper bound on computer processing powers will be ever increasing \endash  the seal signifying the immortality of cryptography.\par
-\i Comments and corrections are welcome.\par
-\par
--SopheCumen [SopheCumen@hotmail.com]\par
-\ul\i0\par
-}
+An Investigation of
+Cryptography
+by
+SopheCumen
+For the LineZer0 Network
+2nd June, 2000
+
+Table of Contents
+1. Introduction
+2. Executive Summary 
+3. Cryptography - how its used, and why we need it 
+4. Monoalphabetic Ciphers 
+4.1 Why Monoalphabetic Ciphers are unsafe 
+5. Polyalphabetic Ciphers 
+5.1 How do we make it more difficult to decrypt? 
+5.2 The security offered by Polyalphabetic Ciphers 
+6. Complexity Theory 
+7. Private Key Cryptosystems 
+8. The Data Encryption Standard (DES) 
+8.1 The lack of security in the DES cryptosystem 
+9. Public Key Cryptosystems 
+10. The RSA Cryptosystem 
+10.1 What makes the RSA so special ? 
+10.2 Finding Primes, and the intractability associated with the RSA 
+10.3 The Pollard Rho Heuristic 
+10.4 Some known RSA breaking techniques in Cryptanalysis 
+10.5 A fast factoring algorithm  The ultimatum 
+10.6 The future of the RC5 algorithm and the RSA. 
+11. Distributed Computing  The key to a brute force attack 
+11.1 The DES 56 bit Cryptosystem 
+11.2 The RSA 56 bit Cryptosystem 
+12. PGP (Pretty good privacy) 
+13. Conclusion 
+
+1. Introduction 
+World War II brought with it, one of the most devastating incidents of human history  The Atomic Bomb. This project was kept secret from the enemy, and a sudden revelation resulted in an immediate end to the war, destruction, and loss of a considerable number of innocent lives.
+The Inter-Allied intelligence Operation  Enigma, "was the greatest secret of World War II after the atomic bomb"  as written by a prominent American Historian. The breaking of this sophisticated, un-crackable encryption machine was one of the most spectacular events in terms of far reaching consequences combined with difficulty. Operation Enigma was one of the powerful weapons of the Anti-Nazi war coalition, whose secrets were revealed less blatantly than the after effects of the atomic bomb, because the governments felt the need to re retain its secrets.
+
+With the rapid expansion in the linking of computers and the broadening of the Internet, protection of your private data from the hands of intruders becomes a necessity. Although the Internet does not allow direct methods of accessing the data on a network, or the data being redirected from one computer to another, there are methods in which that information can be retrieved by anyone who really wants to. It is therefore necessary to protect the data in some way, so that no one else, but the person who sends it, and the person who retrieves it will know the actual content of that data being passed. This is method of data security is called Cryptography. A cryptosystem or cipher system is a method of disguising messages so that only certain people can see through the disguise. Cryptography is the art of creating and using such cryptosystems.
+
+2. Executive Summary
+I will begin with the simplest types of encryption mechanisms, and go on to explaining the modern cryptosystems and why they are so effective. I have concentrated mostly on the RSA cryptosystem, since it implemented in many systems in modern security organizations. Instead of including all the different types of cryptosystems out there, I will concentrate on the important ones only in this essay. I will also stress on the difference between the RSA and DES and the difference in their encryption mechanisms, implementations and underlying technical details in a way a newcomer to the subject will understand. The discussions on RSA will also enable me to explain complexity theory and stress on its vital role as the base on which cryptosystems build on. I will end with an explanation of Cryptanalysis, without which cryptography would be non existent.
+
+3. Cryptography - how its used, and why we need it
+Cryptography uses a process whereby the message or text, which is required to be kept secret, is converted into cipher text, which takes the form of disordered characters which is if no direct use to a person other than the intended recipient of that message. This ciphertext cannot be deciphered easily; i.e. the original message cannot be retrieved easily. The degree of difficulty involved in decrypting this message is what interests cryptanalysts and cryptologists. This implies that, even if the encrypted cipher text gets into the hands of a troublemaker, that person will not be able to read the message unless he decrypts it, which is infeasible (as explained later on in the essay).
+
+Cryptography is used in many other areas other than on the Internet or email applications. Some examples of where cryptography can be applied is during the withdrawal of money. The user enters his secret PIN number which is combined with his bank card number which he inserts into the teller machine to give cipher text which is compared inside the machine to verify the users input. The cipher text ensures that no one who has access to the files of this machine will be able to decrypt the code and get the all-important PIN number, even if he has the users bank card/bank card number. This and many other daily uses of cryptography mostly in the internet community, takes us into the discussion about how all this works, and its modern applications.
+
+Cryptography is security. We need it to have secure transactions and to have a sense of privacy. That privacy may be for personal reasons, or a whole organization may depend on it. It may be to protect your interests or to prevent unauthorized access to important data in the form of money or confidential information. I will now begin my explanation of cryptography by explaining how simple cryptosystems systems work.
+
+4. Monoalphabetic Ciphers 
+To begin with, the most basic of cryptosystems are called Ciphers. They work by simply shifting the alphabet (which could be a-z or A-Z) a few positions ahead in the alphabet. For example, consider the following sentence: 
+
+I teach cryptography. By shifting each letter in the sentence above, a position ahead in the alphabet, we get: K ufbdi dszquphsbqiz 
+
+Which becomes the encrypted sentence. We can shift it as many places as required, but the basic idea is to encrypt it using cipher substitution. This method, however, is not secure. If a third party does get their hands on it, they will be able to decrypt it with not much effort. An explanation follows. 
+
+4.1 Why Monoalphabetic Ciphers are unsafe 
+Since we can only shift the alphabet a certain number of times, it will only take a linear amount of time to crack it. This means, as the size of the alphabet grows, the time it takes to crack this encrypted sentence grows linearly. Take an example : If the encrypted message was "phhw ph wrgdb" we can decrypt it by shifting each letter in that sentence, one place to the right to get "qiix qi xshec". You shift it one more time, and you will get another combination. (Note: If you reach z whilst shifting, begin from a again). When you shift it 22 times, you will get "meet me today". Therefore, all it requires is shifting of the letters to the right, and can be done using a simple C program as shown in the below: 
+
+//Assuming the encrypted sentence is stored in the array encrypted[13] 
+int ASCII = 0; //To store ASCII values of the characters 
+char letter; //To store character by character in the encrypted sentence 
+for (int gramcheck=1; gramcheck<=25; gramcheck++) 
+{ 
+grammarCheck(decrypted); //This checks to see if the decrypted message makes sense, 
+//if it does, the correct substitution was used, and the message was decrypted
+for (int arrayItem =1; arrayItem <13; arrayItem ++) //Loop until end of array 
+for (int shift = 1; shift <=25; shift++) //Cipher Substitution 25 times 
+{ letter = encrypted[arrayItem]; 
+ASCII = letter; //Getting ASCII characters of letter 
+ASCII = ASCII + shift; //Substitute 1 time, then 2 times…. 
+letter = ASCII; //Convert ASCII back to character 
+decrypted[arrayItem] = letter; //Store in decrypted array 
+} 
+} 
+
+5. Polyalphabetic Ciphers 
+The Germans used Polyalphabetic Ciphers for their Enigma System. This involved something called 'rotors which were used to make the cryptosystem more secure than the one considered above. An explanation of the Cipher System the Enigma was based on is explored below. 
+If we can make this cipher substitution a little bit more complicated, such as, shifting some letters by a different number of positions to other letters in the same sentence, we will not be able to crack it in the same way that I had explained earlier. These ciphers are called Polyalphabetic Ciphers. 
+For example : The first letter of the following sentence is shifted by 3, the second by 6 and the third by 2. (Spaces are not included in this example) We continue this same sequence for the rest of the sentence. 
+Original : the government Encrypted : wng juxhxppkpw 
+Now if we want to crack this, we have to consider how many combinations there are. (Assuming we are attempting a brute force crack, where we have to try all combinations). Each letter in that encrypted sentence can have from 1 to 25 shifts. This means, the number of steps required to crack it are : 253 . In more general terms, its 25n, where n is the number of characters we can apply the algorithm at a time, since we have rotated the first three characters only, and this sequence is repeated for the rest. The 25 used above is the number of letters in the alphabet we are using (a->z). If it is with capital letters inclusive, it will be 51n(0->51=52). Basically what is implies is that if we crack the first 3 letters of the sentence which have a different shift, we can apply that same shift to the letters 4,5,6 and 7,8,9 etc . We will then decrypt the entire sentence! 
+
+5.1 How do we make it more difficult to decrypt? 
+1) One way is to increase the number of letters that have different amounts of shifts. In the above example it was three. So we could give different rotations to about 10 letters in the sentence and continue this pattern for the rest of the sentence. The higher the block size, the harder it is to crack or decrypt. 
+2) Another way of making the Cipher more difficult to crack, is by mapping each letter in the alphabet to one of the 25 other letters in the alphabet for encryption. For example : 
+
+A B C D E F G H etc. : The alphabet . . . 
+K S P R A X Q L etc. : and what it is mapped to 
+
+In the above example, each character of the alphabet was mapped to one other character. We could also have one character mapped to two or more other characters, which will complicate any attempted, crack. But this second option will require an additional piece of software to get the meaning out of the decrypted sentence. Take another example: 
+
+A B D E H I L R S T U Y 
+K S R K J P B Z T O X Q 
+
+Note : Only the required alphabet was mapped in the above example. 
+Now if the original message read : ABIDE BY THE RULES 
+The encrypted message will read : KSPRK SQ OJK ZXBKZ 
+And on decryption, it could read: EBIDE BY THE RULAS (because A and E have the same character mapped onto it during encryption/decryption). This could be fed into a translator for a grammar/semantics check, which should give back the original sentence. 
+This method of arbitrary mixing of the letters gives a higher complexity for cracking the program. Since each letter could be mapped onto any of the 25 other letters (as in the first example), there are 25! Possibilities of what the encrypted text could be. This is because the same letter cannot be used twice. If we use the second example, the number of possibilities are 2525 . 
+
+5.2 The security offered by Polyalphabetic Ciphers 
+Although computers cannot handle such a large amount of combinations, these methods are still weak, since brute force cracking is not the only way to decrypt the code. By recognizing patterns in the encrypted text, a decryption algorithm for the above can be made by an experienced cryptanalyst. The more secure standards used in modern cryptography are discussed next. 
+
+6. Complexity Theory 
+To understand more complex cryptosystems, it is required for the reader to have a basic understanding of something called complexity theory. This theory is backed up with a considerable amount of research done in the computer science field, and what we need to know deals with the rates of growth of basic mathematical equations.
+
+Consider the quadratic equation x2+2x+4. The member that grows the fastest in this equation is the x2 value. This implies that as the variable x becomes larger, the 2x+4 part of the equation becomes quite irrelevant, because the x2 will be growing much faster and expanding more rapidly. All equations can be handled in this way, where the highest power, or the most significant member of the equation is all we have to consider. If we have x! + 4, the only significant part of the equation which grows most rapidly for large x is the x!.
+Another thing to consider is the time it could take a computer to solve an equation or problem, of different complexity levels, determined by the equations considered above (and many more, such as linear, algorithmic etc.) Complexity, is therefore how complex that problem is in terms of time taken to solve it by modern computing power, which is proportional to the number of steps it has to take to solve the problem. A problem with quadratic complexity for example, is one in which the value of the output doubles for every input. Sometimes this input is measured in terms of the number of digits in the length of the input, and sometimes as the size of the input itself. For a quadratic, a computer would have to double the amount of calculations it has to do on that input, which means the processor has to double the number of steps it needs to produce an output for every input. With modern computing power, where powerful computers may operate at a rate of 20 nano seconds per execution of an instruction, this complexity of the order of n2 is not much of a problem. If this complexity increases to exponential, or factorial, then that is when the problem arises.
+
+Consider the data below:
+n2 n3 n6 2n n! 
+5 25 125 15625 32 120
+10 100 1000 1 x 10^6 1024 3.6 x 10^6
+15 225 3375 11 x 10^6 32768 1.3 x 10^12
+20 400 8000 64 x 10^6 1 x 10^6 2.43x10^18
+25 625 15625 2.4 x 10^8 3.3 x 10^7 1.6 x 10^25
+
+We can see from the rates of growth above, that for inputs on the left hand side, 2n grows faster than the variables before it, although it gets off to a slow start. n! grows the fastest, and when n becomes larger and larger, the exponential and factorial equations grow faster than any other types of equations shown above. In fact, at large n, and as it grows larger, the amount of steps that have to be performed by an algorithm to solve a problem with a complexity greater than or equal to exponential, in a reasonable amount of time which can be calculated in seconds months or even years, becomes too large to be handled. At factorial complexity shown above, even supercomputers, or the use of distributed computing cannot solve the problem in reasonable time. This is termed intractable. Any algorithm which has a higher complexity than "nr" (which is said to be of polynomial complexity, and is the separator between tractable and intractable problems. Any problem before it is tractable or is solvable in less than polynomial time) is not solvable in a reasonable amount of time.
+
+7. Private Key Cryptosystems
+We can now discuss real applications based on cryptography. What follows is a detailed explanation of its uses in modern communications.
+For a secure communication through e-mail or other forms of communication, between two or more users, a public key cryptosystem forms the backbone of that private conversation. It involves a public and private key and each individual involved in this communications process will own his or her own private key. The public key is the algorithm or program which makes the message unreadable, that becomes available to the public, or to the people who may want to send this particular person a message. It is represented diagrammatically below:
+In the example below, Person A wants to send a message to Person B.
+
+Person A --> Person B
+
+·	Person B makes his public key available to the public, which includes Person A 
+·	Person A encrypts the message using Person Bs public key 
+·	Person A sends the message through the communications medium 
+·	Person B receives the message, and applies his private key to decrypt it 
+
+E.g Message => A encrypts (Message) --> B dencrypts (Message) => Message
+In the above example, A encrypts the message, and B decrypts it to get back the original message. For this to work, the encryption process must be the inverse of the decryption process.
+For example, lets assume that we are to encrypt a sentence by getting the ASCII characters of each letter, and then multiply it by two (assuming the alphabet is a-z for now). We would then have to make the decryption algorithm divide each of those encrypted characters by two, to obtain the original result. However, if a person were to have a look at the algorithm for encryption and saw that it was simply multiplying the ASCII values by two, he would be able to figure out that to decrypt it, all he had to do was to divide it by two, therefore for this to work in practice :
+
+The decryption key should not be easily retrieved from the encryption key 
+Encryption or decryption of the message should not be too complicated 
+The decryption key should be kept completely secret 
+
+If a third party or person is involved in this communications process, and he is trying to obtain the information by sniffing packets on a network, or simply intercepting the message in some way, one way in which he would do it is to swap the receivers public key with his own, and would thus be able to decrypt the messages by the sender. The process is explained below:
+
+Terminology: Ex stands for encryption with xs public key.
+Dx stands for decryption with xs private key.
+In other words, encryption is used with a public key, and decryption with a private key.
+A wants to send a message to C and this message is intercepted by B. B cant do anything with the message because he does not have Cs private key. The message is either sent, or kept, or re-encrypted and sent. In the last two cases, C will not be able to read the message, but A can resend it, therefore B cannot do anything about it.
+A --> B --> C
+EC(M) --> B (cant decrypt) --> C 
+
+However, if B had swapped Cs public key with his own, the following would happen :
+
+A --> B --> C
+
+EB(M) --> DB(M) = M ; M --> M2 ; EC(M2) --> DC(M2) = M2
+In the above scenario, the message M is altered into M2 by B, and C gets the altered message thinking that A had sent it. This is very dangerous indeed, if we consider the situation where a war going on between two countries, and the enemy sent false messages to the other country using the method above. There is a way to avoid this problem, and will be explained below.
+
+8. The Data Encryption Standard (DES)
+he DES is a Cipher, which is based on the private key cryptosystem. It was developed during the 1970s by the United States Government and was the official encryption algorithm of the U.S. It was certified in 1976 and was widely used to secure both U.S. and international commerce. The U.S. government strongly recommended and compelled industry to use this type of encryption with a 56-bit key, which was considered to be un-crackable. I will discuss the abstract concept underlying the operation of the DES Cryptosystem below. 
+DES operates on a 64-bit block of plain-text. It had a combination of a substitution technique (mainly for confusion) and something called a transposition technique. They keys used were 64 bits long, although only 56 bits are really needed. The standard arithmetic and logic operations are used on up to 64 bit numbers. The encryption and the decryption algorithms are the same and the decryption key is the reverse of the encryption key. Because of this, both DES and the Cipher substitution method discussed earlier should keep the keys private. 
+
+8.1 The lack of security in the DES cryptosystem 
+In 1998, the DES 56 bit Cryptosystem was cracked by a non-profit organization, using a machine called the EFF DES cracker. This was done using equipment worth less than U.S. $250,000 and the crack was done in 3 days, thus putting the DES system in immediate danger. The organization designed and built the EFF DES Cracker to prove the U.S. Government wrong in their claims that only multi-million dollar distributed computing efforts could crack the DES encryption standards. 
+Since many internet browsers used the 56 bit encryption standard (because its cheap in terms of time and money), and the United States government prevented export of keys larger than this, even 40 bit DES keys were used on some products. The 40 bit keys can now be cracked in less than an hour. Mathematically, breaking a 56-bit cipher requires just 65,000 times more work than breaking a 40-bit cipher. Breaking a 128-bit cipher requires 4.7 trillion billion times as much work as one using 56 bits, providing considerable protection against brute-force attacks and technical progress. 
+A more secure alternative would therefore be to use 128 bit keys. The triple-DES, where the same algorithm is applied three times to increase the security in its encryption is also a much more secure method than using only a 56 bit encryption key. The triple DES uses three different keys for its three round encryption in order to provide top notch encryption security. 
+
+9. Public Key Cryptosystems 
+Since the encryption key and the decryption key are the inverse of one another, we can say that encrypting a message first and then decrypting it will give back the original message as shown above. This should therefore allow : (Decrypt(Encrypt(Decrypt(Encrypt(M))))) --> M. Basically what happens above is that the encryption and decryption cancel each other out, giving back the original message. Regardless of how many times you encrypt and decrypt, you will end up with the original message M. This will allow us to go further than simply encrypting and decrypting in a communications process. It will allow us to use Signatures which will allow a sender to specify who he is to the receiver. In the following example, John wants to send a message to Carol: 
+John : Has Carols public key 
+Carol : Has Johns public key 
+
+Note: The words decrypt means the same as encrypt when a user applies these algorithms for the first time to a message. It basically does a set of actions which makes the message unreadable. 
+
+John first decrypts the message using his own private key 
+He then encrypts the message using Carols public key (which is NOT the inverse of his private key) 
+Carol receives the message, and knowing that it is from John, decrypts the message using her private key 
+Then she encrypts the message using Johns public key (which is available to the public). This is the assurance that the message came from John. 
+
+The involvement of a third party in this situation is pointless, as all he will be able to do is to block the message as in the previous example with the private key cryptosystem. He cannot in anyway alter, or read the message. 
+
+10. The RSA Cryptosystem 
+The RSA Algorithm was named after Ronald Rivest, Adi Shamir and Leonard Adelman, who first published the algorithm in April, 1977. Since that time, the algorithm has been employed in the most widely-used Internet electronic communications encryption program, Pretty Good Privacy (PGP), which I will discuss in the next section. It is also employed in both the Netscape Navigator and Microsoft Explorer web browsing programs in their implementations of the Secure Sockets Layer (SSL), and by MasterCard and VISA in the Secure Electronic Transactions (SET) protocol for credit card transactions. 
+
+10.1 What makes the RSA so special ? 
+To overcome this problem of being able to brute force crack a message by finding the correct key, the RSA cryptosystem adopts a method of finding the public and private keys from a number which would make its reverse an intractable process. Firstly, we will have to understand this intractable nature involved in the RSA cryptosystem. An explanation follows. 
+
+The RSA cryptosystem uses what is known as a one way system. This means that, finding the solution to a problem such as the square of 26 is easy even for a person to do without using a pen and paper. However, the square root of 676 will not be easily solved, even with a pen and paper. This is called a one way system, and the RSA uses this concept of a one way function to its extent. It also uses a concept known as modular arithmetic. Firstly, modular arithmetic will be represented in the way shown below:
+
+6 = (8+10) mod 12,
+
+Where mod 12 means, 12 (or multiples of 12) are subtracted from 8+10 to give the result 6. If this idea were to be taken further, we will see that mod 12 means the same thing as divided by ten, and giving a remainder (6 in this case). The divisor is not considered. The RSA system takes the message, and uses modular arithmetic to transform that complete message, or parts of that message into its encrypted form, which is the remainder in this case.
+
+In the RSA system, the numbers are multiplied instead of adding them. I.e., instead of adding 8 with ten, the RSA system multiplies one number by itself, a certain number of times. E.g.
+
+4 = (8*8) mod 12
+
+The 8 could be multiplied more than twice, to give the formula 8e , where e is the number of times it is multiplied by itself. This is exactly what happens to the message M which needs to be encrypted. It is taken as part, or in whole, and multiplied by itself a certain number of times (e) until it is large enough, then the product is divided (Or in other words, subtracted many times) by a modulus n, where n was 12 in the previous examples. The remainder (4 in the previous example) is the remainder, the ciphertext. It can be represented by the general formula :
+
+ciphertext = (M)e mod n
+
+10.1.1 The use of two large prime numbers 
+Now, this n is a composite number which was obtained by multiplying two large prime numbers. n is therefore very large (about 200 digits long.) To decrypt this message, we have to use the decryption key d, which is defined as : 
+
+d = e-1 mod ((p-1)*(q-1)) 
+
+·	The pair of numbers (e,n) is the RSA public key. 
+·	The pair of numbers (d,n) is the RSA secret key. 
+
+If a person wanted to read this message by intercepting it, he would try to find d by obtaining p and q. To find p and q, he would have to factor n. This is discussed next. 
+
+10.2 Finding Primes, and the intractability associated with the RSA
+Since the RSA is a one way system, there has to be some way of finding the two prime numbers mentioned above (p and q). If this was to be done using the most obvious method, of dividing a number n with all the numbers before it (excluding one), or dividing it with numbers from 2 up to the integer value of n/2, we would be fine for smaller numbers. The number 25 for example, will only need to be divided by 11 numbers (from 2 up to 12 inclusive), and the number 151 will only have to be deviled by 74 numbers before it. However, as the number of integers increase, the number of tests to be done on that number also increases. For a 150 digit number, the number of tests to be done will not be completed even if a computer runs continuously for billions of years. Even if this algorithm was made more affective it would still not allow the computation to be completed in a reasonable amount of time. 
+
+10.2.1 Probabilistic Prime Testing 
+A better algorithm to do this task makes use of probability in mathematics. It relies on the fact that for any composite number n, half the numbers before it should divide it exactly. Assuming n is 50, the probability of choosing a random number before 50, and that number not being a divisor of it would be 25/50, which is ½. If we choose another number, the probability that both the numbers are not divisors of 50 would be 25/50*25/50 which equals ¼. If we keep doing this, the probability of the random numbers chosen not being a divisor of n has the general formula : ½n where n is the number of times we choose numbers less than the number in question. If we repeat this process many times, the probability becomes smaller and smaller, and we can eventually reach a stage where we can be quite certain that the number is not a composite number, i.e. that it is prime. Using this method, we can find prime numbers of even a 150 to 200 digit number in polynomial time, and be quite certain (even 99.9% certain depending on how large our n is) that the number we obtained is indeed prime. Finding two such prime numbers will enable us to calculate p*q in the equation above, to give n. The reverse process, which is the factorization of n to give p and q, is intractable, and is discussed in detail in the next section. In accordance with the DES cryptosystem, increasing the number of digits of n of the RSA will lead to a longer encryption/decryption time, which is an inconvenience when speed is of the essence. 
+
+10.3 The Pollard Rho Heuristic 
+Now I will discuss how secure the RSA cryptosystem really is. Since the only method to crack it would be to factorize n into p and q, I will be describing the Pollard Rho large number factoring heuristic, which has the characteristic that it will almost always factor a large number n in n½ steps. The algorithm used is shown below: 
+
+Choose a number, N, you wish to factor 
+Pick two random numbers (mod N), x and y 
+Is the difference, x-y is 0 (mod N)? 
+
+·	YES - You found a factor, namely gcd(x-y, N) 
+·	NO - go back to step 2 
+
+The time required by this program to factor the products of two large prime numbers varies greatly. It depended on such things as whether the two primes were close together or not and whether the digits making up the primes were random or had a lot of repeated digits. Averaging the time taken for many factorizations, we will come up with an average time of 2.4 seconds to factor a 40 digit number. 
+10.3.1 The exhaustive search in the future. 
+Even when computers do get more powerful in the future, Moores law states that the capacity of integrated circuits (memory size, number of transistors etc.) doubles yearly. This means it increases by a factor of one hundred in about ten years. Since this fact had held true from the 1970s , even if processing power reaches a hundred fold increase, the largest number that can be factored by the Pollard Rho heuristic, increases to 108 digits. This means that computers will be able to factor 8 more digits every 10 years in the same amount of time. If Moores law continues to hold, RSA, with 200 digits will not be able to be cracked, even in the foreseeable future, or in the next few decades. 
+
+10.4 Some known RSA breaking techniques in Cryptanalysis 
+10.4.1 The RC5 Algorithm 
+In order to understand Cryptanalysis, I will use the example of the RC5 algorithm incorporated in the RSA system. I will also explain the different approaches to cracking the RSA algorithm in modern research. 
+The RC5 encryption algorithm was designed by Professor Ronald Rivest of MIT and first published in December 1994. This algorithm has attracted the attention of many of the researchers in the cryptographic community in the intention of assessing the quality of security offered by the RC5 algorithm. 
+RC5 is a fast block cipher designed to be suitable for both software and hardware implementation. It can work on a variable block size and a variable-length secret key. This provides the opportunity for great flexibility in both the performance characteristics and the level of security. One significant feature of the design of RC5 is its simplicity; encryption is based on only three operations: addition, exclusive-or, and rotation. Thus, it makes RC5 both easy to implement, and very importantly, more amenable to analysis than many other block ciphers. 
+
+10.4.2 Cryptanalysis  An abstract 
+This is an area of study, which deals with the analysis of encryption algorithms in order to find out how effective they are in providing good encryption of data with current computing standards and processing power. It deals with finding attack methods, with which an algorithms effectiveness can be measured. 
+I had explained exhaustive search earlier, and will be explaining the other more realistic methods used in modern Cryptanalysis. 
+
+·	Differential Cryptanalysis deals with taking two plain-texts with a certain difference between them. The difference is usually measured with an exclusive-or operation. 
+These two plain-texts are encrypted and the two corresponding ciphertexts are compared and their difference is associated with a constant, which has a probability of greater than half. Such a pair of the difference between the ciphertexts and the difference between the encrypted text is called a characteristic. Depending on the cipher and the analysis, the behavior of these characteristics can be useful in deriving certain bits of the key. 
+·	Linear Cryptanalysis is similar to cipher Cryptanalysis, in that it finds relations among certain bits of plain-text, ciphertext and key that hold with a probability of greater than half. This method also tries to exploit non-ideal behavior in the encryption form of the text (ideal would mean no information can be extracted about the encryption key from its corresponding ciphertext). In this way, it may be possible to identify linear approximations that can be used to obtain information about the encryption key, in order to crack the code. 
+
+A fast factoring algorithm  The ultimatum 
+At present, there is no way of factorizing a large prime number, as those used in the RSA, in Polynomial time. However, there is a lot of research going on at the Concorde Organization where they are trying to solve a common factorial complexity problem. This problem is related to most other such intractable problems, and a solution to this will provide a solution to the rest of the intractable problems which are in this subset of non deterministic polynomial problems. They have had considerable success with most large numbers dealing with that problem, but the problem still remains with some numbers in between, and therefor e the problem is not completely solved. Another approach could be quantum computing, based on quantum physics, which seems to be having a bright future, but not quite certain yet. These are all related to solving problems with similar complexities as factorization. 
+Since the RSA relies entirely on the inability to factor large prime numbers, if a fast algorithm was indeed found for factorization, we will have to ask the question of whether this algorithm can solve very large prime numbers as those used in the RSA. If it can solve them in a reasonable amount of time (where the word reasonable could be a time of about 2 years, depending on the significance of the encrypted message), then the RSA either: 
+Has to increase in its key size in order to compensate for the improved factorization algorithm, or: 
+Has to be eliminated completely, if the increase requires too much processing time and is not practical when applying it to PGP or other applications it is used for. 
+We will always have a number that is too large to be factored, therefore in theory the RSA will always exist. However, with this increase, the key size will also increase and even when processing powers do increase, the situation where the key size is too inconvenient to be used, or where another cryptosystem of the future is faster at encrypting and decrypting than the RSA, which does not use factorization as its basis, may result in the elimination of the RSA. 
+
+10.6 The future of the RC5 algorithm and the RSA. 
+Not considering the fast factoring algorithm in the previous section, we can consider the future of the RSA with respect to current research and heading. The RC5 has the option of varying the key length, and thus the protection can be improved as needed in the future. Unnecessarily increasing the key length also introduces inconvenience because of the increase in time duration taken for encryption/decryption. Therefore, the future processing speeds will accept an increase in key size and the RSA cryptosystem can easily adapt. Some of the challenges, such as RC5 with a 40-bit, 48-bit and 56-bit keys which were carried out were solved within a number of months of the announcement of the Challenge and is discussed below. 
+
+11. Distributed Computing  The key to a brute force attack 
+The idea behind it is the usage of hundreds of thousands of computers in order to increase the total processing power available for a decryption operation. This has indeed been done in the past with the DES cryptosystem as well as on the RSA. It is the extent of brute force attacks which implies that if the cryptosystem under scrutiny was un-crackable using the massive amounts of processing power that distributed computing provides, it will be un-crackable by any other brute force mechanisms. This mechanism utilizes idle time on computers (if it is not a network dedicated to that particular cracking exercise) connected over a network, and uses a distributed medium on which the processing is done. This means the common task is broken up and divided amongst the many computers on that network.
+
+11.1 The DES 56 bit Cryptosystem
+Distributed computing was used to crack it by a worldwide alliance of computer enthusiasts, with nearly a 100,000 PCs around the world cracking at a rate of about 245 billion keys per second. The crack was made in 22 hours and 15 minutes.
+
+11.2 The RSA 56 bit Cryptosystem
+The distributed effort to decrypt the encoded message required massive computing power. There were 4000 teams participating in the challenge, processing over 7 billion keys each second at a combined computing power equivalent to more than 26 thousand high-end personal computers. The work was performed entirely using consumer PCs during off-hours or otherwise idle time. Add them all together, however, and you have the world's largest computer.
+
+12. PGP (Pretty good privacy)
+I would like to briefly explain PGP because of its wide acceptance by the Internet community. It is also an application of the RSA cryptosystem, and would therefore need a mention.
+Pretty Good Privacy is software used to encrypt a message over e-mail communications. The mechanism used in modern e-mails to encrypt its contents so that a person who gets a copy of the e-mail will not be able to read it, unless he has the private key to decrypt the message. It is also a public key cryptosystem and it uses the RSA encryption in order to hide its message. When a message is encrypted and sent, the person receiving it will be able to allow to read the message if he is the intended recipient, by using his/her private key to decrypt the message. PGP has become the de facto standard for encrypted communications over the Internet. The strong cryptographic algorithms employed, the open nature of the source code, informal peer review by civilian cryptographers, have all given PGP an aura of invincibility against potential eavesdroppers. At the present, PGP's reputation seems justified. Modern Cryptanalysis methods haven't discovered any glaring weaknesses and brute force attacks against 1024 bit and above keys is unrealistic. Barring undisclosed advances in factoring or quantum computing, we can speculate that government agencies have run into the same crypto-analytical roadblocks encountered by the civilian cryptographers.
+
+13. Conclusion
+While a strong algorithm is critical to the security of an encryption application, the general public seems to put too much faith in numbers and equations that proclaim an encrypted message can't be cracked. Popular quotes such as "it would take the amount of time the universe has existed to crack a message" or "it might be cracked with the same number of computers as there are atoms in the earth" sound like marketing hype. While computationally, the statements may be correct, they neglect a simple fact. There are numerous practical attacks that don't involve Cryptanalysis that can expose the contents of a PGP encrypted message as easy as peeling a banana. These attacks are cheap, efficient, sometimes difficult to detect, and may be elegantly simple. There's a very good chance they're currently being used during legal or unsanctioned law enforcement surveillance activities, government intelligence gathering operations, or corporate espionage efforts.
+
+It is therefore important to realize, as stated in the introduction, that although cryptography provides means in which to make a message unreadable or un-crackable by the enemy, it is only as safe as we make it. History has shown that planned attacks will eventually allow the enemy to get hold of the information although it is encrypted, if the public key mechanism is not properly and carefully utilized. This is because the only way of getting information from a source is not by cracking the encrypted messages, but also by using different mechanisms, which would fool or force the source from revealing that information.
+
+Personally, I feel Cryptography has a strong future ahead of it. Despite the advances in current research, such as what is going on at the Concorde Organization, where intractable problems are attacked, we will always be able to provide an upper limit to those problems we can solve. That upper limit will be what cryptography uses as the basis on what it builds its foundation. It is not a matter of there being a solution to every problem, but a matter of whether finding that solution is practical. That upper bound on computer processing powers will be ever increasing  the seal signifying the immortality of cryptography.
+Comments and corrections are welcome.
+
+-SopheCumen [SopheCumen@hotmail.com]
+
  

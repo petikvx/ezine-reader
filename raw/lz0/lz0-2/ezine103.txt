@@ -1,372 +1,217 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f16\fdecor\fcharset0\fprq2{\*\panose 00000000000000000000}Felix Titling{\*\falt Courier New};}{\f17\froman\fcharset238\fprq2 Times New Roman CE;}
-{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}
-{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}
-{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;
-\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright 
-\f16\fs96\cgrid \sbasedon0 \snext0 heading 1;}{\s2\qc\keepn\nowidctlpar\widctlpar\adjustright \impr\f16\fs28\cf16\cgrid \sbasedon0 \snext0 heading 2;}{\s3\qj\keepn\nowidctlpar\widctlpar\adjustright \fs20\ul\cgrid \sbasedon0 \snext0 heading 3;}{
-\s4\qj\keepn\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext0 heading 4;}{\s5\qj\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 5;}{\*\cs10 \additive Default Paragraph Font;}{\*\cs15 \additive \ul\cf2 
-\sbasedon10 Hyperlink;}{\s16\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext16 Body Text;}{\s17\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext17 Body Text 2;}{\*\cs18 \additive \ul\cf12 \sbasedon10 FollowedHyperlink;}}
-{\*\listtable{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}
-{\*\listoverridetable{\listoverride\listid1382359558\listoverridecount0\ls1}}{\info{\title Read my first and second tutorial cause I am teaching in a series}{\author Preferred Customer}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min45}
-{\revtim\yr2000\mo6\dy28\hr7\min30}{\version3}{\edmins0}{\nofpages7}{\nofwords3906}{\nofchars22269}{\*\company Micron Electronics, Inc.}{\nofcharsws0}{\vern73}}\margl1417\margr1417\margt1417\margb1134 
-\widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\formshade\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2
-\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6
-\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par THE \lquote TIME\rquote  BOMB 
-\par 
-\par Hawdi there strangers ! This is my fourth tutorial, and I will be using a program I had used in my previous tutorial \endash 
- FastCD personal edition. ( I only found 2 websites which had this program, but none of them were working. E-mail me if you cant find this
- program on the web, I will send you the program) This program will be used to mess around with the time limit of 90 days, and I\rquote ll teach you a few tips and tricks as well.
-\par 
-\par }{\b\f2\fs16\ul\cf16 Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab You should know by now that the approach I will be using in all my 
-tutorials will be a little different to the other cracking tutorials you might have read, because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily te
-ll you to do something and you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
- but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make 
-it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I 
-will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don\rquote 
-t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
-\par 
-\par A little something about the program \endash  \rdblquote FastCD personal edition makes CD-ROM applications faster, more portable, and easier to use. It accomplishes this by turning your CD-ROM data into hard disk dat
-a in a FastCD container file, also referred to simply as a FastCD.\'94
-\par 
-\par 
-\par 
-\par 
-\par }{\b\f2\fs16\ul\cf16 Contents :}{\f2\fs16\cf16 \tab An introduction to Time Limit protections. You will be learning the most used API function (GetLocalTime). You learn how the date is obtained in the code after the GetLocalT
-ime function and how it is manipulated to a certain degree. You will also learn how to change the code completely (unlike simply changing a \lquote jz\rquote  to a \lquote jnz\rquote 
- like in the previous tutorials) by translating the changed asm code into hex values which is require
-d in your hex editor. This is a gradual progression from my previous tutorials, and is the first tutorial in the series dealing with Time limit protections.
-\par 
-\par 
-\par }{\f2\fs16\ul\cf16 The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
-\par }\pard\plain \s16\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
-\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls1\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls1\adjustright {\f2\fs16\cf16 
-A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
-\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at : }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
-ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d00000000000000000000}}}{\fldrslt {
-\cs15\f2\fs16\ul\cf16 http://soundream.esoterica.pt/crack_tools{\*\bkmkstart _Hlt470323198}.{\*\bkmkend _Hlt470323198}htm}}}{\f2\fs16\cf16 
-\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
-\par 
-\par 
-\par Ok. As you know by now, there are different types of cracks. Some programs you can crack using the patching method, or you can make a keygen. You can get rid of nag screens, flash screens, or you can get rid of the time limit or enable \lquote save
-\rquote  in some demo programs, dongle protections etc. I will be discussing \lquote time limits\rquote  and will be giving you a thorough introduction to this method of cracking.
-\par 
-\par You should read my previous tutorial, or atleast refer to it in some parts of this tutorial, since I don\rquote t like repeating unnecessarily ;)
-\par 
-\par A time limit in a program, is basically when a shareware program is given for free under the condition that you can use it for a pre-deter
-mined number of days, after which it will most of the time, stop functioning or do different things in different programs. This program FastCd can be cracked as I had told you in my previous tutorial, but I will be using it here again to show you how the 
-time limit works, although this is not a proper \lquote crack\rquote  for the program.
-\par 
-\par Let me tell you something about the API function we will be using to set a breakpoint on in this program. Well, the GetLocalTime is the function that is going to be used. Why ? Becaus
-e, this function is used along with GetSystemTime function (notice and remember that there is not GetLocalTimeA or GetSystemTimeA). You might have noticed a SetTimer API function (along with KillTimer) which is used in some programs. These API functions a
-r
-e most likely used in 30 minute/1 hour (or any number of minutes/hours rather than month(s) )limit programs, where the program de-activates after 1 hour of usage. This is not like our FastCd which you can use as long as you want, but for 90 days, after wh
-ich it does not work anymore. (We fixed this problem in my previous tutorial however).
-\par 
-\par My API guide (\lquote Api.hlp\rquote  which you can get from the net, or e-mail me, I will send it to you since I cant remember/find where I got it from) tells me this about the GetLocalTime and GetSystemTime :
-\par 
-\par \rdblquote The GetLocalTime function retrieves the current local date and time. 
-\par 
-\par VOID GetLocalTime( 
-\par LPSYSTEMTIME lpSystemTime // address of system time structure 
-\par ); 
-\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \fs20\ul\cgrid {\f2\fs16\cf16 Parameters
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par lpSystemTime 
-\par 
-\par Points to a  }{\b\f2\fs16\ul\cf16 SYSTEMTIME}{\f2\fs16\cf16  structure to receive the current local date and time. 
-\par 
-\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \fs20\ul\cgrid {\f2\fs16\cf16 Return Values
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par This function does not return a value. \rdblquote 
-\par 
-\par }\pard\plain \s16\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 So, as you can see, there is only one thing this API function does. That is, to receive the current local date and time. Similarly, the GetSystemTime function :
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par \rdblquote VOID GetSystemTime( 
-\par LPSYSTEMTIME lpSystemTime  // address of system time structure 
-\par ); 
-\par 
-\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \fs20\ul\cgrid {\f2\fs16\cf16 Parameters
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par lpSystemTime 
-\par 
-\par Points to a }{\b\f2\fs16\ul\cf16 SYSTEMTIME}{\f2\fs16\cf16  structure to receive the current system date and time. 
-\par 
-\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \fs20\ul\cgrid {\f2\fs16\cf16 Return Values
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par This function does not return a value.\'94
-\par 
-\par }\pard\plain \s16\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-Basically the same. However what actually happens is that GetLocalTime gets the variables and passes it to a SystemTime (not GetSystemTime) structure. Therefore GetLocalTime and GetSystemTime does the same things, and we should set a brea
-kpoint on both just to be on the safe side.
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par When should the breakpoint be placed and why ? Well\'85.we have to set the breakpoint on GetLocalTime because, when this program is started up, it checks the current system time and date, which is compared to the d
-ate and time the program was installed. If the difference is greater than 90, which is the allowed number of days for the program to be evaluated, you will be shown a screen where you can only purchase the software, or exit, but not use it anymore.Quite i
-r
-ritating if you ask me. We have to therefore set the breakpoint on GetLocalTime before we double click on the fastcd.exe icon, because it is after we double click it that the system date is checked. However, note that when you set a breakpoint on GetLocal
-T
-ime, Soft Ice will break a few times even if the program is not running, because the operating system (Win 95/98) keeps checking the time, or even a program running on the background could be checking the time occasionally. So just press F5 to get out of 
-these unnecessary breaks.
-\par 
-\par Before we set the breakpoint, lets use Wdasm to just get a feel of the program. (Note: Wdasm is not required AT ALL for this time limit crack, but I\rquote m using it just to give you a few more pointers. )
-\par 
-\par 
-\par +++++++++++++++++++ IMPORTED FUNCTIONS ++++++++++++++++++
-\par Number of Imported Modules =   12 (decimal)
-\par 
-\par    Import Module 001: tlock32.dll \tab    }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Remember this from the last tutorial ? }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f 
-"Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par    Import Module 002: KERNEL32.dll   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  For the GetLocalTime functions
-\par    Import Module 003: USER32.dll
-\par    Import Module 004: GDI32.dll
-\par    Import Module 005: comdlg32.dll
-\par    Import Module 006: WINSPOOL.DRV
-\par    Import Module 007: ADVAPI32.dll
-\par    Import Module 008: SHELL32.dll
-\par    Import Module 009: COMCTL32.dll
-\par    Import Module 010: oledlg.dll
-\par    Import Module 011: ole32.dll
-\par    Import Module 012: OLEAUT32.dll
-\par 
-\par 
-\par +++++++++++++++++++ IMPORT MODULE DETAILS +++++++++++++++
-\par 
-\par    Import Module 001: tlock32.dll
-\par 
-\par  Addr:00055D54 hint(0000) Name: _checkTimeLock32@20
-\par  Addr:00055D6A hint(0001) Name: _shutDown@0
-\par 
-\par    Import Module 002: KERNEL32.dll
-\par 
-\par  Addr:00056414 hint(0098) Name: GetCPInfo
-\par  Addr:0005642A hint(00F6) Name: GetOEMCP
-\par  Addr:00056436 hint(015C) Name: HeapReAlloc
-\par  Addr:00056444 hint(015D) Name: HeapSize
-\par }{\b\f2\fs16\cf16 .
-\par .
-\par .
-\par .
-\par }{\f2\fs16\cf16 Addr:00056572 hint(0133) Name: GetTimeZoneInformation }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Hmmrzzzz\'85.
-\par }{\b\f2\fs16\cf16 .
-\par .
-\par .
-\par .
-\par }{\f2\fs16\cf16 Addr:0005636A hint(0180) Name: LocalFileTimeToFileTime }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Time functions !
-\par Addr:00056384 hint(021B) Name: SystemTimeToFileTime }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Some more !
-\par 
-\par Well, I got all this (and there are more) in Wdasm by simply doing a search for the string \lquote Time\rquote 
-. But I can assure you, that for maybe 90% of the cracks similar to the one I am about to do on FastCdPe, only GetLocalTime/GetSystemTime API functions are required. All the rest are required only at quite an advanced stage in cracking, when the obvious c
-rack is not what you are looking for.
-\par 
-\par }{\b\f2\fs16\ul\cf16 RENEWING THE TIME LIMIT (FROM LAST TUTORIAL)
-\par }{\f2\fs16\cf16 
-\par Well, what we can do next is to set the system clock ahead by over 90 days to see what happens. Well, we get that screen saying that we can either purchase (by entering the
- serial number) or exit. (How rude !) Well, now try setting the clock back to what it was, in my case, 14th August 1999. And, as can be expected, the same screen appears, saying you can purchase or exit. This is because, although we set the clock back to 
-w
-hat it was earlier, the program has recorded somewhere that the time has already expired, perhaps in a file, or maybe in the registry. Even if you uninstall the software, and re-install it, the same screen stating that the application has expired will be 
-s
-hown again. Well, we have already found what that file is by using Filemon.exe in my previous tutorial. The file has an extension of .tdk (you can do a search for this in your PC) and it stores the registration code and the date as well, in encrypted form
- (atleast that\rquote s what it looked like, since I couldn\rquote t figure out anything from that .tdk file which was only about 2/3 lines long) So what do you do next ? Decrypt it ? Well\'85.I DON\rquote 
-T think so ! I had told you in my previous tutorial that there is a way you can renew our trial period. Heres what I wrote in my previous tutorial (for those who are too lazy to find it yourself ;) ) :
-\par 
-\par \rdblquote Now to the interesting part of it. I will tell you a little bit about how this program actaully works, and how our fake code is
- used in many other areas of the program to see, for example, if the code we entered is the code required to renew the 90 day trial period. (Yes there is something like that too). 
-\par 
-\par After you enter the code,name and company, and set a bpx on \lquote GetWindowTextA\rquote , and do the same thing you did before, you will get to the test eax, eax and the \lquote jz\rquote 
- (assuming you hadnt changed any of this. I.e. it should be as it was originally) When you get to \lquote jz\rquote  and make the jump, there will be another test a few lines later and a \lquote jz\rquote 
- again. That test was to see if your fake code entered was the code required for your trial period to be renewed, since there is that option in this prog. By making this \lquote jz\rquote  to \lquote jnz\rquote , and type \lquote x\rquote 
- to exit SoftIce a few times (it will keep popping up because of the breakpoints you set), you will get the message \lquote Your trial period has been renewed\rquote 
-. Just for your information, this also happens by using that same tlock.dll used earlier, so you can even alter this .dll to renew the trial period, if you don\rquote t feel like people should have the cracks for it. Well, just an idea }{
-\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 .\'94
-\par 
-\par Well, this is what you should do now, since you cannot re-install the program to regain the 90 day trial. We need the 90 day trial to do a proper
- crack on this program (although you can crack it even if the program has timed out without a serial number patch, which I will be telling you later in this tutorial)
-\par 
-\par Ok, now you have got your 90 day trial period back. Now lets start cracking }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par }\pard\plain \s5\keepn\nowidctlpar\widctlpar\outlinelevel4\adjustright \b\ul\cgrid {\f2\fs16\cf16 
-\par 
-\par 
-\par 
-\par THE CRACK BEGINS
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Set a bpx GetLoc
-alTime and GetSystemTime before you double click on the FastCdPe.exe icon. SoftIce will break immediately on GetLocalTime. Now press F11 to get back to the calling code. This is what you will see : (Note : GetSystemTime is never used, so you can clear tha
-t particular breakpoint if you want)
-\par 
-\par 
-\par 
-\par 
-\par CALL [Kernel32!GetLocalTime]  \tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Soft-Ice breaks here
-\par }\pard\plain \s4\keepn\nowidctlpar\widctlpar\outlinelevel3\adjustright \cgrid {\f2\fs16\cf16 MOVZX EAX, WORD PTR [EBP-10]
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 MOV CX, [EBP-02]
-\par SUB EAX, 0000076C
-\par MOV [ESI+04], CX
-\par MOV [EBP-20], EAX   
-\par }{\b\f2\fs16\ul\cf16 
-\par The following code stores TODAY\rquote S day, month and year !
-\par 
-\par }{\f2\fs16\cf16 MOVZX ECX, WORD PTR [EBP-0A] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  The day is stored in Ecx !
-\par MOVZX EAX, WORD PTR [EBP-0E] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  The month is stored in Eax !
-\par MOVZX EDX, WORD PTR [EBP-06] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Some crap, not useful.
-\par (How do I know ? Well, in soft-ice type  \lquote ?Ecx\rquote  and you\rquote ll see the contents of the \lquote Ecx\rquote  register)
-\par 
-\par But where is the year stored ? Hmmmmrzzz\'85.couldn\rquote t find it here, so where could it be?
-\par Well, what I did next was, 
-I went hunting for the year, searching all over the place to see where it had stored it. But wait ! Soft-Ice breaks again !! I pressed F5 to return to the program, but Soft-Ice breaks again on GetLocalTime ! Oh no ! It is being called twice }{
-\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 76 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  So, what I did next was panicked\'85
-.hehe..kidding. Actually, I was trying to figure out why it was being called twice. Double check ? Two different parts of the program is calling perhaps for two different reasons ? It could be anything. Bu
-t what we want is to find the part of the program that is checking to see if the time period of 90 days has run out. Then I looked at the bottom of the code window after pressing F11 at the }{\f2\fs16\ul\cf16 first}{\f2\fs16\cf16 
- soft-ice break, and I saw that I was not in FastCdPe code, b
-ut in some MSVCRT20! module. I decided to check out the second break on GetLocalTime, and saw that this time, GetLocalTime was being called by our good old Tlock32.dll which we got aquainted with in my previous tutorial ! (If you have not read it, I stron
-g
-ly recommend you to do so now to get head or tail of what I am talking about) Well, I could not say whether the Tlock32.dll is calling to check if the time has run out, or if MSVCRT20 was calling, or if both were calling or what exactly was going on with 
-this double check. So I checked out this Tlock32.dll and saw the code shown below :
-\par 
-\par CALL DWORD PTR [Kernel32!GetLocalTime] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Second break here
-\par MOV EAX, DWORD PTR [ESP+0C]
-\par AND EAX, 0000FFFF
-\par PUSH EAX
-\par XOR EAX, EAX
-\par MOV AX, WORD PTR [ESP+0E]
-\par PUSH EAX
-\par  MOV EAX, DWORD PTR [ESP+10]
-\par AND EAX, 0000FFFF
-\par PUSH EAX
-\par XOR EAX, EAX
-\par MOV AX, WORD PTR [ESP+12]  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Day stored here
-\par PUSH EAX\tab \tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Pushed onto stack here
-\par XOR EAX, EAX
-\par MOV AX, WORD PTR [ESP+12] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Month stored here 
-\par PUSH EAX\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Pushed onto stack here
-\par MOV EAX, DWORD PTR [ESP+14] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Year in encrypted form
-\par AND EAX, 0000FFFF\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Decrypted here by a logical AND
-\par PUSH EAX\tab \tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Pushed onto stack here
-\par CALL 100058C0\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Probably compares todays date with the installation date, who knows, didn\rquote t check since I don\rquote 
-t need it in this crack. We know the important stuff }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par Well, we can see that today\rquote s date is stored and pushed on to stack. Now if we increase th date, as we did in the start of this tutorial, to a day th
-at makes the program run out of its time limit, those dates will also be checked and manipulated in the above code. Whatever today\rquote 
-s date is, it is loaded and used in the above code. So, what should we do ? Well, the most obvious thing you can do is to replace the \lquote MOV EAX, DWORD PTR [ESP+14]\rquote  with \lquote MOV EAX, required_day_of_month\rquote  i.e. \lquote MOV EAX, 0D
-\rquote  in my case, since the day I installed it is on the fourteenth of the month, and I am putting 0D (hex for 14) so that today\rquote s day according to the code will alwa
-ys be the 14th of the month, i.e. the day I actually installed the program ! Next you have to put the month, and I installed it on August, the 8th month, therefore you have to replace \lquote MOV EAX, DWORD PTR [ESP+14]\rquote  with \lquote 
-MOV EAX, required_month\rquote . Actually, 
-you can put any day, and any month as long as it does not jump the 90 day time limit, so that every time the program starts up, it will check the day and month, and as long as the month is not over 3 months passed the installation date, or the day combine
-d
- with the month has not exceeded 90 days, (i.e. it could be 2 months and 29 days not necessarily 3 months, since 1 month will be 30 days, and the next will be 31 days, adding up to 61 and having 29 days left to make it 90 days being the last day you can u
-se the program). You can even put the month as \lquote 10\rquote 
- (being October) and the program will still have around a month to go. Therefore the program will start up, and seeing it has not expired, continue to run. In fact, the program will start up and, will have 
-the same day everyday ! Therefore, as long as the day and month you have used has not passed the 90 day limit, the program will run for the rest of the year. Why ? Because we have to change the year too ! The program also checks the year. For example, if 
-I
- install this program on the 1st of December 1999, the program should run till nearly march, and checking the year which has changed to 2000, is not necessary, since as long as the month changes from December to January, the program should be able to calc
-u
-late the proper number of months, without the use of the year. However, this program does have an year check, which will not enable us to use the program after the year changes, even if we were smart enough to make the day and month static, so we have to 
-change the \lquote PUSH EAX\rquote  to \lquote PUSH current_year\rquote 
- and in my case, since the year is 1999, I have to push the hex value of 1999 being 7CF. (You can get all these hex values using the calculator provided in accessories in windows, where you can convert from decima
-l to hex and vice versa). Another way of doing it is by replacing the \lquote AND EAX, 0000FFFF\rquote  with \lquote MOV EAX, 000007CF\rquote 
- so that 1999 will always be pushed to the stack, and even if the year becomes 2004, where the program should have been 5 years expired, the p
-rogram will always be reading the year as 1999, and will prevent the program from expiring ! (Note : When I did all these changes in Soft-Ice, for example, \lquote MOV EAX, DWORD PTR [ESP+14] with  \lquote MOV EAX, 0D\rquote 
-, this altering of the code deleted the code that was below the \lquote MOV EAX, DWORD PTR [ESP+14]\rquote 
-. But a MOV EAX, 0D should take up less bytes than a MOV EAX, DWORD PTR [ESP+14]. However, when I actually checked the number of bytes in Wdasm, the MOV EAX, 0D did take less bytes\'85.so how can it delete a line of co
-de unless it takes more bytes than the MOV EAX, DWORD PTR [ESP+14] ?? All I can say at this point is that in soft-ice, maybe because of some CRC check, this tempoary change using \lquote A address\rquote 
- is not possible. You can ofcourse do the permanent change (making a backup of your original .dll or .exe) in a hexeditor which will work fine.
-\par 
-\par }{\b\f2\fs16\ul\cf16 REMEMBER THE TIME ?
-\par }{\f2\fs16\cf16 
-\par Hey !! Can you guys remember the first break at GetLocalTime ? Well\'85it is of no use ! I actually changed that as well in a similar manner to the code I told
- you how to change after the second break on GetLocalTime, but it was of no use ! It seems that the first call to GetLocalTime was not to check if the program has expired. Maybe it was, but maybe the second call was what was actually used to do something 
-useful. Whatever it is, changing the code after the first call, and searching for the place where the year is manipulated is of no use at all, but nothing happens even if you do change that code.
-\par 
-\par }{\b\f2\fs16\ul\cf16 Important Note}{\f2\fs16\cf16  : Please note that in a HexEditor when you ch
-ange these MOVs to hold the dates you want, the number of bytes taken up for the new MOV may be less than the previous move which had an [ESP+12] for example Therefore you should be able compensate for the remaining number of bytes bye NOPing the rest of 
-them}{\b\f2\fs16\cf16 . }{\b\f2\fs16\ul\cf16 For example}{\f2\fs16\cf16 , suppose when you changed the \lquote AND EAX, 0000FFFF\rquote  to \lquote MOV EAX, 000007CF\rquote 
-, there were 2 bytes left, then you should fill up the remaining two bytes using two NOP (i.e. putting to 90\rquote s which is the hex value for a NOP. It should look like this \lquote 9090\rquote 
-) However, if the new code requires more bytes than the previous line of code, you CANNOT alter the code into the new code, because it will result in a deletion and change in the following code leading to a General Protection Fault.
-\par 
-\par Now, as you m
-ay have noticed, you have come across a point where you have to actually put some new code into the program. Not simply change a jz to a jnz as you did in my previous tutorials for serial number patching. So, how are you going to get the hex values for th
-is new code you are about to use ? Well, the fastest method I found was to use Wdasm, and search for the code you want to use. For example, to replace a MOV EAX, WORD PTR [ESP+14] with MOV EAX, 0D \'85. I simply }{\f2\fs16\ul\cf16 search}{\f2\fs16\cf16 
-ed for a \lquote mov eax,\rquote  as the string in Wdasm with a similar format to MOV EAX, 0000000D and came up with this :
-\par 
-\par :10003C38 B8904F0010              mov eax, 10004F90
-\par 
-\par well, you can come up with hundreds of mov eax, bla_bla\rquote s but, you just need to see the format. Well, the mov instruction has a \lquote B8\rquote 
- as the hex value, and the rest is the hex value. You should know how the hex value is translated into the hex values you see on your left, just after the memory address in Wdasm :
-\par 
-\par 10004F90 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  last two digits first : 90 : th
-en comes the second third last and fourth last : 4F  :  then the fifth last and sixth last : 00  : then comes the first two : 10. So the \lquote 10004F90\rquote  becomes \lquote 904F0010\rquote . Combined, this will become \lquote B8904F0010\rquote 
- which is what is shown above. So, what is the translation of MOV EAX, 0000000D ? It is \lquote B80D000000\rquote  done in the same manner as \lquote 904F0010\rquote  in the above example.
-\par 
-\par Now, MOV EAX, WORD PTR [ESP+14] is shown below in Wdasm :
-\par 
-\par :10003E64 668B442412              mov ax, word ptr [esp+12]
-\par 
-\par So, in the hex editor, we have to replace the \lquote 668B442412\rquote  shown above, with \lquote B80D000000\rquote 
- ,and, as we can see, it is a perfect match, since they both have 10 characters, and no space is left out or required. However, you could have replaced  \lquote MOV EAX, WORD PTR [ESP+14]\rquote  with \lquote MOV AL, 0D\rquote  instead of \lquote 
-MOV EAX, 0000000D\rquote , which I used just to make it a perfect match. In the former case, you\rquote ll see that MOV AL, OD will only take up 2 bytes or so, leaving 3 bytes remaining ! In this case, you have to put 3 NOPs to fill in the rest of 
-the bytes, otherwise you\rquote ll get a General Protection Fault in the program. (\lquote B8904F0010\rquote 
- = 5 bytes, i.e. 10/2 since each byte will take up two characters. A NOP in hex = 90, therefore each NOP is 1 byte long, since 2 characters of the nop make 1 byte)
-\par 
-\par Well, now all you have to do is translate the rest into proper Hex format, and replace it in your favourite hex editor, and you\rquote ve got yourself a crack !
-\par 
-\par You must have noticed that I didn\rquote t go into the trouble of finding the comparison routine and patching it simply with changing for example a jz into a jnz. The comparison routine where the installation date for example, is compared with today
-\rquote s date will require some fishing around for, and now that you can understand how this works, I\rquote ll leave that to you. 
-This was a basic thorough introduction on how the time limit function GetLocalTime works, and the code after this GetLocalTime function is what makes the cracker loose his head trying to understand, since every programmer can use different types of code t
-o confuse the cracker and to make the protection easier to understand. So don\rquote 
-t expect the same code in every program you see, since the date could even be encrypted and well hidden, to make our task of cracking the time limit much more time consuming and c
-ompetitive. However, I will be writing more about time limits, so that you will be able to understand deeper into how a time limit protection goes about doing it\rquote s task of confusing the cracker }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL
- 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024 
-\par 
-\par }{\b\f2\fs16\ul\cf16\lang1024 SOME INFO :
-\par }{\f2\fs16\cf16\lang1024 
-\par I found that, w
-hen the program has expired, and after you renew the program to have 90 days trial again as I had told you earlier, the GetLocalTime was called a few times ! ( 3-5 times, I cant remember how many exactly). This means that every time you renew the 90 day t
-rial period, that date may be stored as the \lquote installation date\rquote 
- although you havent installed the program, but renewed the 90 day trial period which would usually be possible if you have the proper serial number. (That is ofcourse the legal way of renewing)}{\f2\fs16\cf16 
-\par 
-\par Note : If you want to make a patch for this, I recommend finding the place where you can change a Jz to a Jnz for example, since storing the installation date, and replacing that date with the current date instead of assigning a static variable (Such as 
-the 14th day, 8th month) will be much more difficult, unless you have some experience making good patches. This tutorial was a mere introduction, however, finding that \lquote jz\rquote  to change into a \lquote jnz\rquote 
- should be attainable if you followed my previous tutorials on serial number patching.
-\par 
-\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \f16\fs96\cgrid {\f2\fs16\ul\cf16 ACKNOWLEDGEMENTS
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s17\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
-Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons and Fravia for his page of reverse engineering. Thanks also go out to Muttkid, and on Undernet Mirc, and for having a look at 
-the tutorial, and for giving their opinion on it ;) A big thank you goes out to heXc from LineZero, for publishing these tutorials on his web page, and for his encouragement and support which enabled me to actually accelerate the amount of tutorials I wro
-te in a given period of time.
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \impr\f16\fs28\cf16\cgrid {\impr0\f2\fs16\ul COPYRIGHT NOTICE : 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote 
-s me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
-\par 
-\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \impr\f16\fs28\cf16\cgrid {\impr0\f2\fs16\ul Errrr...WHAT THE HELL ARE WE DOING ???!!
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of b
-etter software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cra
-c
-ked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people
- to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
-\par 
-\par }{\b\f2\fs16\ul\cf16 
-\par 
-\par 
-\par 
-\par CONTACT ME :
-\par 
-\par }{\f2\fs16\cf16 I can be contacted at }{\cs15\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
-\par Or you may see me on MIRC in the #Crack
-ing or #Computers channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the \lquote 
-thought\rquote  processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
-\par 
-\par - SopheCumen
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+THE TIME BOMB 
+
+Hawdi there strangers ! This is my fourth tutorial, and I will be using a program I had used in my previous tutorial  FastCD personal edition. ( I only found 2 websites which had this program, but none of them were working. E-mail me if you cant find this program on the web, I will send you the program) This program will be used to mess around with the time limit of 90 days, and Ill teach you a few tips and tricks as well.
+
+Introduction :	You should know by now that the approach I will be using in all my tutorials will be a little different to the other cracking tutorials you might have read, because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code MOV [EBP],00000001 but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, dont be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+
+A little something about the program  FastCD personal edition makes CD-ROM applications faster, more portable, and easier to use. It accomplishes this by turning your CD-ROM data into hard disk data in a FastCD container file, also referred to simply as a FastCD.”
+
+Contents :	An introduction to Time Limit protections. You will be learning the most used API function (GetLocalTime). You learn how the date is obtained in the code after the GetLocalTime function and how it is manipulated to a certain degree. You will also learn how to change the code completely (unlike simply changing a jz to a jnz like in the previous tutorials) by translating the changed asm code into hex values which is required in your hex editor. This is a gradual progression from my previous tutorials, and is the first tutorial in the series dealing with Time limit protections.
+
+The tools required are     	- 	W32Dasm(8.9 is the version I use)
+-	SoftIce
+-   	A hex editor (Hex WorkShop is good)
+				
+-	A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+
+Get all these at : http://soundream.esoterica.pt/crack_tools.htm
+Note 				-  	Basic knowledge in assembly is a must.
+
+Ok. As you know by now, there are different types of cracks. Some programs you can crack using the patching method, or you can make a keygen. You can get rid of nag screens, flash screens, or you can get rid of the time limit or enable save in some demo programs, dongle protections etc. I will be discussing time limits and will be giving you a thorough introduction to this method of cracking.
+
+You should read my previous tutorial, or atleast refer to it in some parts of this tutorial, since I dont like repeating unnecessarily ;)
+
+A time limit in a program, is basically when a shareware program is given for free under the condition that you can use it for a pre-determined number of days, after which it will most of the time, stop functioning or do different things in different programs. This program FastCd can be cracked as I had told you in my previous tutorial, but I will be using it here again to show you how the time limit works, although this is not a proper crack for the program.
+
+Let me tell you something about the API function we will be using to set a breakpoint on in this program. Well, the GetLocalTime is the function that is going to be used. Why ? Because, this function is used along with GetSystemTime function (notice and remember that there is not GetLocalTimeA or GetSystemTimeA). You might have noticed a SetTimer API function (along with KillTimer) which is used in some programs. These API functions are most likely used in 30 minute/1 hour (or any number of minutes/hours rather than month(s) )limit programs, where the program de-activates after 1 hour of usage. This is not like our FastCd which you can use as long as you want, but for 90 days, after which it does not work anymore. (We fixed this problem in my previous tutorial however).
+
+My API guide (Api.hlp which you can get from the net, or e-mail me, I will send it to you since I cant remember/find where I got it from) tells me this about the GetLocalTime and GetSystemTime :
+
+The GetLocalTime function retrieves the current local date and time. 
+
+VOID GetLocalTime( 
+LPSYSTEMTIME lpSystemTime // address of system time structure 
+); 
+Parameters
+
+lpSystemTime 
+
+Points to a  SYSTEMTIME structure to receive the current local date and time. 
+
+Return Values
+
+This function does not return a value. 
+
+So, as you can see, there is only one thing this API function does. That is, to receive the current local date and time. Similarly, the GetSystemTime function :
+
+VOID GetSystemTime( 
+LPSYSTEMTIME lpSystemTime  // address of system time structure 
+); 
+
+Parameters
+
+lpSystemTime 
+
+Points to a SYSTEMTIME structure to receive the current system date and time. 
+
+Return Values
+
+This function does not return a value.”
+
+Basically the same. However what actually happens is that GetLocalTime gets the variables and passes it to a SystemTime (not GetSystemTime) structure. Therefore GetLocalTime and GetSystemTime does the same things, and we should set a breakpoint on both just to be on the safe side.
+
+When should the breakpoint be placed and why ? Well….we have to set the breakpoint on GetLocalTime because, when this program is started up, it checks the current system time and date, which is compared to the date and time the program was installed. If the difference is greater than 90, which is the allowed number of days for the program to be evaluated, you will be shown a screen where you can only purchase the software, or exit, but not use it anymore.Quite irritating if you ask me. We have to therefore set the breakpoint on GetLocalTime before we double click on the fastcd.exe icon, because it is after we double click it that the system date is checked. However, note that when you set a breakpoint on GetLocalTime, Soft Ice will break a few times even if the program is not running, because the operating system (Win 95/98) keeps checking the time, or even a program running on the background could be checking the time occasionally. So just press F5 to get out of these unnecessary breaks.
+
+Before we set the breakpoint, lets use Wdasm to just get a feel of the program. (Note: Wdasm is not required AT ALL for this time limit crack, but Im using it just to give you a few more pointers. )
+
++++++++++++++++++++ IMPORTED FUNCTIONS ++++++++++++++++++
+Number of Imported Modules =   12 (decimal)
+
+   Import Module 001: tlock32.dll 	    Remember this from the last tutorial ? 
+   Import Module 002: KERNEL32.dll    For the GetLocalTime functions
+   Import Module 003: USER32.dll
+   Import Module 004: GDI32.dll
+   Import Module 005: comdlg32.dll
+   Import Module 006: WINSPOOL.DRV
+   Import Module 007: ADVAPI32.dll
+   Import Module 008: SHELL32.dll
+   Import Module 009: COMCTL32.dll
+   Import Module 010: oledlg.dll
+   Import Module 011: ole32.dll
+   Import Module 012: OLEAUT32.dll
+
++++++++++++++++++++ IMPORT MODULE DETAILS +++++++++++++++
+
+   Import Module 001: tlock32.dll
+
+ Addr:00055D54 hint(0000) Name: _checkTimeLock32@20
+ Addr:00055D6A hint(0001) Name: _shutDown@0
+
+   Import Module 002: KERNEL32.dll
+
+ Addr:00056414 hint(0098) Name: GetCPInfo
+ Addr:0005642A hint(00F6) Name: GetOEMCP
+ Addr:00056436 hint(015C) Name: HeapReAlloc
+ Addr:00056444 hint(015D) Name: HeapSize
+.
+.
+.
+.
+Addr:00056572 hint(0133) Name: GetTimeZoneInformation  Hmmrzzzz….
+.
+.
+.
+.
+Addr:0005636A hint(0180) Name: LocalFileTimeToFileTime  Time functions !
+Addr:00056384 hint(021B) Name: SystemTimeToFileTime  Some more !
+
+Well, I got all this (and there are more) in Wdasm by simply doing a search for the string Time. But I can assure you, that for maybe 90% of the cracks similar to the one I am about to do on FastCdPe, only GetLocalTime/GetSystemTime API functions are required. All the rest are required only at quite an advanced stage in cracking, when the obvious crack is not what you are looking for.
+
+RENEWING THE TIME LIMIT (FROM LAST TUTORIAL)
+
+Well, what we can do next is to set the system clock ahead by over 90 days to see what happens. Well, we get that screen saying that we can either purchase (by entering the serial number) or exit. (How rude !) Well, now try setting the clock back to what it was, in my case, 14th August 1999. And, as can be expected, the same screen appears, saying you can purchase or exit. This is because, although we set the clock back to what it was earlier, the program has recorded somewhere that the time has already expired, perhaps in a file, or maybe in the registry. Even if you uninstall the software, and re-install it, the same screen stating that the application has expired will be shown again. Well, we have already found what that file is by using Filemon.exe in my previous tutorial. The file has an extension of .tdk (you can do a search for this in your PC) and it stores the registration code and the date as well, in encrypted form (atleast thats what it looked like, since I couldnt figure out anything from that .tdk file which was only about 2/3 lines long) So what do you do next ? Decrypt it ? Well….I DONT think so ! I had told you in my previous tutorial that there is a way you can renew our trial period. Heres what I wrote in my previous tutorial (for those who are too lazy to find it yourself ;) ) :
+
+Now to the interesting part of it. I will tell you a little bit about how this program actaully works, and how our fake code is used in many other areas of the program to see, for example, if the code we entered is the code required to renew the 90 day trial period. (Yes there is something like that too). 
+
+After you enter the code,name and company, and set a bpx on GetWindowTextA, and do the same thing you did before, you will get to the test eax, eax and the jz (assuming you hadnt changed any of this. I.e. it should be as it was originally) When you get to jz and make the jump, there will be another test a few lines later and a jz again. That test was to see if your fake code entered was the code required for your trial period to be renewed, since there is that option in this prog. By making this jz to jnz, and type x to exit SoftIce a few times (it will keep popping up because of the breakpoints you set), you will get the message Your trial period has been renewed. Just for your information, this also happens by using that same tlock.dll used earlier, so you can even alter this .dll to renew the trial period, if you dont feel like people should have the cracks for it. Well, just an idea .”
+
+Well, this is what you should do now, since you cannot re-install the program to regain the 90 day trial. We need the 90 day trial to do a proper crack on this program (although you can crack it even if the program has timed out without a serial number patch, which I will be telling you later in this tutorial)
+
+Ok, now you have got your 90 day trial period back. Now lets start cracking 
+
+THE CRACK BEGINS
+
+Set a bpx GetLocalTime and GetSystemTime before you double click on the FastCdPe.exe icon. SoftIce will break immediately on GetLocalTime. Now press F11 to get back to the calling code. This is what you will see : (Note : GetSystemTime is never used, so you can clear that particular breakpoint if you want)
+
+CALL [Kernel32!GetLocalTime]  	 Soft-Ice breaks here
+MOVZX EAX, WORD PTR [EBP-10]
+MOV CX, [EBP-02]
+SUB EAX, 0000076C
+MOV [ESI+04], CX
+MOV [EBP-20], EAX   
+
+The following code stores TODAYS day, month and year !
+
+MOVZX ECX, WORD PTR [EBP-0A]  The day is stored in Ecx !
+MOVZX EAX, WORD PTR [EBP-0E]  The month is stored in Eax !
+MOVZX EDX, WORD PTR [EBP-06]  Some crap, not useful.
+(How do I know ? Well, in soft-ice type  ?Ecx and youll see the contents of the Ecx register)
+
+But where is the year stored ? Hmmmmrzzz….couldnt find it here, so where could it be?
+Well, what I did next was, I went hunting for the year, searching all over the place to see where it had stored it. But wait ! Soft-Ice breaks again !! I pressed F5 to return to the program, but Soft-Ice breaks again on GetLocalTime ! Oh no ! It is being called twice  So, what I did next was panicked….hehe..kidding. Actually, I was trying to figure out why it was being called twice. Double check ? Two different parts of the program is calling perhaps for two different reasons ? It could be anything. But what we want is to find the part of the program that is checking to see if the time period of 90 days has run out. Then I looked at the bottom of the code window after pressing F11 at the first soft-ice break, and I saw that I was not in FastCdPe code, but in some MSVCRT20! module. I decided to check out the second break on GetLocalTime, and saw that this time, GetLocalTime was being called by our good old Tlock32.dll which we got aquainted with in my previous tutorial ! (If you have not read it, I strongly recommend you to do so now to get head or tail of what I am talking about) Well, I could not say whether the Tlock32.dll is calling to check if the time has run out, or if MSVCRT20 was calling, or if both were calling or what exactly was going on with this double check. So I checked out this Tlock32.dll and saw the code shown below :
+
+CALL DWORD PTR [Kernel32!GetLocalTime]  Second break here
+MOV EAX, DWORD PTR [ESP+0C]
+AND EAX, 0000FFFF
+PUSH EAX
+XOR EAX, EAX
+MOV AX, WORD PTR [ESP+0E]
+PUSH EAX
+ MOV EAX, DWORD PTR [ESP+10]
+AND EAX, 0000FFFF
+PUSH EAX
+XOR EAX, EAX
+MOV AX, WORD PTR [ESP+12]   Day stored here
+PUSH EAX		 Pushed onto stack here
+XOR EAX, EAX
+MOV AX, WORD PTR [ESP+12]  Month stored here 
+PUSH EAX	 Pushed onto stack here
+MOV EAX, DWORD PTR [ESP+14]  Year in encrypted form
+AND EAX, 0000FFFF	 Decrypted here by a logical AND
+PUSH EAX		 Pushed onto stack here
+CALL 100058C0	 Probably compares todays date with the installation date, who knows, didnt check since I dont need it in this crack. We know the important stuff 
+
+Well, we can see that todays date is stored and pushed on to stack. Now if we increase th date, as we did in the start of this tutorial, to a day that makes the program run out of its time limit, those dates will also be checked and manipulated in the above code. Whatever todays date is, it is loaded and used in the above code. So, what should we do ? Well, the most obvious thing you can do is to replace the MOV EAX, DWORD PTR [ESP+14] with MOV EAX, required_day_of_month i.e. MOV EAX, 0D in my case, since the day I installed it is on the fourteenth of the month, and I am putting 0D (hex for 14) so that todays day according to the code will always be the 14th of the month, i.e. the day I actually installed the program ! Next you have to put the month, and I installed it on August, the 8th month, therefore you have to replace MOV EAX, DWORD PTR [ESP+14] with MOV EAX, required_month. Actually, you can put any day, and any month as long as it does not jump the 90 day time limit, so that every time the program starts up, it will check the day and month, and as long as the month is not over 3 months passed the installation date, or the day combined with the month has not exceeded 90 days, (i.e. it could be 2 months and 29 days not necessarily 3 months, since 1 month will be 30 days, and the next will be 31 days, adding up to 61 and having 29 days left to make it 90 days being the last day you can use the program). You can even put the month as 10 (being October) and the program will still have around a month to go. Therefore the program will start up, and seeing it has not expired, continue to run. In fact, the program will start up and, will have the same day everyday ! Therefore, as long as the day and month you have used has not passed the 90 day limit, the program will run for the rest of the year. Why ? Because we have to change the year too ! The program also checks the year. For example, if I install this program on the 1st of December 1999, the program should run till nearly march, and checking the year which has changed to 2000, is not necessary, since as long as the month changes from December to January, the program should be able to calculate the proper number of months, without the use of the year. However, this program does have an year check, which will not enable us to use the program after the year changes, even if we were smart enough to make the day and month static, so we have to change the PUSH EAX to PUSH current_year and in my case, since the year is 1999, I have to push the hex value of 1999 being 7CF. (You can get all these hex values using the calculator provided in accessories in windows, where you can convert from decimal to hex and vice versa). Another way of doing it is by replacing the AND EAX, 0000FFFF with MOV EAX, 000007CF so that 1999 will always be pushed to the stack, and even if the year becomes 2004, where the program should have been 5 years expired, the program will always be reading the year as 1999, and will prevent the program from expiring ! (Note : When I did all these changes in Soft-Ice, for example, MOV EAX, DWORD PTR [ESP+14] with  MOV EAX, 0D, this altering of the code deleted the code that was below the MOV EAX, DWORD PTR [ESP+14]. But a MOV EAX, 0D should take up less bytes than a MOV EAX, DWORD PTR [ESP+14]. However, when I actually checked the number of bytes in Wdasm, the MOV EAX, 0D did take less bytes….so how can it delete a line of code unless it takes more bytes than the MOV EAX, DWORD PTR [ESP+14] ?? All I can say at this point is that in soft-ice, maybe because of some CRC check, this tempoary change using A address is not possible. You can ofcourse do the permanent change (making a backup of your original .dll or .exe) in a hexeditor which will work fine.
+
+REMEMBER THE TIME ?
+
+Hey !! Can you guys remember the first break at GetLocalTime ? Well…it is of no use ! I actually changed that as well in a similar manner to the code I told you how to change after the second break on GetLocalTime, but it was of no use ! It seems that the first call to GetLocalTime was not to check if the program has expired. Maybe it was, but maybe the second call was what was actually used to do something useful. Whatever it is, changing the code after the first call, and searching for the place where the year is manipulated is of no use at all, but nothing happens even if you do change that code.
+
+Important Note : Please note that in a HexEditor when you change these MOVs to hold the dates you want, the number of bytes taken up for the new MOV may be less than the previous move which had an [ESP+12] for example Therefore you should be able compensate for the remaining number of bytes bye NOPing the rest of them. For example, suppose when you changed the AND EAX, 0000FFFF to MOV EAX, 000007CF, there were 2 bytes left, then you should fill up the remaining two bytes using two NOP (i.e. putting to 90s which is the hex value for a NOP. It should look like this 9090) However, if the new code requires more bytes than the previous line of code, you CANNOT alter the code into the new code, because it will result in a deletion and change in the following code leading to a General Protection Fault.
+
+Now, as you may have noticed, you have come across a point where you have to actually put some new code into the program. Not simply change a jz to a jnz as you did in my previous tutorials for serial number patching. So, how are you going to get the hex values for this new code you are about to use ? Well, the fastest method I found was to use Wdasm, and search for the code you want to use. For example, to replace a MOV EAX, WORD PTR [ESP+14] with MOV EAX, 0D …. I simply searched for a mov eax, as the string in Wdasm with a similar format to MOV EAX, 0000000D and came up with this :
+
+:10003C38 B8904F0010              mov eax, 10004F90
+
+well, you can come up with hundreds of mov eax, bla_blas but, you just need to see the format. Well, the mov instruction has a B8 as the hex value, and the rest is the hex value. You should know how the hex value is translated into the hex values you see on your left, just after the memory address in Wdasm :
+
+10004F90  last two digits first : 90 : then comes the second third last and fourth last : 4F  :  then the fifth last and sixth last : 00  : then comes the first two : 10. So the 10004F90 becomes 904F0010. Combined, this will become B8904F0010 which is what is shown above. So, what is the translation of MOV EAX, 0000000D ? It is B80D000000 done in the same manner as 904F0010 in the above example.
+
+Now, MOV EAX, WORD PTR [ESP+14] is shown below in Wdasm :
+
+:10003E64 668B442412              mov ax, word ptr [esp+12]
+
+So, in the hex editor, we have to replace the 668B442412 shown above, with B80D000000 ,and, as we can see, it is a perfect match, since they both have 10 characters, and no space is left out or required. However, you could have replaced  MOV EAX, WORD PTR [ESP+14] with MOV AL, 0D instead of MOV EAX, 0000000D, which I used just to make it a perfect match. In the former case, youll see that MOV AL, OD will only take up 2 bytes or so, leaving 3 bytes remaining ! In this case, you have to put 3 NOPs to fill in the rest of the bytes, otherwise youll get a General Protection Fault in the program. (B8904F0010 = 5 bytes, i.e. 10/2 since each byte will take up two characters. A NOP in hex = 90, therefore each NOP is 1 byte long, since 2 characters of the nop make 1 byte)
+
+Well, now all you have to do is translate the rest into proper Hex format, and replace it in your favourite hex editor, and youve got yourself a crack !
+
+You must have noticed that I didnt go into the trouble of finding the comparison routine and patching it simply with changing for example a jz into a jnz. The comparison routine where the installation date for example, is compared with todays date will require some fishing around for, and now that you can understand how this works, Ill leave that to you. This was a basic thorough introduction on how the time limit function GetLocalTime works, and the code after this GetLocalTime function is what makes the cracker loose his head trying to understand, since every programmer can use different types of code to confuse the cracker and to make the protection easier to understand. So dont expect the same code in every program you see, since the date could even be encrypted and well hidden, to make our task of cracking the time limit much more time consuming and competitive. However, I will be writing more about time limits, so that you will be able to understand deeper into how a time limit protection goes about doing its task of confusing the cracker 
+
+SOME INFO :
+
+I found that, when the program has expired, and after you renew the program to have 90 days trial again as I had told you earlier, the GetLocalTime was called a few times ! ( 3-5 times, I cant remember how many exactly). This means that every time you renew the 90 day trial period, that date may be stored as the installation date although you havent installed the program, but renewed the 90 day trial period which would usually be possible if you have the proper serial number. (That is ofcourse the legal way of renewing)
+
+Note : If you want to make a patch for this, I recommend finding the place where you can change a Jz to a Jnz for example, since storing the installation date, and replacing that date with the current date instead of assigning a static variable (Such as the 14th day, 8th month) will be much more difficult, unless you have some experience making good patches. This tutorial was a mere introduction, however, finding that jz to change into a jnz should be attainable if you followed my previous tutorials on serial number patching.
+
+ACKNOWLEDGEMENTS
+
+Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons and Fravia for his page of reverse engineering. Thanks also go out to Muttkid, and on Undernet Mirc, and for having a look at the tutorial, and for giving their opinion on it ;) A big thank you goes out to heXc from LineZero, for publishing these tutorials on his web page, and for his encouragement and support which enabled me to actually accelerate the amount of tutorials I wrote in a given period of time.
+
+COPYRIGHT NOTICE : 
+
+This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey thats me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+
+Errrr...WHAT THE HELL ARE WE DOING ???!!
+
+Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday :) So we do need the knowledge. So we crack.
+
+CONTACT ME :
+
+I can be contacted at SopheCumen@hotmail.com 
+Or you may see me on MIRC in the #Cracking or #Computers channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the thought processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+
+- SopheCumen
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

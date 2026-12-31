@@ -1,126 +1,114 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f250\froman\fcharset238\fprq2 Times New Roman CE;}{\f251\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f253\froman\fcharset161\fprq2 Times New Roman Greek;}{\f254\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f255\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f262\fmodern\fcharset238\fprq1 Courier New CE;}{\f263\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f265\fmodern\fcharset161\fprq1 Courier New Greek;}
-{\f266\fmodern\fcharset162\fprq1 Courier New Tur;}{\f267\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
-\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
-\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid \snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}
-{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy19\hr17\min20}{\revtim\yr2000\mo6\dy19\hr17\min21}{\version1}{\edmins0}{\nofpages2}{\nofwords898}{\nofchars5123}{\*\company  }{\nofcharsws6291}{\vern73}}
-\paperw11906\paperh16838\margl1417\margr1417\margt1417\margb1134 \deftab708\widowctrl\ftnbj\aenddoc\hyphhotz425\formshade\viewkind4\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1
-\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
-\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par 
-\par Hi there,
-\par here is a little text I found on the net and I thought it would be of inter
-\par est for you. I dunno who wrote it, but all credits to the author.
-\par 
-\par *
-\par 
-\par    In the next few minutes I want to tell you just the essential aspects of
-\par global observation, how it happens,  the advantages and the risks. And it\rquote s
-\par a phenomena of our century,  which nobody can deny, that in future we won\rquote t
-\par be able to take one step without being watched.
-\par 
-\par     Take the example of an usual supermarket bill. What we see is a list of
-\par all the things we bought,  useful to check out how much  money we spent and
-\par for what. But this information doesn\rquote t exist just on this paper. Every sell
-\par is saved in a  computer and so the manager is  able to notice  what kind of
-\par article is sold most,  which special-price-offer comes  best and who of his
-\par shop assistants  is the most productive.  And that\rquote s at the  current market
-\par situation not unimportant.
-\par 
-\par     Now you may say, Ok, I don\rquote t mind! They do not know my name, so it\rquote s
-\par anonymous. Yes, you're right, it is. But what about this?
-\par 
-\par     There are quite a lot of so called Directmarketing Companies, which are
-\par founded to create such customer profiles. You see the job, his turnover and
-\par a lot of other personal things,  and please mind, also his name. Such data-
-\par bases  are completely  legal and it\rquote s a  clever way how  they collect  this
-\par information.  For example you are applying for Jeopardy,  then your address
-\par and name is added in  the database  and maybe that  you like playing games.
-\par Then after a  while you take part  in a competition  of a tennismatch.  You
-\par know these games,  where you can win holidays and something.  Now they know
-\par that you\rquote re interested in tennis. And so on...It\rquote s a quite simple idea, but
-\par it works. Or every time you order something by mail. In an indirect way you
-\par tell them your size,  hobbies,  favourite colour, etc. So a so called life-
-\par time value is created.
-\par 
-\par     Another nice example: A young family starts to buy babyclothes in pink.
-\par The computer system knows immediately  that probably a female baby is born.
-\par So the family gets  twice a year special offers,  of course for  the proper
-\par age.  And it\rquote s clear that this technique doesn\rquote t make a stop at the digital
-\par era. We know that there is already a computer programme,  which is used for
-\par recording mailings  if there are  certain keywords.  At the moment they are
-\par just used against hackers,  but it\rquote s also possible to collect user specific
-\par information for advertising. 
-\par 
-\par     The next  thing I want to  show you is used  to help us.  It\rquote s a system
-\par called Falcon and it\rquote s made to avoid illegal transaction with credit cards.
-\par Every time a credit card is used, and this happens quite a lot, Falcon che-
-\par cks if this transaction fits in the pattern of the real user. So if the sys
-\par tem 'thinks' that this can\rquote t be the  lawful user it asks the shop assistant
-\par to check the  identity of  the person  who uses  the card.  And this really
-\par works, Eurocard was able  to reduce the abuse to a minimum.  This ingenious
-\par idea is originally invented by the military. As another way of controlling,
-\par the GPS (Global Positioning System).  With the help of some satellites it\rquote s
-\par able to locate every appliance which is equipped with such a fistsized dev-
-\par ice. Needless to tell you what this means to the possibility of controlling
-\par 
-\par     Video-observation is also a possible way of supervision.  Especially at
-\par airports, railroad stations, streets, tunnels, parking houses, banks and so
-\par on it\rquote s very useful to  install cameras and so it\rquote s possible to keep an eye
-\par on the citizens. A Britain district started a trial run to find out,  whet-
-\par her the number of violent acts would change. So they mounted 115 cameras in
-\par the whole city and  about 4 persons watched the  streets all over  the day.
-\par This idea works,  the city became a friendly  place with hardly any crimes.
-\par The shady side was  the effect of voyeurism.  After a while a video was re-
-\par leased called Caught in the Act and it showed lovers in elevators and other
-\par private things.
-\par 
-\par And last but not least: Smartcards
-\par 
-\par     The easiest way for Big brother to watch us. The models with an integr-
-\par ated chip are able to save our life onboard.  New bus- and railroad tickets
-\par are designed to summarise the distances you travelled and at the end of the
-\par month you get your bill.  It\rquote s a nice method to make your life simpler, but
-\par it\rquote s logical that this information has to be saved. So there exists a data-
-\par base,  which knows where you've been and this  information could be abused.
-\par Finally I want to  tell you the idea of the A-Card.  It\rquote s another kind of a
-\par Smart-card that stores all you medical data,  your blood group,  everything
-\par that might be  interesting for a doctor.  Useful,  but as we  already heard
-\par there are certain risks.  If someone steals this card, he knows everything,
-\par every disease you ever suffered and other information you won\rquote t tell every-
-\par body.
-\par 
-\par     Visionaries, as Bill Gates, want one card, or better one chip, which is
-\par the ID for every person.  And if possible putted inside our body, so we can
-\par not lose it.  This chip records every movement and all our physical condit-
-\par ions, so it\rquote s a autobiography of our life. 
-\par 
-\par     At the moment it\rquote s just a vision,  but one thing is clear,  with such a
-\par supervising instrument  life won\rquote t be the same.  Maybe it would improve our
-\par quality of living, but it takes of lot of research till this is realisable.
-\par Not a research in  the technology  of the chip,  more in the  safety of the
-\par personal data.
-\par 
-\par     All the things  I explained up  to now are proven.  So we are sure that
-\par this exist,  but we do not know what the military or other research centres
-\par are developing. So if the police is knocking on your door tomorrow morning,
-\par maybe they know something that they shouldn\rquote t. 
-\par 
-\par     Now I reached the end  of my talk but I hope the stuff  I told made you
-\par think. I never feared the negative effects but now I\rquote m more sceptical. May-
-\par be you should think twice when you\rquote re using your credit card next time.
-\par 
-\par Anonymous
-\par 
-\par *
-\par 
-\par Hmm...seems like big brother is around *g*
-\par 
-\par have phun,
-\par jackie
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\f2\fs16\cf16 
-\par }}
+Hi there,
+here is a little text I found on the net and I thought it would be of inter
+est for you. I dunno who wrote it, but all credits to the author.
+
+*
+
+   In the next few minutes I want to tell you just the essential aspects of
+global observation, how it happens,  the advantages and the risks. And its
+a phenomena of our century,  which nobody can deny, that in future we wont
+be able to take one step without being watched.
+
+    Take the example of an usual supermarket bill. What we see is a list of
+all the things we bought,  useful to check out how much  money we spent and
+for what. But this information doesnt exist just on this paper. Every sell
+is saved in a  computer and so the manager is  able to notice  what kind of
+article is sold most,  which special-price-offer comes  best and who of his
+shop assistants  is the most productive.  And thats at the  current market
+situation not unimportant.
+
+    Now you may say, Ok, I dont mind! They do not know my name, so its
+anonymous. Yes, you're right, it is. But what about this?
+
+    There are quite a lot of so called Directmarketing Companies, which are
+founded to create such customer profiles. You see the job, his turnover and
+a lot of other personal things,  and please mind, also his name. Such data-
+bases  are completely  legal and its a  clever way how  they collect  this
+information.  For example you are applying for Jeopardy,  then your address
+and name is added in  the database  and maybe that  you like playing games.
+Then after a  while you take part  in a competition  of a tennismatch.  You
+know these games,  where you can win holidays and something.  Now they know
+that youre interested in tennis. And so on...Its a quite simple idea, but
+it works. Or every time you order something by mail. In an indirect way you
+tell them your size,  hobbies,  favourite colour, etc. So a so called life-
+time value is created.
+
+    Another nice example: A young family starts to buy babyclothes in pink.
+The computer system knows immediately  that probably a female baby is born.
+So the family gets  twice a year special offers,  of course for  the proper
+age.  And its clear that this technique doesnt make a stop at the digital
+era. We know that there is already a computer programme,  which is used for
+recording mailings  if there are  certain keywords.  At the moment they are
+just used against hackers,  but its also possible to collect user specific
+information for advertising. 
+
+    The next  thing I want to  show you is used  to help us.  Its a system
+called Falcon and its made to avoid illegal transaction with credit cards.
+Every time a credit card is used, and this happens quite a lot, Falcon che-
+cks if this transaction fits in the pattern of the real user. So if the sys
+tem 'thinks' that this cant be the  lawful user it asks the shop assistant
+to check the  identity of  the person  who uses  the card.  And this really
+works, Eurocard was able  to reduce the abuse to a minimum.  This ingenious
+idea is originally invented by the military. As another way of controlling,
+the GPS (Global Positioning System).  With the help of some satellites its
+able to locate every appliance which is equipped with such a fistsized dev-
+ice. Needless to tell you what this means to the possibility of controlling
+
+    Video-observation is also a possible way of supervision.  Especially at
+airports, railroad stations, streets, tunnels, parking houses, banks and so
+on its very useful to  install cameras and so its possible to keep an eye
+on the citizens. A Britain district started a trial run to find out,  whet-
+her the number of violent acts would change. So they mounted 115 cameras in
+the whole city and  about 4 persons watched the  streets all over  the day.
+This idea works,  the city became a friendly  place with hardly any crimes.
+The shady side was  the effect of voyeurism.  After a while a video was re-
+leased called Caught in the Act and it showed lovers in elevators and other
+private things.
+
+And last but not least: Smartcards
+
+    The easiest way for Big brother to watch us. The models with an integr-
+ated chip are able to save our life onboard.  New bus- and railroad tickets
+are designed to summarise the distances you travelled and at the end of the
+month you get your bill.  Its a nice method to make your life simpler, but
+its logical that this information has to be saved. So there exists a data-
+base,  which knows where you've been and this  information could be abused.
+Finally I want to  tell you the idea of the A-Card.  Its another kind of a
+Smart-card that stores all you medical data,  your blood group,  everything
+that might be  interesting for a doctor.  Useful,  but as we  already heard
+there are certain risks.  If someone steals this card, he knows everything,
+every disease you ever suffered and other information you wont tell every-
+body.
+
+    Visionaries, as Bill Gates, want one card, or better one chip, which is
+the ID for every person.  And if possible putted inside our body, so we can
+not lose it.  This chip records every movement and all our physical condit-
+ions, so its a autobiography of our life. 
+
+    At the moment its just a vision,  but one thing is clear,  with such a
+supervising instrument  life wont be the same.  Maybe it would improve our
+quality of living, but it takes of lot of research till this is realisable.
+Not a research in  the technology  of the chip,  more in the  safety of the
+personal data.
+
+    All the things  I explained up  to now are proven.  So we are sure that
+this exist,  but we do not know what the military or other research centres
+are developing. So if the police is knocking on your door tomorrow morning,
+maybe they know something that they shouldnt. 
+
+    Now I reached the end  of my talk but I hope the stuff  I told made you
+think. I never feared the negative effects but now Im more sceptical. May-
+be you should think twice when youre using your credit card next time.
+
+Anonymous
+
+*
+
+Hmm...seems like big brother is around *g*
+
+have phun,
+jackie
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

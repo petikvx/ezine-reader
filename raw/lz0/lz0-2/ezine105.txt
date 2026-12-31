@@ -1,246 +1,160 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f17\froman\fcharset238\fprq2 Times New Roman CE;}{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}
-{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}
-{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
-\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
-\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext0 heading 1;}{\s2\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 2;}{
-\s3\qj\keepn\nowidctlpar\widctlpar\adjustright \b\cgrid \sbasedon0 \snext0 heading 3;}{\*\cs10 \additive Default Paragraph Font;}{\s15\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext15 Body Text;}{\*\cs16 \additive \ul\cf2 \sbasedon10 
-Hyperlink;}{\s17\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext17 Body Text 2;}{\*\cs18 \additive \ul\cf12 \sbasedon10 FollowedHyperlink;}}{\*\listtable{\list\listtemplateid351019606\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0
-\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-360\li360\jclisttab\tx360 }{\listname ;}\listid1239174138}{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0
-\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}{\*\listoverridetable{\listoverride\listid1239174138\listoverridecount0\ls1}{\listoverride\listid1382359558\listoverridecount0\ls2}}
-{\info{\title Hello there fellow crackers }{\author Preferred Customer}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min46}{\revtim\yr2000\mo6\dy28\hr7\min32}{\version3}{\edmins0}{\nofpages5}{\nofwords2510}{\nofchars14309}
-{\*\company Micron Electronics, Inc.}{\nofcharsws0}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aendnotes\aftnstart0\hyphhotz0\aftnnar\lytprtmet\hyphcaps0\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd 
-\linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4
-\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}
-{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \s1\qj\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\cf16 
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }\pard\plain \qc\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par 
-\par The camouflaged exit
-\par }\pard \qj\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par 
-\par Welcome ! This is my sixth tutorial and I will be cracking a program called \lquote Invisible Keylogger\rquote 
-, since it is a different sort of crack to the ones I have completed so far in my last five tutorials. People mainly use this program for hacking purposes, i.e. to log the activity going on in their or someone else\rquote 
-s computer, so that they can later retrieve the information in the form of a text file. This program however was not intended to be a hacker\rquote s dream come true (although there are other such programs o
-ut there solely for hacking purposes). The programmer has made the program for parents to keep an eye on their naughty children. They can see what sites their children have visited (if they type in the URL, instead of just using a previously saved one) or
- 
-to see what they do on a computer. It is also convenient for systems administrators to use giving prior notice, so monitor and log the keyboard activity per user. This program is an interesting crack, since there is nothing obvious to look for, no name/se
-rial number routine, or time limit like some of the other programs had. The shareware version of this program can be downloaded at }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://www.amecisco.com }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000001800000068007400740070003a002f002f007700770077002e0061006d00650063006900730063006f002e0063006f006d000000e0c9ea79f9bace118c8200aa004ba90b3200000068007400740070003a002f002f007700770077002e0061006d0065006300
-6900730063006f002e0063006f006d002f00000000}}}{\fldrslt {\cs16\f2\fs16\ul\cf16 http://www.amecisco.com}}}{\f2\fs16\cf16 
-\par }{\b\f2\fs16\ul\cf16 
-\par Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab \tab The approach I will be using here will be a lit
-tle different as you may have noticed, to the other cracking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I
- could easily tell you to do something and you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
- but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I 
-decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I don\rquote 
-t know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don
-\rquote t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
-\par 
-\par }{\b\f2\fs16\ul\cf16 A little about the program}{\f2\fs16\cf16  : \rdblquote The purpose of the SOFTWARE is to provide you with a log of what you have typed on your own computer for later review. System administrators may also us
-e the software to monitor computer usage with proper warning in advance. You acknowledge that you are solely responsible for any liability that may arise by using this SOFTWARE.\'94 \rdblquote These are the program files that you should know:
-\par }{\f2\fs16\ul\cf16 ik.exe - the main executible file
-\par dat2txt.exe - the data conversion utility
-\par }{\f2\fs16\cf16 IK97 setup intentionally not create any shortcuts (icons) on your desktop
-\par or menu bar for security reasons. If you wish to have the shortcuts,
-\par you can set them up by following the standard procedures. (Please see our
-\par webpage or consult your Windows 95 help file.)\'94 \rdblquote Difference between shareware version and commercial version:
-\par 
-\par }{\f2\fs16\ul\cf16 The shareware version has a 500-keystroke per session limit. It will
-\par automatically exit without warning after recording 500 keystrokes.}{\f2\fs16\cf16  You
-\par will need to restart it if you want to record more keystrokes (Just run
-\par ik.exe again.).\'94
-\par So the readme.txt and license.txt tells us a lot about how the program functions.
-\par 
-\par }{\b\f2\fs16\cf16 W}{\f2\fs16\cf16 hat will we be cracking here ? Well the main is to make the program run for longer than 500 keystrokes which it records. The headache here is that, if a so called \lquote hacker\rquote 
- goes and installs this in a computer he wants to monitor, or a parent/systems administrator does it, it will be an impossibility for the hacker to monitor the person\rquote 
-s use manually, then go and double click on ik.exe for it to record the next 500 keystrokes every time it shuts down !! That wouldn\rquote t be hacking would it ? So we have to make it record unlimited keystrokes like the full version does.
-\par 
-\par }{\b\f2\fs16\ul\cf16 C}{\f2\fs16\ul\cf16 ontents :
-\par 
-\par }\pard\plain \s15\qj\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 You 
-will be learning two new breakpoints (ExitProcess, and PostMessage), and how to crack a program which has no obvious method of cracking (with respect to my previous tutorials). Alternate methods of cracking, if one method does not work will also be mentio
-ned. 
-\par 
-\par }\pard\plain \qj\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\ul\cf16 The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
-\par }\pard \qj\li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
-\par }\pard\plain \s15\qj\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
-\par }\pard\plain \qj\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
-\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \qj\fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls2\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls2\adjustright {\f2\fs16\cf16 
-A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
-\par }\pard \qj\li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par }\pard \qj\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
-00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
-ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000003600}}}{\fldrslt {\cs16\f2\fs16\ul\cf16 
-http://soundream.esoterica.pt/crack{\*\bkmkstart _Hlt464618132}_{\*\bkmkend _Hlt464618132}tools.htm}}}{\f2\fs16\cf16 
-\par 
-\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
-\par 
-\par }{\b\f2\fs16\ul\cf16 Ok. Lets begin !
-\par }{\f2\fs16\cf16 
-\par When you are faced with such a program, you will hav
-e to think about how to go about the cracking process. First of all, recollect what we already know about the program. It records 500 keystrokes, and then exits itself. If you were like me, the first thing you would have thought of is to get to the code w
-hich checks if the number of characters reached is 500, if yes, exit the program, if no, do not exit. Well\'85good luck !! Cause I wouldn\rquote 
-t know where to start. The other thing is that if there is an easier way to do it, why not try the easier way ? In the fir
-st instance, we might be able to get to the code which records 500 characters, but after a looong time, since what if that code is well hidden or written in a way we cannot easily comprehend ? It would be a larger headache then. So the next thing that cam
-e to my mind was to go to the piece of code which exits the program, and disable that piece of code, or to re-write a line or two of code so that it will never reach the exit procedure. Let\rquote s try the second method.
-\par 
-\par Well, now you will have to obviously use softice to set a breakpoint on a the code that actually exits the program. This time I used W32dasm to get a better idea of what\rquote s going on here before I jumped into the actual \lquote 
-working with the code routine\rquote  with softice.
-\par 
-\par The breakpoint you have to know is \rdblquote ExitProcess\'94
- which exits a program. Programs usually call this process present in Kernel32.dll to exit itself. For example, if a program has a 30 minute trial period everytime you boot up your machine, it might (notice the \lquote might\rquote  used here\'85you
-\rquote ll see later !) call \lquote ExitProcess\rquote  to exit itself so that the person can\rquote t use it, unless if he double clicks on it again, which is the case with this program we are about to crack.
-\par 
-\par So what next ? Load up Ik.exe to to W32dasm and search for this \lquote ExitProcess\rquote  which exits the program. Doing a search for it gave no results at all ! That means, this \lquote ExitProcess\rquote  is never called at all ! Hmmm\'85
-weired. But now, that means either, the program never exits, which is a stupid suggestion, or \lquote ExitProcess\rquote  is not the function used to exit the program, or maybe a .dll is used in this program to do some stuff including the exiting part. 
 
-\par 
-\par So let\rquote s figure out if there is any .dll which is used with ik.exe. If you look in the install.log in the ik.exe directory (all these files show up after intallation, in the same directory) you will see the following :
-\par 
-\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16\cgrid0 File Copy: e:\\ik\\Order.txt
-\par File Copy: e:\\ik\\License.txt
-\par File Copy: e:\\ik\\dat2txt.exe
-\par File Copy: e:\\ik\\readme.txt
-\par File Copy: e:\\ik\\ik.exe
-\par File Copy: C:\\WINDOWS\\SYSTEM\\ik.dll
-\par }\pard \qj\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par These are all the files that are copied during the installation of the program. Well, we can also see from here that c:\\windows\\system contains the ik.dll which we knew existed ! (Or did we ? }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f 
-"Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ) Well, let\rquote s do the same thing in W32dasm that we did with Ik.exe
-\par Now after your search, you will find one string reference to \lquote Kernel32\rquote  and \lquote ExitProcess\rquote .
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:100026CE(C)
-\par |
-\par :1000270E 6824700010              push 10007024
-\par :10002713 6820700010              push 10007020
-\par :10002718 E853000000             call 10002770
-\par :1000271D 83C408                    add esp, 00000008
-\par :10002720 85DB                        test ebx, ebx
-\par :10002722 7409                         je 1000272D  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Conditional jump to ExitProcess !!
-\par :10002724 E837000000             call 10002760
-\par :10002729 5E                             pop esi
-\par :1000272A 5D                           pop ebp
-\par :1000272B 5B                           pop ebx
-\par :1000272C C3                           ret
-\par 
-\par 
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:10002722(C)
-\par |
-\par :1000272D 55                     \tab \tab    push ebp
-\par :1000272E C7059098001001000000    mov dword ptr [10009890], 00000001
-\par 
-\par * Reference To: KERNEL32.ExitProcess, Ord:006Bh
-\par                                   |
-\par :10002738 FF15DCB10010            Call dword ptr [1000B1DC] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 Reference here!!
-\par :1000273E 5E                                  pop esi
-\par :1000273F 5D                                 pop ebp
-\par :10002740 5B                                 pop ebx
-\par :10002741 C3                                 ret
-\par 
-\par Hint : While cracking this program, you can press ALT+CTRL+DEL if you want to see if the program is st
-ill running in the background. The window that appears will show you all the programs running, and if Ik.exe is running, (it should automatically when windows starts) you should see \lquote Ik\rquote 
- in that window. After 500 keystrokes have been recorded, that \lquote Ik\rquote  will dissapear. Note : If your Ik.exe is in a directory named \lquote Ik\rquote , even that directory will be shown when you press ALT+CTRL+DEL, so don\rquote 
-t be confused with the directory \lquote Ik\rquote  and the \lquote Ik.exe\rquote  ! (Cause it confused me !)
-\par 
-\par So, obviously the first thing that comes to your mind is to change that je to a jne or just nop it or whatever. You can go to your hex editor and change that conditional jump, since it seems to be the only jump that goes to \lquote ExitProcess\rquote 
- (unless there is some indirect addressing which jumps to \lquote ExitProcess\rquote 
- which I doubt, since there is such an obvious conditional jump, and the programmer did nothing to hide it. Still possible though. Note : Indirect addressing, (which finds the address after a calculation and not a constant pointer to that ad
-dress) cannot be shown by W32dasm. Only direct addressing can be shown - *Referenced by a (U)nconditional or\'85
-.etc.) Well, after you change the conditional jump from a je to a jne or did some other stuff which basically does the same thing, you will find ou
-t that it does not work when the program runs ! In my case, it gives a GPF whenever the 500 characters are typed in, and the program is supposed to exit. So it doesn\rquote 
-t work this way, and I learnt that myself by trying it out first, and learning that it does not work. You could never have known it the first time, since \lquote ExitProcess\rquote  is the most obvious breakpoint.
-\par 
-\par }{\b\f2\fs16\ul\cf16 Didn\rquote t work\'85what next ?
-\par }{\f2\fs16\cf16 
-\par Well, if you ask around, or simply get some tutorials and read (difficult to find the proper tutorial with deals with an exit), you will find out that \rdblquote PostMessageA\'94
- is another way of exiting a program, in a sort of camoflauged way ! Let us see the explanation we get from our win32.hlp or Api.hlp (which is the smaller version of win32.hlp that I have\'85it only includes the most used functions)
-\par 
-\par BOOL PostMessage(
-\par \tab HWND hWnd, // handle of the destination window
-\par \tab UINT    Msg,   // message to post
-\par \tab WPARAM wParam, \tab //first message parameter
-\par \tab LPARAM lParam\tab //second message parameter
-\par \tab );\tab 
-\par 
-\par Well, if you do some more asking around or figuring out or reading around, you will learn that UINT Msg }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
- the message to post has a value of 10h if you want to exit the program! So in other words, this is a substitute to the \lquote ExitProcess\rquote  which is the most obvious solution to exiting a program.
-\par 
-\par Well now the light at the end of the tunnel can be seen. Try searching for a \lquote PostMessage\rquote  in ik.exe and you will not find it. This sort of exiting seems to be done again by the .dll of the program, i.e. \lquote ik.dll\rquote  So if you load
- it into W32Dasm and do a search, you will find that there is a reference to \lquote PostMessage\rquote , and to your delight, you will find that the programmer had made it easier for us by putting only one \lquote PostMessage\rquote 
- in the entire program ! So even if you didn\rquote t know the hex value (10h) which is passed as the \lquote UINT Msg\rquote  message, you would still have cracked it, if you knew that \lquote PostMessage\rquote 
- is used for exits. Therefore all you have to do now is change a jump, to prevent it from jumping into the \lquote PostMessage\rquote  routine :
-\par 
-\par :10001225 81F9E8030000            cmp ecx, 000003E8
-\par :1000122B A308C00010              mov dword ptr [1000C008], eax
-\par :10001230 890DB4C00010          mov dword ptr [1000C0B4], ecx
-\par :10001236 7C33                            jl 1000126B }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Conditional jump to PostMessageA
-\par :10001238 E8C3000000               call 10001300
-\par :1000123D E80E010000              call 10001350
-\par :10001242 8B1500C00010           mov edx, dword ptr [1000C000]
-\par :10001248 52                                 push edx
-\par 
-\par * Reference To: USER32.UnhookWindowsHookEx, Ord:0248h
-\par                                   |
-\par :10001249 FF155CB20010            Call dword ptr [1000B25C]
-\par :1000124F A104C00010                mov eax, dword ptr [1000C004]
-\par :10001254 6A00                             push 00000000
-\par :10001256 6A00                        push 00000000
-\par :10001258 6A10                        push 00000010
-\par :1000125A 50                            push eax
-\par 
-\par * Reference To: USER32.PostMessageA, Ord:01B1h   
-\par                                   |
-\par :1000125B FF1568B20010         Call dword ptr [1000B268]   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Stop this call I say !!
-\par :10001261 B801000000              mov eax, 00000001
-\par :10001266 5E                              pop esi
-\par :10001267 5B                              pop ebx
-\par :10001268 C20C00                     ret 000C
-\par 
-\par So, if you changed that  \rdblquote jl 1000126B\'94 at \rdblquote 10001236\'94 to a \rdblquote jmp\'94 or \rdblquote jnl\'94, you will see that the \rdblquote PostMessage\'94 is never called ! Just hex edit it and change it, and you have a cracke
-d .dll. And the funny thing is, you just have to replace that .dll with your previous .dll after installing it in any computer, and it will work with unlimited characters, no patch needed }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f 
-"Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
-\par 
-\par I have mostly used the dead listing approach here, but when I was breaking my head trying to figure out why \lquote ExitProcess\rquote 
- does not work, I used a lot of SoftIce to mess around with the program code. However, all you need is the deadlisting approach here, if you know what breakpoints you are looking for, which I did not !
-\par 
-\par If you have read the readme.txt you will notice that there is another disability in the shareware version. It will only start after the windows log on procedure, and therefore will n
-ot record the log-in name and password. Everything after that will ofcourse be logged by Ik. Well, this is another thing you can crack, but is not that necessary, since no one I know even mentioned it to me, and all they were interested in was what people
- type after windows begins. Therefore, I leave it for you as an exercise. Perhaps it\rquote s not a crack that you need for this, but some thinking\'85.who knows ? }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
-\f14\fs16}}}{\f2\fs16\cf16\lang1024 
-\par }{\f2\fs16\cf16 
-\par }\pard\plain \s1\qj\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\ul\cf16 
-\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par 
-\par 
-\par }\pard\plain \s1\qj\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\ul\cf16 ACKNOWLEDGEMENTS
-\par }\pard\plain \qj\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par I want to thank #Cracking4Newbies on Efnet, for helping me out with providing me with the information necessary to crack this program. Specifically, Extasy \endash  For telling me an alternative to \lquote ExitProcess\rquote 
- and Knotty for providing me with some information from the win32.hlp file which I do not possess. Thanks also go out to all the people who took the trouble to put my tutorials on the web.
-\par 
-\par }\pard\plain \s2\qj\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 COPYRIGHT NOTICE : 
-\par }\pard\plain \qj\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
-\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote 
-s me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
-\par 
-\par }\pard\plain \s2\qj\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 NOW WHAT THE HECK ARE WE DOING ??!
-\par }\pard\plain \qj\nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
-\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better 
-software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked f
-o
-r the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to un
-derstand how to crack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
-\par 
-\par }{\b\f2\fs16\ul\cf16 CONTACT ME :
-\par }{\f2\fs16\cf16 
-\par I can be contacted at }{\cs16\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
-\par Or you may see me on MIRC in the #Cracking , #Com
-puters or #Philosophy channel on Undernet. I would like to hear about further Window$ cracks or any others, and also comments on this tutorial, being bad or good ! and weather you would like further tutorials like these, which includes the \lquote thought
-\rquote  processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
-\par }\pard \fi720\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
-\par - SopheCumen
-\par }\pard \qj\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16\lang1024 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+The camouflaged exit
+
+Welcome ! This is my sixth tutorial and I will be cracking a program called Invisible Keylogger, since it is a different sort of crack to the ones I have completed so far in my last five tutorials. People mainly use this program for hacking purposes, i.e. to log the activity going on in their or someone elses computer, so that they can later retrieve the information in the form of a text file. This program however was not intended to be a hackers dream come true (although there are other such programs out there solely for hacking purposes). The programmer has made the program for parents to keep an eye on their naughty children. They can see what sites their children have visited (if they type in the URL, instead of just using a previously saved one) or to see what they do on a computer. It is also convenient for systems administrators to use giving prior notice, so monitor and log the keyboard activity per user. This program is an interesting crack, since there is nothing obvious to look for, no name/serial number routine, or time limit like some of the other programs had. The shareware version of this program can be downloaded at http://www.amecisco.com
+
+Introduction :		The approach I will be using here will be a little different as you may have noticed, to the other cracking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code MOV [EBP],00000001 but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, dont be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+
+A little about the program : The purpose of the SOFTWARE is to provide you with a log of what you have typed on your own computer for later review. System administrators may also use the software to monitor computer usage with proper warning in advance. You acknowledge that you are solely responsible for any liability that may arise by using this SOFTWARE.” These are the program files that you should know:
+ik.exe - the main executible file
+dat2txt.exe - the data conversion utility
+IK97 setup intentionally not create any shortcuts (icons) on your desktop
+or menu bar for security reasons. If you wish to have the shortcuts,
+you can set them up by following the standard procedures. (Please see our
+webpage or consult your Windows 95 help file.)” Difference between shareware version and commercial version:
+
+The shareware version has a 500-keystroke per session limit. It will
+automatically exit without warning after recording 500 keystrokes. You
+will need to restart it if you want to record more keystrokes (Just run
+ik.exe again.).”
+So the readme.txt and license.txt tells us a lot about how the program functions.
+
+What will we be cracking here ? Well the main is to make the program run for longer than 500 keystrokes which it records. The headache here is that, if a so called hacker goes and installs this in a computer he wants to monitor, or a parent/systems administrator does it, it will be an impossibility for the hacker to monitor the persons use manually, then go and double click on ik.exe for it to record the next 500 keystrokes every time it shuts down !! That wouldnt be hacking would it ? So we have to make it record unlimited keystrokes like the full version does.
+
+Contents :
+
+You will be learning two new breakpoints (ExitProcess, and PostMessage), and how to crack a program which has no obvious method of cracking (with respect to my previous tutorials). Alternate methods of cracking, if one method does not work will also be mentioned. 
+
+The tools required are     	- 	W32Dasm(8.9 is the version I use)
+-	SoftIce
+-   	A hex editor (Hex WorkShop is good)
+				
+-	A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+
+Get all these at http://soundream.esoterica.pt/crack_tools.htm
+
+Note 				-  	Basic knowledge in assembly is a must.
+
+Ok. Lets begin !
+
+When you are faced with such a program, you will have to think about how to go about the cracking process. First of all, recollect what we already know about the program. It records 500 keystrokes, and then exits itself. If you were like me, the first thing you would have thought of is to get to the code which checks if the number of characters reached is 500, if yes, exit the program, if no, do not exit. Well…good luck !! Cause I wouldnt know where to start. The other thing is that if there is an easier way to do it, why not try the easier way ? In the first instance, we might be able to get to the code which records 500 characters, but after a looong time, since what if that code is well hidden or written in a way we cannot easily comprehend ? It would be a larger headache then. So the next thing that came to my mind was to go to the piece of code which exits the program, and disable that piece of code, or to re-write a line or two of code so that it will never reach the exit procedure. Lets try the second method.
+
+Well, now you will have to obviously use softice to set a breakpoint on a the code that actually exits the program. This time I used W32dasm to get a better idea of whats going on here before I jumped into the actual working with the code routine with softice.
+
+The breakpoint you have to know is ExitProcess” which exits a program. Programs usually call this process present in Kernel32.dll to exit itself. For example, if a program has a 30 minute trial period everytime you boot up your machine, it might (notice the might used here…youll see later !) call ExitProcess to exit itself so that the person cant use it, unless if he double clicks on it again, which is the case with this program we are about to crack.
+
+So what next ? Load up Ik.exe to to W32dasm and search for this ExitProcess which exits the program. Doing a search for it gave no results at all ! That means, this ExitProcess is never called at all ! Hmmm…weired. But now, that means either, the program never exits, which is a stupid suggestion, or ExitProcess is not the function used to exit the program, or maybe a .dll is used in this program to do some stuff including the exiting part. 
+
+So lets figure out if there is any .dll which is used with ik.exe. If you look in the install.log in the ik.exe directory (all these files show up after intallation, in the same directory) you will see the following :
+
+File Copy: e:\ik\Order.txt
+File Copy: e:\ik\License.txt
+File Copy: e:\ik\dat2txt.exe
+File Copy: e:\ik\readme.txt
+File Copy: e:\ik\ik.exe
+File Copy: C:\WINDOWS\SYSTEM\ik.dll
+
+These are all the files that are copied during the installation of the program. Well, we can also see from here that c:\windows\system contains the ik.dll which we knew existed ! (Or did we ?  ) Well, lets do the same thing in W32dasm that we did with Ik.exe
+Now after your search, you will find one string reference to Kernel32 and ExitProcess.
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:100026CE(C)
+|
+:1000270E 6824700010              push 10007024
+:10002713 6820700010              push 10007020
+:10002718 E853000000             call 10002770
+:1000271D 83C408                    add esp, 00000008
+:10002720 85DB                        test ebx, ebx
+:10002722 7409                         je 1000272D   Conditional jump to ExitProcess !!
+:10002724 E837000000             call 10002760
+:10002729 5E                             pop esi
+:1000272A 5D                           pop ebp
+:1000272B 5B                           pop ebx
+:1000272C C3                           ret
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:10002722(C)
+|
+:1000272D 55                     		   push ebp
+:1000272E C7059098001001000000    mov dword ptr [10009890], 00000001
+
+* Reference To: KERNEL32.ExitProcess, Ord:006Bh
+                                  |
+:10002738 FF15DCB10010            Call dword ptr [1000B1DC] Reference here!!
+:1000273E 5E                                  pop esi
+:1000273F 5D                                 pop ebp
+:10002740 5B                                 pop ebx
+:10002741 C3                                 ret
+
+Hint : While cracking this program, you can press ALT+CTRL+DEL if you want to see if the program is still running in the background. The window that appears will show you all the programs running, and if Ik.exe is running, (it should automatically when windows starts) you should see Ik in that window. After 500 keystrokes have been recorded, that Ik will dissapear. Note : If your Ik.exe is in a directory named Ik, even that directory will be shown when you press ALT+CTRL+DEL, so dont be confused with the directory Ik and the Ik.exe ! (Cause it confused me !)
+
+So, obviously the first thing that comes to your mind is to change that je to a jne or just nop it or whatever. You can go to your hex editor and change that conditional jump, since it seems to be the only jump that goes to ExitProcess (unless there is some indirect addressing which jumps to ExitProcess which I doubt, since there is such an obvious conditional jump, and the programmer did nothing to hide it. Still possible though. Note : Indirect addressing, (which finds the address after a calculation and not a constant pointer to that address) cannot be shown by W32dasm. Only direct addressing can be shown - *Referenced by a (U)nconditional or….etc.) Well, after you change the conditional jump from a je to a jne or did some other stuff which basically does the same thing, you will find out that it does not work when the program runs ! In my case, it gives a GPF whenever the 500 characters are typed in, and the program is supposed to exit. So it doesnt work this way, and I learnt that myself by trying it out first, and learning that it does not work. You could never have known it the first time, since ExitProcess is the most obvious breakpoint.
+
+Didnt work…what next ?
+
+Well, if you ask around, or simply get some tutorials and read (difficult to find the proper tutorial with deals with an exit), you will find out that PostMessageA” is another way of exiting a program, in a sort of camoflauged way ! Let us see the explanation we get from our win32.hlp or Api.hlp (which is the smaller version of win32.hlp that I have…it only includes the most used functions)
+
+BOOL PostMessage(
+	HWND hWnd, // handle of the destination window
+	UINT    Msg,   // message to post
+	WPARAM wParam, 	//first message parameter
+	LPARAM lParam	//second message parameter
+	);	
+
+Well, if you do some more asking around or figuring out or reading around, you will learn that UINT Msg  the message to post has a value of 10h if you want to exit the program! So in other words, this is a substitute to the ExitProcess which is the most obvious solution to exiting a program.
+
+Well now the light at the end of the tunnel can be seen. Try searching for a PostMessage in ik.exe and you will not find it. This sort of exiting seems to be done again by the .dll of the program, i.e. ik.dll So if you load it into W32Dasm and do a search, you will find that there is a reference to PostMessage, and to your delight, you will find that the programmer had made it easier for us by putting only one PostMessage in the entire program ! So even if you didnt know the hex value (10h) which is passed as the UINT Msg message, you would still have cracked it, if you knew that PostMessage is used for exits. Therefore all you have to do now is change a jump, to prevent it from jumping into the PostMessage routine :
+
+:10001225 81F9E8030000            cmp ecx, 000003E8
+:1000122B A308C00010              mov dword ptr [1000C008], eax
+:10001230 890DB4C00010          mov dword ptr [1000C0B4], ecx
+:10001236 7C33                            jl 1000126B  Conditional jump to PostMessageA
+:10001238 E8C3000000               call 10001300
+:1000123D E80E010000              call 10001350
+:10001242 8B1500C00010           mov edx, dword ptr [1000C000]
+:10001248 52                                 push edx
+
+* Reference To: USER32.UnhookWindowsHookEx, Ord:0248h
+                                  |
+:10001249 FF155CB20010            Call dword ptr [1000B25C]
+:1000124F A104C00010                mov eax, dword ptr [1000C004]
+:10001254 6A00                             push 00000000
+:10001256 6A00                        push 00000000
+:10001258 6A10                        push 00000010
+:1000125A 50                            push eax
+
+* Reference To: USER32.PostMessageA, Ord:01B1h   
+                                  |
+:1000125B FF1568B20010         Call dword ptr [1000B268]    Stop this call I say !!
+:10001261 B801000000              mov eax, 00000001
+:10001266 5E                              pop esi
+:10001267 5B                              pop ebx
+:10001268 C20C00                     ret 000C
+
+So, if you changed that  jl 1000126B” at 10001236” to a jmp” or jnl”, you will see that the PostMessage” is never called ! Just hex edit it and change it, and you have a cracked .dll. And the funny thing is, you just have to replace that .dll with your previous .dll after installing it in any computer, and it will work with unlimited characters, no patch needed 
+
+I have mostly used the dead listing approach here, but when I was breaking my head trying to figure out why ExitProcess does not work, I used a lot of SoftIce to mess around with the program code. However, all you need is the deadlisting approach here, if you know what breakpoints you are looking for, which I did not !
+
+If you have read the readme.txt you will notice that there is another disability in the shareware version. It will only start after the windows log on procedure, and therefore will not record the log-in name and password. Everything after that will ofcourse be logged by Ik. Well, this is another thing you can crack, but is not that necessary, since no one I know even mentioned it to me, and all they were interested in was what people type after windows begins. Therefore, I leave it for you as an exercise. Perhaps its not a crack that you need for this, but some thinking….who knows ? 
+
+ACKNOWLEDGEMENTS
+
+I want to thank #Cracking4Newbies on Efnet, for helping me out with providing me with the information necessary to crack this program. Specifically, Extasy  For telling me an alternative to ExitProcess and Knotty for providing me with some information from the win32.hlp file which I do not possess. Thanks also go out to all the people who took the trouble to put my tutorials on the web.
+
+COPYRIGHT NOTICE : 
+
+This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey thats me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+
+NOW WHAT THE HECK ARE WE DOING ??!
+
+Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday :) So we do need the knowledge. So we crack.
+
+CONTACT ME :
+
+I can be contacted at SopheCumen@hotmail.com 
+Or you may see me on MIRC in the #Cracking , #Computers or #Philosophy channel on Undernet. I would like to hear about further Window$ cracks or any others, and also comments on this tutorial, being bad or good ! and weather you would like further tutorials like these, which includes the thought processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+
+- SopheCumen
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

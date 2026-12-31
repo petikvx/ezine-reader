@@ -1,211 +1,196 @@
-{\rtf1\ansi\deff0\deftab720{\fonttbl{\f0\fswiss MS Sans Serif;}{\f1\froman\fcharset2 Symbol;}{\f2\fmodern\fprq1\fcharset238 Courier New;}{\f3\fnil Courier Neu;}}
-{\colortbl\red0\green0\blue0;\red192\green192\blue192;}
-\deflang1031\pard\plain\f2\fs16\cf1 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par                       Your First Interrupt Handler
-\par                            By BSL4 of the [3C]
-\par 
-\par 
-\par     Interrupts are the most frequently used tools for accessing DOS service
-\par Although they are numbered from 0 to 256,  MS-DOS has more than 256 service
-\par functions. This is because every interrupt handler uses the information you
-\par pass to it to determine a function to be performed. So, one handler can
-\par perform several functions.
-\par 
-\par     The IBM PC and its compatibles  generate hardware  interrupts  whenever
-\par the system detects activity on the keyboard,  disk drive, or any other com-
-\par ponent.  The micro-processor has an instruction for  passing control to the
-\par interrupt handler. The syntax of this instruction is:
-\par \tab 
-\par \tab \tab INT interrupt - number
-\par 
-\par     Where interrupt-number is the number of the interrupt you want to call.
-\par This can be a constant or a variable in the range 0-255 ( 0h-0FFh ).  Let's
-\par assume the following example: one of the most popular and universal DOS in-
-\par terrupts is the interrupt 33 (21h in the hexadecimal system), through which
-\par we can  access the  function 4Ch.  This particular function  terminates the
-\par current  process and passes  a return code to  DOS or back to  the original
-\par calling program.  Referring to return code we mean usually a certain value,
-\par either 0 or non-zero.  In our case,  a return value of zero would mean that
-\par the program  has finished successfully,  while  a value of  1 means that an
-\par error was detected while running the program.
-\par 
-\par 
-\par Using the interrupt looks like this:
-\par \tab \tab 
-\par                 MOV AL, 00h             ;Return code into AL
-\par                 MOV AH, 4Ch             ;Function number into AH
-\par                 INT 21h                 ;Interrupt Call
-\par 
-\par Alternatively, the first two lines can be also combined into one statement:
-\par \tab 
-\par                 MOV AX, 4C00h           ;Function number and return code
-\par                                         ;into AX
-\par                 INT 21h                 ;Interrupt call
-\par 
-\par     The advantage of writing them separately is that you can alter the ret-
-\par urn code without repeating the full fragment of code.
-\par 
-\par 
-\par -How the INT Instruction Works-
-\par 
-\par     The interrupt vector  routine for  the keyboard  for example,  or other
-\par system  resources is  simply an  address. This address  tells the  computer
-\par where the code to handle this particular interrupt is stored in memory.  By
-\par changing the  keyboard interrupt  vector address, your program can redirect
-\par this interrupt  to its own service handler to determine if a certain action
-\par is in process ( like read/write to a file ), and therefore intercept it and
-\par add another function to it ( copy the virus to the file as well ).  At this
-\par point you might be wondering why, if the interrupt handler is just another
-\par program,  we don't use  the CALL instruction  to run it,  and we have to go
-\par through a special INT routine?  Well, although it is possible  and feasible
-\par to use the  CALL  instruction to invoke interrupt handlers, it involves ad-
-\par ditional work.
-\par 
-\par     The INT instruction starts by pushing the flags and registers CS and IP
-\par onto the stack. It then clears the trap and interrupt flags before finally
-\par jumping to the interrupt handler. This jump means that the next instruction
-\par to  be performed  will be the instruction  whose segment:offset  address is
-\par contained in  the  interrupt  vector, and  declares  the  interrupt_number.
-\par Furthermore, the INT instruction replaces the last two instructions,  PUSHF
-\par and CALL, and since there are only 256 interrupts, it only needs 1 byte for
-\par data.
-\par 
-\par 
-\par -Some Rules to follow when implementing handler interrupts-
-\par 
-\par     When writing your  own interrupt handlers,  it is vital that  you start
-\par and finish the corresponding routine or program correctly.  It is important
-\par to remember that when attempting to call the original routine of the inter-
-\par rupt  you are trying  to intercept,  this must be done  by a far CALL.  The
-\par original routine will then perform a far return  with the IRET instruction.
-\par The IRET instruction pops an offset and segment address and a flag register
-\par from the stack. This is done because the new interrupt service routine that
-\par performs a far CALL pushes a segment and offset address onto the stack, and
-\par these addresses  with the flag  must be removed to  keep the stack properly
-\par managed.  Do not do this the correct way,  and you will see  the whole Uni-
-\par verse crashing in flames!
-\par 
-\par 
-\par -Writing your own interrupt handlers-
-\par 
-\par     Now lets have a look at how you can install your own handler to provide
-\par additional services. Initially, an interrupt must be treated as a procedure
-\par in your virus program,  but nevertheless, you must install a handler before
-\par using it.  Since it would be wiser to let lil DOS  do the hard work for us,
-\par we can use function 25h of interrupt 21h to do this.  To use this function,
-\par perform these simple steps:
-\par 
-\par     1. Put the segment address of the new address into DS
-\par     2. Put the offset address of the new handler into DX
-\par     3. Put the value of 25h into AH
-\par     4. Put the number of the interrupt you want to intercept into AL
-\par     5. Call the interrupt 21h
-\par 
-\par The following snippet of code does exactly what we just describe.
-\par 
-\par 
-\par  Push ds                                ;save DS
-\par  Mov ax, seg Handler                    ;segment address of handler into AX
-\par  Mov ds,ax                              ;copy it into DS
-\par  Mov dx,offset Handler                  ;offset address of handler
-\par  Mov ah,25h                             ;function 25h - Set new handler
-\par  Mov al,13h                             ;Number of interrupt hooked
-\par  Int 21h                                ;DOS service call
-\par  Pop ds
-\par  
-\par  \'85\'85\'85\'85.
-\par  Handler proc
-\par  \'85\'85\'85\'85.
-\par 
-\par  Iret
-\par  Handler endp
-\par 
-\par 
-\par     Remember to finish with the iret instruction rather then ret. To optim-
-\par ize the above code one could do the following as well:
-\par 
-\par     Instead of:     mov ah,25h
-\par                     mov al,13h
-\par                     Int 21h
-\par 
-\par     You could:      mov ax,2513h
-\par                     Int 21h
-\par 
-\par     Before you replace  the standard  interrupt make  sure that you restore
-\par the old one amigo!  In order to do that save  its vector using the function
-\par 35h of interrupt 21h before installing the new handler.  Who is that skinny
-\par guy at the back crying?  What?  You need an example? O.K. relax I will give
-\par you one. Here it goes:
-\par 
-\par 
-\par  \'85\'85\'85.
-\par  Oldoffset      dw ?
-\par  Oldsegment     dw ?
-\par  \'85\'85\'85.
-\par  
-\par  ;saving the old interrupt vector
-\par 
-\par  mov ah,35h                             ;function 35h -get INT vector
-\par  mov al,1Ch                             ;number of INT (1Ch)
-\par  int 21h
-\par  mov oldoffset,bx                       ;save original offset 
-\par  mov oldsegment, es                     ;save original segment
-\par  \'85\'85\'85
-\par  ;installing the new handler  yay!!!!
-\par 
-\par  mov es, segment Newhand                ;segment address of handler
-\par  mov bx, offset Newhand                 ;offset address of handler
-\par  mov ah,25h                             ;function 25h -set INT vector
-\par  mov al, 1Ch                            ;number of int we want to fuck up
-\par  int 21h                                ;dos do it!!
-\par  \'85\'85\'85.
-\par  Newhand proc
-\par  \'85\'85.
-\par 
-\par  Iret                           ;don't forget the IRET !!!
-\par  Newhand endp                   ;u can omit that
-\par 
-\par 
-\par Here is another way to perform a similar action:
-\par 
-\par 
-\par  mov ah, 35h                            ;get interrupt vector address
-\par  mov al,9                               ;for int 09h (keyboard)\tab 
-\par  int 21h                                ;call lil DOS\tab 
-\par  mov  old_interrupt, bx\tab                 ;save offset address
-\par  mov old_interrupt[2],es                ;save segment address
-\par  mov ah,25h                             ;set interrupt vector address
-\par  mov al,9                               ;for int 09h
-\par  lea dx, trapmeh                        ;to our routine
-\par  int 21h                                ;call lil DOS 
-\par 
-\par 
-\par     Baah!  This is the end of this tutorial.  I hope that for all of us new
-\par aspiring  authors out there,  I made things sound a lil bit more clear.  As
-\par far  as  those virus  authors that  already know  these things  as a second
-\par nature,  I hope you will  appreciate our  efforts and  give some help to us
-\par newbies, whenever possible. 
-\par 
-\par -Credits-
-\par 
-\par  All ze people in #virus, #vir and #3c of the Undernet server, Darkman,
-\par  members of my group (Yozak, Photek, Javas, Higuita, PhreakX), Evul,
-\par  CyberYoda, Knowdeth, Roadkil, Spyda, Rhape79, Tally, Metalkid, and so many
-\par  more that I seem to forget now!
-\par 
-\par -Bibliography-
-\par 
-\par  Abrash Michael's  book Zen of Assembly Language: Volume 1, Knowledge 
-\par  Addison Wesley's book Undocumented DOS
-\par  Maljugin Vitaly's  book Guide to Assembly Language
-\par 
-\par 
-\par     This tutorial  has been written  by BSL4, and  remains an  intellectual
-\par property of the author.  Distribute this tutorial freely, and make correct-
-\par ions and  additions if you  will,  provided that  you assign credit  to the
-\par original writer.
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+                      Your First Interrupt Handler
+                           By BSL4 of the [3C]
+
+    Interrupts are the most frequently used tools for accessing DOS service
+Although they are numbered from 0 to 256,  MS-DOS has more than 256 service
+functions. This is because every interrupt handler uses the information you
+pass to it to determine a function to be performed. So, one handler can
+perform several functions.
+
+    The IBM PC and its compatibles  generate hardware  interrupts  whenever
+the system detects activity on the keyboard,  disk drive, or any other com-
+ponent.  The micro-processor has an instruction for  passing control to the
+interrupt handler. The syntax of this instruction is:
+	
+		INT interrupt - number
+
+    Where interrupt-number is the number of the interrupt you want to call.
+This can be a constant or a variable in the range 0-255 ( 0h-0FFh ).  Let's
+assume the following example: one of the most popular and universal DOS in-
+terrupts is the interrupt 33 (21h in the hexadecimal system), through which
+we can  access the  function 4Ch.  This particular function  terminates the
+current  process and passes  a return code to  DOS or back to  the original
+calling program.  Referring to return code we mean usually a certain value,
+either 0 or non-zero.  In our case,  a return value of zero would mean that
+the program  has finished successfully,  while  a value of  1 means that an
+error was detected while running the program.
+
+Using the interrupt looks like this:
+		
+                MOV AL, 00h             ;Return code into AL
+                MOV AH, 4Ch             ;Function number into AH
+                INT 21h                 ;Interrupt Call
+
+Alternatively, the first two lines can be also combined into one statement:
+	
+                MOV AX, 4C00h           ;Function number and return code
+                                        ;into AX
+                INT 21h                 ;Interrupt call
+
+    The advantage of writing them separately is that you can alter the ret-
+urn code without repeating the full fragment of code.
+
+-How the INT Instruction Works-
+
+    The interrupt vector  routine for  the keyboard  for example,  or other
+system  resources is  simply an  address. This address  tells the  computer
+where the code to handle this particular interrupt is stored in memory.  By
+changing the  keyboard interrupt  vector address, your program can redirect
+this interrupt  to its own service handler to determine if a certain action
+is in process ( like read/write to a file ), and therefore intercept it and
+add another function to it ( copy the virus to the file as well ).  At this
+point you might be wondering why, if the interrupt handler is just another
+program,  we don't use  the CALL instruction  to run it,  and we have to go
+through a special INT routine?  Well, although it is possible  and feasible
+to use the  CALL  instruction to invoke interrupt handlers, it involves ad-
+ditional work.
+
+    The INT instruction starts by pushing the flags and registers CS and IP
+onto the stack. It then clears the trap and interrupt flags before finally
+jumping to the interrupt handler. This jump means that the next instruction
+to  be performed  will be the instruction  whose segment:offset  address is
+contained in  the  interrupt  vector, and  declares  the  interrupt_number.
+Furthermore, the INT instruction replaces the last two instructions,  PUSHF
+and CALL, and since there are only 256 interrupts, it only needs 1 byte for
+data.
+
+-Some Rules to follow when implementing handler interrupts-
+
+    When writing your  own interrupt handlers,  it is vital that  you start
+and finish the corresponding routine or program correctly.  It is important
+to remember that when attempting to call the original routine of the inter-
+rupt  you are trying  to intercept,  this must be done  by a far CALL.  The
+original routine will then perform a far return  with the IRET instruction.
+The IRET instruction pops an offset and segment address and a flag register
+from the stack. This is done because the new interrupt service routine that
+performs a far CALL pushes a segment and offset address onto the stack, and
+these addresses  with the flag  must be removed to  keep the stack properly
+managed.  Do not do this the correct way,  and you will see  the whole Uni-
+verse crashing in flames!
+
+-Writing your own interrupt handlers-
+
+    Now lets have a look at how you can install your own handler to provide
+additional services. Initially, an interrupt must be treated as a procedure
+in your virus program,  but nevertheless, you must install a handler before
+using it.  Since it would be wiser to let lil DOS  do the hard work for us,
+we can use function 25h of interrupt 21h to do this.  To use this function,
+perform these simple steps:
+
+    1. Put the segment address of the new address into DS
+    2. Put the offset address of the new handler into DX
+    3. Put the value of 25h into AH
+    4. Put the number of the interrupt you want to intercept into AL
+    5. Call the interrupt 21h
+
+The following snippet of code does exactly what we just describe.
+
+ Push ds                                ;save DS
+ Mov ax, seg Handler                    ;segment address of handler into AX
+ Mov ds,ax                              ;copy it into DS
+ Mov dx,offset Handler                  ;offset address of handler
+ Mov ah,25h                             ;function 25h - Set new handler
+ Mov al,13h                             ;Number of interrupt hooked
+ Int 21h                                ;DOS service call
+ Pop ds
+ 
+ ………….
+ Handler proc
+ ………….
+
+ Iret
+ Handler endp
+
+    Remember to finish with the iret instruction rather then ret. To optim-
+ize the above code one could do the following as well:
+
+    Instead of:     mov ah,25h
+                    mov al,13h
+                    Int 21h
+
+    You could:      mov ax,2513h
+                    Int 21h
+
+    Before you replace  the standard  interrupt make  sure that you restore
+the old one amigo!  In order to do that save  its vector using the function
+35h of interrupt 21h before installing the new handler.  Who is that skinny
+guy at the back crying?  What?  You need an example? O.K. relax I will give
+you one. Here it goes:
+
+ ……….
+ Oldoffset      dw ?
+ Oldsegment     dw ?
+ ……….
+ 
+ ;saving the old interrupt vector
+
+ mov ah,35h                             ;function 35h -get INT vector
+ mov al,1Ch                             ;number of INT (1Ch)
+ int 21h
+ mov oldoffset,bx                       ;save original offset 
+ mov oldsegment, es                     ;save original segment
+ ………
+ ;installing the new handler  yay!!!!
+
+ mov es, segment Newhand                ;segment address of handler
+ mov bx, offset Newhand                 ;offset address of handler
+ mov ah,25h                             ;function 25h -set INT vector
+ mov al, 1Ch                            ;number of int we want to fuck up
+ int 21h                                ;dos do it!!
+ ……….
+ Newhand proc
+ …….
+
+ Iret                           ;don't forget the IRET !!!
+ Newhand endp                   ;u can omit that
+
+Here is another way to perform a similar action:
+
+ mov ah, 35h                            ;get interrupt vector address
+ mov al,9                               ;for int 09h (keyboard)	
+ int 21h                                ;call lil DOS	
+ mov  old_interrupt, bx	                ;save offset address
+ mov old_interrupt[2],es                ;save segment address
+ mov ah,25h                             ;set interrupt vector address
+ mov al,9                               ;for int 09h
+ lea dx, trapmeh                        ;to our routine
+ int 21h                                ;call lil DOS 
+
+    Baah!  This is the end of this tutorial.  I hope that for all of us new
+aspiring  authors out there,  I made things sound a lil bit more clear.  As
+far  as  those virus  authors that  already know  these things  as a second
+nature,  I hope you will  appreciate our  efforts and  give some help to us
+newbies, whenever possible. 
+
+-Credits-
+
+ All ze people in #virus, #vir and #3c of the Undernet server, Darkman,
+ members of my group (Yozak, Photek, Javas, Higuita, PhreakX), Evul,
+ CyberYoda, Knowdeth, Roadkil, Spyda, Rhape79, Tally, Metalkid, and so many
+ more that I seem to forget now!
+
+-Bibliography-
+
+ Abrash Michael's  book Zen of Assembly Language: Volume 1, Knowledge 
+ Addison Wesley's book Undocumented DOS
+ Maljugin Vitaly's  book Guide to Assembly Language
+
+    This tutorial  has been written  by BSL4, and  remains an  intellectual
+property of the author.  Distribute this tutorial freely, and make correct-
+ions and  additions if you  will,  provided that  you assign credit  to the
+original writer.
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
  

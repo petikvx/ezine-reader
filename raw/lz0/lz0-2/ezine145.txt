@@ -1,253 +1,223 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f16\froman\fcharset238\fprq2 Times New Roman CE;}{\f17\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f19\froman\fcharset161\fprq2 Times New Roman Greek;}{\f20\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f21\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f28\fmodern\fcharset238\fprq1 Courier New CE;}{\f29\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f31\fmodern\fcharset161\fprq1 Courier New Greek;}{\f32\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f33\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
-\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}{\s15\nowidctlpar\widctlpar\adjustright \f2\fs20\lang1031\cgrid \sbasedon0 \snext15 Plain Text;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}
-{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr23\min18}{\revtim\yr2000\mo6\dy27\hr23\min18}{\version2}{\edmins0}{\nofpages4}{\nofwords1460}{\nofchars8324}{\*\company  }{\nofcharsws10222}{\vern73}}
-\paperw11906\paperh16838\margl1152\margr1152\margt1417\margb1134 \deftab708\widowctrl\ftnbj\aenddoc\hyphhotz425\formshade\viewkind4\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1
-\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
-\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \s15\nowidctlpar\widctlpar\adjustright \f2\fs20\lang1031\cgrid {\fs16\cf16 
-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\fs16\cf16 
-\par 
-\par }\pard \s15\nowidctlpar\widctlpar\adjustright {\fs16\cf16 Primer in Polymorphic for OF97 VX
-\par by virtuallife
-\par 
-\par You have written your first macro vx and are spreading it now into the wild. However, sooner or later your vx code will be discovered and the Avers will try different strategies to find a cure against your macro vx. The two most common strategies are:
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par 
-\par 
-\par - Flexible Scanstrings, which works by searching for a pattern of bytes in VARIABLE positions but in a FIXED sequence.
-\par    
-\par           e.g.,
-\par     
-\par           scan string: aa * bb * ?c
-\par           virus text:  1. aa xx xx bb xx xx xx xx cc
-\par                        2. aa bb xx xx xx dc
-\par                        3. and so on...
-\par  
-\par - Heuristic. Here they try to "understand" what the macro is doing and to decide with the help of some rules if the macro is a vxs. The idea is to find inconsistencies between the code being analysed and normal everyday code found in normal macros.
-\par 
-\par However, very soon virus coders developed two techniques for defeating these detecting methods: Encrypted and polymorphic virus.
-\par 
-\par The idea behind a polymorphic virus is that the code changes with every infection in a way that no scanstring can be constructed. An encrypted virus tries to hide the viral code behind a encryption layer. So that a heuristic scanner won't b
-e able to understand the code. 
-\par 
-\par As you easily see a polymorphic virus without encryption can be detected by a heuristic search and an encrypted virus with a fix decryption routine by a simple scansting. Therefore the perfect vx will use both technique
-s and prevents so to be detected by an avx product. This tutorial will focus on polymorphic part of an OF97 vx and tries to give you an overview of possible techniques.
-\par 
-\par 1) Junk Code
-\par 
-\par One ot the first used methods of polymorphic was the use of "jun
-k code". Hereby useless code is randomly inserted in the code so that the real instructions are shifted around in the code. But today the most av scanner are using flexible scan strings. So they can ignore "junk code" and scan only real functional code. T
-herefore the use of junk code doesn't prevent the vx from being detected. The only advantage of implementing junk code is to make the code a little bit more unreadable. For an example look out for Bliem!
-\par 
-\par 
-\par 2) Case-Effect
-\par 
-\par This method changes the cases of the vx code, however the instructions won't change:
-\par 
-\par \tab \tab e.g. P  s  y  c  o  d  e  may change to  p  S  Y  c  o  D  e 
-\par                      50 73 79 63 6F 64 65\tab \tab  70 53 59 63 6F 44 65      
-\par 
-\par As a result the avx can't construct simple scanst
-rings as most bytes of the code change randomly. However, if they just transform the cases of the macro code into upper cases, they can use the normal scan string method again for detecting the virus. Still it is nice technique to enoying the avx as readi
-ng the code is a little bit harder ;)))) The first vx which used this method was as far I know Psycode written by =9.
-\par  
-\par 
-\par --------------------------Cut here------------------------- 
-\par 'the vx code must be saved in vcode
-\par vcode=Ucase(vcode) 
-\par For counter = 1 To Len(vcode) 
-\par t = Mid(vcode, counter, 1)
-\par If Asc(t) < 90 And Asc(t) > 65 Then t = Chr(Asc(t) + Int(Rnd * 2) * 32)
-\par newvcode = newvcode & t
-\par Next counter2
-\par vcode=newvcode
-\par -------------------------Cut here------------------------- 
-\par 
-\par 
-\par 
-\par 3) Change the variable names randomly
-\par 
-\par Here we change the variable names. Therefore avx can't use specific variable names to detect the vx. However as shown above this won't prevent the decting of the vx as they are using flexible scanstrings and lo
-oking for the instructions. But as the variable names are senseless the code becomes more or less unreadable. Therefore it is harder to analyse the vx and conclude from the code to the coder. 
-\par 
-\par -------------------------Cut here------------------------- 
-\par Dim var(1 To 50) As String 
-\par Dim newvar(1 To 50) As String
-\par 
-\par '---------------------------------------------------
-\par 'Change the variable names (the name and the length)
-\par '---------------------------------------------------
-\par     'Look for the line with '; as the first signs
-\par         counter = 1
-\par         While (Mid(host.lines(counter, 1), 1, 2) <> "';" And host.CountOfLines > i)
-\par             counter = counter + 1
-\par         Wend
-\par 
-\par 'Variablelist
-\par ';newvar;var;counter;vxline;chiffre;countofvar;newlist;letter;vcode;
-\par 
-\par     
-\par     countofvar = 0
-\par     vxline = host.lines(counter, 1)
-\par     For counter2= 3 To Len(vxline)
-\par         
-\par '-----------------------------------------------------------------------------
-\par     'Read every letter and create the old variablenames
-\par     'To know where is the end of each var we use here ; (could be generic)
-\par '-----------------------------------------------------------------------------
-\par         If Mid(vxline, counter2, 1) <> ";" Then
-\par             chiffre = chiffre + Mid(vxline, counter2, 1)
-\par         Else
-\par         'Create new variable names with random lengths
-\par             countofvar = countofvar + 1
-\par             var(countofvar) = chiffre
-\par             newvar(countofvar) = ""
-\par             For counter = 1 To Int(Rnd * 4 + 4)
-\par                 newvar(countofvar) = newvar(countofvar) + Chr(Int(Rnd() * 25 + 65))
-\par             Next counter
-\par             newlist = newlist & newvar(countofvar) & ";"
-\par             chiffre = ""
-\par          End If
-\par     Next counter2
-\par     
-\par     ' Now step through the code and replace the variable names
-\par        
-\par        'Take each variable
-\par         For counter = 1 To countofvar
-\par         
-\par             'Where is the var located?
-\par             counter2 = InStr(vcode, var(counter))
-\par             'Change the variable until you can't find it anymore
-\par             While counter2 <> 0
-\par             
-\par                 ' replace the old var with the new one
-\par                 vcode = Left(vcode, counter2 - 1) + newvar(counter) + Mid(vcode, counter2 + Len(var(counter)))
-\par             counter2 = InStr(vcode, var(counter))
-\par             Wend
-\par         Next counter
-\par -------------------------Cut here-------------------------
-\par 
-\par 
-\par 4) 'Block-swapping' Viruses. 
-\par 
-\par Only few ASM viruses currently
- belong to this group, but it is quite easily to implement this techniques an OF97 vx. These viruses are composed of multiple blocks of code, theoretically as small as a vx instruction and a jump instructions, that can be swapped around in any order, maki
-ng the use of normal search strings nearly impossible. 
-\par 
-\par The typical block looks like this:
-\par \tab 
-\par \tab Label1: instruction: Goto Label2
-\par \tab Label2: instruction: Goto label3
-\par \tab and so on
-\par 
-\par and is changed to 
-\par 
-\par e.g. 
-\par \tab Label10: instruction: Goto Label11
-\par \tab Label3: instruction: Goto label4
-\par \tab and so on
-\par 
-\par -------------------------Cut here------------------------- 
-\par 'the vx code must be saved in vcode
-\par 
-\par  Dim start(0 To 35) As Integer '35 is the numbers of lines which are swapped
-\par  Dim newline(1 To 35) As String
-\par  Dim oldline(0 To 35) As String
-\par '-------------------------------
-\par 'Block-swapping
-\par '-------------------------------
-\par    'How many lines? read the lines and save them into zeilen()
-\par     maxlabel = 0: startline = 1
-\par     For zaehler = 1 To Len(vcode) 
-\par         If Mid(vcode, counter, 1) = vbCr Then
-\par             maxlabel = maxlabel + 1:
-\par             temp = Mid(vcode, startline, counter- startline)
-\par             oldline(maxlabel) = temp:
-\par             start(maxlabel) = counter:
-\par             startline = zaehler + 1
-\par         End If
-\par     Next counter
-\par     
-\par     'Generate the new line structure
-\par     For counter = 1 To maxlabel
-\par        
-\par        'Determinate the new place of the actual line
-\par        counter2 = Int(Rnd * (maxlabel - counter) + 1)
-\par        counter3 = 0: counter4 = 0
-\par        While counter3 < counter2
-\par          If newline(counter4 + 1) = "" Then counter3 = counter3 + 1
-\par          counter4 = counter4 + 1
-\par        Wend
-\par        newline(zaehler4) = oldline(zaehler)
-\par     Next counter
-\par    
-\par    'Generate the new encryption routine with the new line structure
-\par     vcode = ""
-\par     For counter= 1 To maxlabel
-\par     vcode = vcode + newline(counter) + vbCr
-\par     Next counter
-\par -------------------------Cut here------------------------- 
-\par 
-\par 
-\par 5) instruction replacement technique
-\par 
-\par By using this kind of technique the vx may modify itself by replacing one or more instructions in its decryption routine with one or more functionally equivalent instruction when it replicates. So far 
-this is only a theoretical possibility, as no vx uses this technique (as far as I know ;-) ). 
-\par 
-\par \tab \tab Equivalent instruction
-\par \tab \tab ---------------------------------->
-\par \tab     |\tab |------|\tab |------|\tab |------|
-\par Function A  |\tab |  A.1 |\tab | A.2  |\tab | A.3  |  ...
-\par \tab     |\tab |      |\tab |      |\tab |      |
-\par \tab     |\tab |------|\tab |------|\tab |------| 
-\par             | 
-\par  \tab     | \tab |------|\tab |------|\tab |------|
-\par Function B  |\tab |  B.1 |\tab | B.2  |\tab | B.3  |  ...
-\par \tab     |\tab |      |\tab |      |\tab |      |
-\par \tab     |\tab |------|\tab |------|\tab |------|  
-\par             |
-\par \tab     |\tab |------|\tab |------|\tab |------|
-\par Function C  |\tab |  C.1 |\tab | C.2  |\tab | C.3  |  ...
-\par \tab     V\tab |      |\tab |      |\tab |      |
-\par \tab \tab |------|\tab |------|\tab |------|
-\par 
-\par \tab \tab   ...\tab \tab   ...\tab \tab   ...
-\par \tab \tab \tab \tab 
-\par \tab \tab \tab \tab |------|
-\par \tab \tab  \tab \tab |      |
-\par \tab \tab Encrypted code  |      |
-\par \tab \tab \tab \tab |      |\tab 
-\par \tab \tab \tab \tab |------|
-\par 
-\par The vx generates with every replication a randomly decryption routine by using different code blocks. Every Function block has the same funciton but uses different instructions. 
-\par \tab e.g.
-\par \tab  \tab \tab \tab |------|
-\par \tab \tab \tab \tab |  A.2 |
-\par \tab \tab \tab \tab |      |
-\par \tab \tab \tab \tab |------|  \tab \tab \tab 
-\par 
-\par \tab \tab \tab \tab |------|
-\par \tab \tab \tab \tab |  B.1 |
-\par \tab \tab \tab \tab |      |
-\par \tab \tab \tab \tab |------|  \tab 
-\par 
-\par \tab \tab \tab \tab |------|
-\par \tab \tab \tab \tab |  C.1 |
-\par \tab \tab \tab \tab |      |
-\par \tab \tab \tab \tab |------|  \tab 
-\par \tab 
-\par \tab \tab \tab \tab   ....
-\par \tab 
-\par \tab \tab \tab \tab |------|
-\par \tab \tab encrypted code\tab |      |
-\par \tab \tab \tab \tab |      |
-\par \tab \tab \tab \tab |------|  \tab 
-\par 
-\par }\pard \s15\nowidctlpar\widctlpar\adjustright {\fs16\cf16 
+Primer in Polymorphic for OF97 VX
+by virtuallife
+
+You have written your first macro vx and are spreading it now into the wild. However, sooner or later your vx code will be discovered and the Avers will try different strategies to find a cure against your macro vx. The two most common strategies are:
+
+- Flexible Scanstrings, which works by searching for a pattern of bytes in VARIABLE positions but in a FIXED sequence.
+   
+          e.g.,
+    
+          scan string: aa * bb * ?c
+          virus text:  1. aa xx xx bb xx xx xx xx cc
+                       2. aa bb xx xx xx dc
+                       3. and so on...
+ 
+- Heuristic. Here they try to "understand" what the macro is doing and to decide with the help of some rules if the macro is a vxs. The idea is to find inconsistencies between the code being analysed and normal everyday code found in normal macros.
+
+However, very soon virus coders developed two techniques for defeating these detecting methods: Encrypted and polymorphic virus.
+
+The idea behind a polymorphic virus is that the code changes with every infection in a way that no scanstring can be constructed. An encrypted virus tries to hide the viral code behind a encryption layer. So that a heuristic scanner won't be able to understand the code. 
+
+As you easily see a polymorphic virus without encryption can be detected by a heuristic search and an encrypted virus with a fix decryption routine by a simple scansting. Therefore the perfect vx will use both techniques and prevents so to be detected by an avx product. This tutorial will focus on polymorphic part of an OF97 vx and tries to give you an overview of possible techniques.
+
+1) Junk Code
+
+One ot the first used methods of polymorphic was the use of "junk code". Hereby useless code is randomly inserted in the code so that the real instructions are shifted around in the code. But today the most av scanner are using flexible scan strings. So they can ignore "junk code" and scan only real functional code. Therefore the use of junk code doesn't prevent the vx from being detected. The only advantage of implementing junk code is to make the code a little bit more unreadable. For an example look out for Bliem!
+
+2) Case-Effect
+
+This method changes the cases of the vx code, however the instructions won't change:
+
+		e.g. P  s  y  c  o  d  e  may change to  p  S  Y  c  o  D  e 
+                     50 73 79 63 6F 64 65		 70 53 59 63 6F 44 65      
+
+As a result the avx can't construct simple scanstrings as most bytes of the code change randomly. However, if they just transform the cases of the macro code into upper cases, they can use the normal scan string method again for detecting the virus. Still it is nice technique to enoying the avx as reading the code is a little bit harder ;)))) The first vx which used this method was as far I know Psycode written by =9.
+ 
+
+--------------------------Cut here------------------------- 
+'the vx code must be saved in vcode
+vcode=Ucase(vcode) 
+For counter = 1 To Len(vcode) 
+t = Mid(vcode, counter, 1)
+If Asc(t) < 90 And Asc(t) > 65 Then t = Chr(Asc(t) + Int(Rnd * 2) * 32)
+newvcode = newvcode & t
+Next counter2
+vcode=newvcode
+-------------------------Cut here------------------------- 
+
+3) Change the variable names randomly
+
+Here we change the variable names. Therefore avx can't use specific variable names to detect the vx. However as shown above this won't prevent the decting of the vx as they are using flexible scanstrings and looking for the instructions. But as the variable names are senseless the code becomes more or less unreadable. Therefore it is harder to analyse the vx and conclude from the code to the coder. 
+
+-------------------------Cut here------------------------- 
+Dim var(1 To 50) As String 
+Dim newvar(1 To 50) As String
+
+'---------------------------------------------------
+'Change the variable names (the name and the length)
+'---------------------------------------------------
+    'Look for the line with '; as the first signs
+        counter = 1
+        While (Mid(host.lines(counter, 1), 1, 2) <> "';" And host.CountOfLines > i)
+            counter = counter + 1
+        Wend
+
+'Variablelist
+';newvar;var;counter;vxline;chiffre;countofvar;newlist;letter;vcode;
+
+    
+    countofvar = 0
+    vxline = host.lines(counter, 1)
+    For counter2= 3 To Len(vxline)
+        
+'-----------------------------------------------------------------------------
+    'Read every letter and create the old variablenames
+    'To know where is the end of each var we use here ; (could be generic)
+'-----------------------------------------------------------------------------
+        If Mid(vxline, counter2, 1) <> ";" Then
+            chiffre = chiffre + Mid(vxline, counter2, 1)
+        Else
+        'Create new variable names with random lengths
+            countofvar = countofvar + 1
+            var(countofvar) = chiffre
+            newvar(countofvar) = ""
+            For counter = 1 To Int(Rnd * 4 + 4)
+                newvar(countofvar) = newvar(countofvar) + Chr(Int(Rnd() * 25 + 65))
+            Next counter
+            newlist = newlist & newvar(countofvar) & ";"
+            chiffre = ""
+         End If
+    Next counter2
+    
+    ' Now step through the code and replace the variable names
+       
+       'Take each variable
+        For counter = 1 To countofvar
+        
+            'Where is the var located?
+            counter2 = InStr(vcode, var(counter))
+            'Change the variable until you can't find it anymore
+            While counter2 <> 0
+            
+                ' replace the old var with the new one
+                vcode = Left(vcode, counter2 - 1) + newvar(counter) + Mid(vcode, counter2 + Len(var(counter)))
+            counter2 = InStr(vcode, var(counter))
+            Wend
+        Next counter
+-------------------------Cut here-------------------------
+
+4) 'Block-swapping' Viruses. 
+
+Only few ASM viruses currently belong to this group, but it is quite easily to implement this techniques an OF97 vx. These viruses are composed of multiple blocks of code, theoretically as small as a vx instruction and a jump instructions, that can be swapped around in any order, making the use of normal search strings nearly impossible. 
+
+The typical block looks like this:
+	
+	Label1: instruction: Goto Label2
+	Label2: instruction: Goto label3
+	and so on
+
+and is changed to 
+
+e.g. 
+	Label10: instruction: Goto Label11
+	Label3: instruction: Goto label4
+	and so on
+
+-------------------------Cut here------------------------- 
+'the vx code must be saved in vcode
+
+ Dim start(0 To 35) As Integer '35 is the numbers of lines which are swapped
+ Dim newline(1 To 35) As String
+ Dim oldline(0 To 35) As String
+'-------------------------------
+'Block-swapping
+'-------------------------------
+   'How many lines? read the lines and save them into zeilen()
+    maxlabel = 0: startline = 1
+    For zaehler = 1 To Len(vcode) 
+        If Mid(vcode, counter, 1) = vbCr Then
+            maxlabel = maxlabel + 1:
+            temp = Mid(vcode, startline, counter- startline)
+            oldline(maxlabel) = temp:
+            start(maxlabel) = counter:
+            startline = zaehler + 1
+        End If
+    Next counter
+    
+    'Generate the new line structure
+    For counter = 1 To maxlabel
+       
+       'Determinate the new place of the actual line
+       counter2 = Int(Rnd * (maxlabel - counter) + 1)
+       counter3 = 0: counter4 = 0
+       While counter3 < counter2
+         If newline(counter4 + 1) = "" Then counter3 = counter3 + 1
+         counter4 = counter4 + 1
+       Wend
+       newline(zaehler4) = oldline(zaehler)
+    Next counter
+   
+   'Generate the new encryption routine with the new line structure
+    vcode = ""
+    For counter= 1 To maxlabel
+    vcode = vcode + newline(counter) + vbCr
+    Next counter
+-------------------------Cut here------------------------- 
+
+5) instruction replacement technique
+
+By using this kind of technique the vx may modify itself by replacing one or more instructions in its decryption routine with one or more functionally equivalent instruction when it replicates. So far this is only a theoretical possibility, as no vx uses this technique (as far as I know ;-) ). 
+
+		Equivalent instruction
+		---------------------------------->
+	    |	|------|	|------|	|------|
+Function A  |	|  A.1 |	| A.2  |	| A.3  |  ...
+	    |	|      |	|      |	|      |
+	    |	|------|	|------|	|------| 
+            | 
+ 	    | 	|------|	|------|	|------|
+Function B  |	|  B.1 |	| B.2  |	| B.3  |  ...
+	    |	|      |	|      |	|      |
+	    |	|------|	|------|	|------|  
+            |
+	    |	|------|	|------|	|------|
+Function C  |	|  C.1 |	| C.2  |	| C.3  |  ...
+	    V	|      |	|      |	|      |
+		|------|	|------|	|------|
+
+		  ...		  ...		  ...
+				
+				|------|
+		 		|      |
+		Encrypted code  |      |
+				|      |	
+				|------|
+
+The vx generates with every replication a randomly decryption routine by using different code blocks. Every Function block has the same funciton but uses different instructions. 
+	e.g.
+	 			|------|
+				|  A.2 |
+				|      |
+				|------|  			
+
+				|------|
+				|  B.1 |
+				|      |
+				|------|  	
+
+				|------|
+				|  C.1 |
+				|      |
+				|------|  	
+	
+				  ....
+	
+				|------|
+		encrypted code	|      |
+				|      |
+				|------|  	
+
 By using this technique the vx becomes nearly undetectable. However, the big disadvantage of the instruction replacement method is: The size of the vx may become so huge that the encryption takes too much time.
-\par }\pard \s15\nowidctlpar\widctlpar\adjustright {\fs16\cf16 =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\fs16\cf16 
-\par }}
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

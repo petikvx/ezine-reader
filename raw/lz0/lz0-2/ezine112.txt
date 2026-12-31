@@ -1,157 +1,143 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f18\froman\fcharset238\fprq2 Times New Roman CE;}{\f19\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f21\froman\fcharset161\fprq2 Times New Roman Greek;}{\f22\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f23\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f30\fmodern\fcharset238\fprq1 Courier New CE;}{\f31\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f33\fmodern\fcharset161\fprq1 Courier New Greek;}{\f34\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f35\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
-\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy28\hr7\min43}{\revtim\yr2000\mo6\dy28\hr7\min43}{\version2}{\edmins0}{\nofpages2}{\nofwords852}{\nofchars4861}
-{\*\company  }{\nofcharsws5969}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\viewkind4\viewscale100 \fet0\sectd \linex0\headery709\footery709\colsx709\sectdefaultcl {\*\pnseclvl1
-\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
-\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16\cgrid0 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
 
-\par 
-\par A LITTLE ASSEMBLY LESSON
-\par -=-=-=-=-=-=-=-=-=-=-=-=
-\par 
-\par first of all, i can't guarantee that everything i write here is totally tr-
-\par ue, but in my opinion thinks work like that.. plz correct me, if i am wrong
-\par 
-\par nowadays you shareware  is normally written in delphi, visual basic, visual
-\par c++ or something like that.  but behind of this wall of visual stuff theres
-\par always one thing ... ASSEMBLY. that means you  can get the assembly code of
-\par any programm ( normally; ) with  disassembling it. so you should be able to
-\par read assembly.. but better be able to code and to read it. therefore here's
-\par a little introduction. but you should really read a real assembly tutorial.
-\par the better you know assembly,  the better  you crack. so get some knowledge
-\par about it on http://win32asm.cjb.net . 
-\par 
-\par ok, lets begin with the little lesson.
-\par 
-\par 
-\par  registers
-\par -=-=-=-=-=-
-\par 
-\par registers are in the cpu itself. info  is stored there to work with it. one
-\par register eg. is AX. lets have a look at such a register:
-\par 
-\par              AX            a register has a high  and a  low part.  each of
-\par            /    \\          them can hold 8 bit. if you have a protection eg
-\par        .----. .----.       your key could be  in the EAX  register and  the
-\par        | AH | | AL |       original key could be in ESI, that followed by a
-\par        .----. .----.       compare of those 2  could be a protection. using
-\par softice or w32dasm debug mode, you would be able to get your real serial n-
-\par umber. the protection of an old winamp version  looks exactly like that ...
-\par so just keep in mind... the registers hold information you need ;)
-\par 
-\par 
-\par  flags
-\par -=-=-=-
-\par 
-\par flags give  information  about the result of  an operation. damn, what does 
-\par this guy want now? there are some of them eg. the zero flag. flags can only
-\par hold 0 or 1. if for  example a  compare of two  registers results that they 
-\par are the same, it would  set the zer0 flag to 1 in order to tell the program
-\par that they are equal.
-\par 
-\par ---------------------------------------------------------------------------
-\par an example now
-\par 
-\par  cmp  eax, 0000003
-\par  je   00E3
-\par 
-\par cmp (compare) compares the contents of eax with 3. if eax is 3 then it sets
-\par the zero flag (make it to 1). then the je (jump if equal). if the zero flag
-\par is set to 1,  this jump would be  made. you might say now, 'ye ok.. but why
-\par should i need to know this?'. easy ;) lets have a look at an easy protecti-
-\par on scheme (in idiots-code).
-\par 
-\par lets think about  the following protection: in order to register the progr-
-\par amme you have to enter your serial number and your name. if your name is ok
-\par you are registered, if not, you are not.. (sure, what else ;) it could look
-\par like that:
-\par 
-\par   -call a function that gets your key 
-\par   -call a function that gets your name 
-\par   -call a function that calculates a key out of your name
-\par   -put your key into ESI
-\par   -put the calculated key into EAX
-\par   -compare them
-\par   -if they are the same, jump to a good part of the code
-\par   -if not, go on here and end up with a nice messagebox, telling
-\par    you that your key is wrong.
-\par 
-\par the    -compare them
-\par        -if they are the same, jump to a good part of the code
-\par is
-\par        - cmp eax, esi
-\par        - je 0033 (= fictional adress...)
-\par 
-\par so, now we are in the interesting part of the protection. je jumps, if they
-\par are equal. hm ... would be nice  to let it jump, even if they are different
-\par from each other? how could we do  this? we could manually set the zero flag
-\par to 1 before the jump or we could change the whole thing to a:
-\par 
-\par        - cmp eax, esi
-\par        - jmp 0033
-\par 
-\par jmp is not like je or jz or whateber.. jmp jumps always! changing it, would
-\par force the program to see every serial number as the right one.. sounds easy
-\par doesn't it? well.. cracking is not always so easy.. ask me, i am working on
-\par a dongle  at the moment.. ARGL :(  it kills me.  hehe but don't care now :)
-\par ---------------------------------------------------------------------------
-\par 
-\par so,  but now continue  with the flags. when you start sice you can see some
-\par letters on the upper right side (if you use my init line in the winice.dat)
-\par they are  o d i s z a p c ...  these are the flags. the ones in big letters
-\par are the flags that are set to 1. so you can figure out what happens :)
-\par 
-\par i am always talking about those jumps, now lets have a look at them.
-\par 
-\par 
-\par  jumps
-\par -=-=-=-
-\par 
-\par what do you need jumps for... hm, hard to describe, but just have a look at
-\par the example above; without a jump no program could work.
-\par 
-\par asm______hex_____description_______________________________________________
-\par 
-\par jmp\tab  EB \tab  jumps always, doesn't care about nothing :)
-\par je\tab  74\tab  jump if equal,  = when zero flag is set
-\par jne\tab  75\tab  jumps if not equal, when zero flag is not set
-\par jz\tab  74\tab  same es je
-\par jnz\tab  75\tab  same as jne
-\par ja\tab  77\tab  jump if above
-\par jae\tab  73\tab  jump if above or equal
-\par jb\tab  72\tab  jump if below
-\par jbe\tab  76\tab  jump if below or equal
-\par j(flag)\tab  xx\tab  jumps if the specified flag is set (= 1) eg. jc (jump
-\par \tab \tab  on carry, if carry flag = 1.
-\par 
-\par and further jumps.. you will recognize them, when you see them.
-\par 
-\par  some commands
-\par -=-=-=-=-=-=-=-
-\par 
-\par cmp\tab  compares eg. a register with a number or smth. cmp eax, 2 would
-\par \tab  check if eax = 2. if yes, the zero flag is set.
-\par test\tab  hm, almost the same as cmp. eg. test eax, eax tests if eax = 0.
-\par xor\tab  exclusive or 
-\par call\tab  calls a api function or another function of the prog
-\par ret\tab  shows the prog that the function is finished and that it should
-\par \tab  return to the call itself, one command below the call to the 
-\par \tab  function.
-\par mov\tab  moves data from 1 register to another or smth. or a digit to a
-\par \tab  register.
-\par inc\tab  increments the contents of a register or smth. (ax = ax + 1)
-\par dec\tab  decrements the contents of a register.
-\par 
-\par for the other commands get helppc.exe or crackpc.exe from the net. you sho-
-\par uld find it simply with a ftp search engine. 
-\par 
-\par ok, now you should be able to read simple code on your own :)
-\par 
-\par -heXc-
-\par 
-\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par }}
+A LITTLE ASSEMBLY LESSON
+-=-=-=-=-=-=-=-=-=-=-=-=
+
+first of all, i can't guarantee that everything i write here is totally tr-
+ue, but in my opinion thinks work like that.. plz correct me, if i am wrong
+
+nowadays you shareware  is normally written in delphi, visual basic, visual
+c++ or something like that.  but behind of this wall of visual stuff theres
+always one thing ... ASSEMBLY. that means you  can get the assembly code of
+any programm ( normally; ) with  disassembling it. so you should be able to
+read assembly.. but better be able to code and to read it. therefore here's
+a little introduction. but you should really read a real assembly tutorial.
+the better you know assembly,  the better  you crack. so get some knowledge
+about it on http://win32asm.cjb.net . 
+
+ok, lets begin with the little lesson.
+
+ registers
+-=-=-=-=-=-
+
+registers are in the cpu itself. info  is stored there to work with it. one
+register eg. is AX. lets have a look at such a register:
+
+             AX            a register has a high  and a  low part.  each of
+           /    \          them can hold 8 bit. if you have a protection eg
+       .----. .----.       your key could be  in the EAX  register and  the
+       | AH | | AL |       original key could be in ESI, that followed by a
+       .----. .----.       compare of those 2  could be a protection. using
+softice or w32dasm debug mode, you would be able to get your real serial n-
+umber. the protection of an old winamp version  looks exactly like that ...
+so just keep in mind... the registers hold information you need ;)
+
+ flags
+-=-=-=-
+
+flags give  information  about the result of  an operation. damn, what does 
+this guy want now? there are some of them eg. the zero flag. flags can only
+hold 0 or 1. if for  example a  compare of two  registers results that they 
+are the same, it would  set the zer0 flag to 1 in order to tell the program
+that they are equal.
+
+---------------------------------------------------------------------------
+an example now
+
+ cmp  eax, 0000003
+ je   00E3
+
+cmp (compare) compares the contents of eax with 3. if eax is 3 then it sets
+the zero flag (make it to 1). then the je (jump if equal). if the zero flag
+is set to 1,  this jump would be  made. you might say now, 'ye ok.. but why
+should i need to know this?'. easy ;) lets have a look at an easy protecti-
+on scheme (in idiots-code).
+
+lets think about  the following protection: in order to register the progr-
+amme you have to enter your serial number and your name. if your name is ok
+you are registered, if not, you are not.. (sure, what else ;) it could look
+like that:
+
+  -call a function that gets your key 
+  -call a function that gets your name 
+  -call a function that calculates a key out of your name
+  -put your key into ESI
+  -put the calculated key into EAX
+  -compare them
+  -if they are the same, jump to a good part of the code
+  -if not, go on here and end up with a nice messagebox, telling
+   you that your key is wrong.
+
+the    -compare them
+       -if they are the same, jump to a good part of the code
+is
+       - cmp eax, esi
+       - je 0033 (= fictional adress...)
+
+so, now we are in the interesting part of the protection. je jumps, if they
+are equal. hm ... would be nice  to let it jump, even if they are different
+from each other? how could we do  this? we could manually set the zero flag
+to 1 before the jump or we could change the whole thing to a:
+
+       - cmp eax, esi
+       - jmp 0033
+
+jmp is not like je or jz or whateber.. jmp jumps always! changing it, would
+force the program to see every serial number as the right one.. sounds easy
+doesn't it? well.. cracking is not always so easy.. ask me, i am working on
+a dongle  at the moment.. ARGL :(  it kills me.  hehe but don't care now :)
+---------------------------------------------------------------------------
+
+so,  but now continue  with the flags. when you start sice you can see some
+letters on the upper right side (if you use my init line in the winice.dat)
+they are  o d i s z a p c ...  these are the flags. the ones in big letters
+are the flags that are set to 1. so you can figure out what happens :)
+
+i am always talking about those jumps, now lets have a look at them.
+
+ jumps
+-=-=-=-
+
+what do you need jumps for... hm, hard to describe, but just have a look at
+the example above; without a jump no program could work.
+
+asm______hex_____description_______________________________________________
+
+jmp	 EB 	 jumps always, doesn't care about nothing :)
+je	 74	 jump if equal,  = when zero flag is set
+jne	 75	 jumps if not equal, when zero flag is not set
+jz	 74	 same es je
+jnz	 75	 same as jne
+ja	 77	 jump if above
+jae	 73	 jump if above or equal
+jb	 72	 jump if below
+jbe	 76	 jump if below or equal
+j(flag)	 xx	 jumps if the specified flag is set (= 1) eg. jc (jump
+		 on carry, if carry flag = 1.
+
+and further jumps.. you will recognize them, when you see them.
+
+ some commands
+-=-=-=-=-=-=-=-
+
+cmp	 compares eg. a register with a number or smth. cmp eax, 2 would
+	 check if eax = 2. if yes, the zero flag is set.
+test	 hm, almost the same as cmp. eg. test eax, eax tests if eax = 0.
+xor	 exclusive or 
+call	 calls a api function or another function of the prog
+ret	 shows the prog that the function is finished and that it should
+	 return to the call itself, one command below the call to the 
+	 function.
+mov	 moves data from 1 register to another or smth. or a digit to a
+	 register.
+inc	 increments the contents of a register or smth. (ax = ax + 1)
+dec	 decrements the contents of a register.
+
+for the other commands get helppc.exe or crackpc.exe from the net. you sho-
+uld find it simply with a ftp search engine. 
+
+ok, now you should be able to read simple code on your own :)
+
+-heXc-
+
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=

@@ -1,446 +1,421 @@
-{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
-{\f17\froman\fcharset238\fprq2 Times New Roman CE;}{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}
-{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}
-{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
-\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
-\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo7\dy3\hr13\min15}
-{\revtim\yr2000\mo7\dy3\hr13\min15}{\version2}{\edmins0}{\nofpages6}{\nofwords2684}{\nofchars15301}{\*\company  }{\nofcharsws18790}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\viewkind1\viewscale90 
-\fet0\sectd \linex0\headery709\footery709\colsx709\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}
-{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang
-{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16\cgrid0 
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
-\par 
-\par                          -=haez 2k=-
-\par 
-\par -=PWA/DWP\\FALLEN=-UTIL/CRACKING DOMINATION'99-=FALLEN/DWP\\PWA=-
-\par 
-\par 
-\par proggie to crack: wings 4.01 (http://www.stumpfl.com/en/download.html)
-\par protection: sentinel dongle
-\par 
-\par Tools used: w32dsm8.9
-\par \tab     hiew 5.6 or something
-\par 
-\par 
-\par what is a dongle
-\par ----------------
-\par 
-\par a dongle is a hardware protection. it is a little piece that has to be plu-
-\par gged into the lptport. it has some code btr info inside of it. a dongle pr-
-\par otected programme checks if the dongle is  plugged in and  some more stuff. 
-\par there are some different dongles. if  you want to know more  about them get
-\par the info on fravias page or whatever. imo dongles are not really for newbi-
-\par es that don't have any experience. but if you read through the whole tutor-
-\par ial and if you want to try your first dongle, read this nice tutorial.
-\par 
-\par thanks for this article haez!
-\par 
-\par -heXc-
-\par 
-\par 
-\par 
-\par well, here we are going to crack a dongle, better the dongle check. the do-
-\par ngle  itself is normally  very good protected -> so it's not a good idea to
-\par try to crack the dongle itself. that means to patch the dongle driver or to
-\par emulate the dongle is something for very advanced crackers :)
-\par 
-\par we do it simplier, works in most of the cases, but it's more work to do. so
-\par what  we are going to do is to crack the dongle implementation in the prog.
-\par somewhere in the code the program has to get some information from the don-
-\par gle. it calls some procedure, goes on to the dongle-driver and gets some in
-\par formation.
-\par 
-\par there are 2 possibilities:
-\par 
-\par 1. look for the information that is asked and/or changed from/in the dongle
-\par    *note from the translator - my english gets worse :)* to be able to emu-
-\par    late the dongle,the problem: you might probably need the dongle for that
-\par    but maybe you are lucky and you only need to trace through the programme
-\par    using SICE and  spy at some checks,  to find out what  the prog wants to
-\par    know from  the dongle. the next  problem is  to emulate the dongle, that
-\par    means that you have to fake the appearience of the dongle.
-\par 
-\par 2. brute force approach
-\par    that means: you have to find every call to the dongle check and patch it
-\par    and if you are lucky this is only a
-\par 
-\par    push xxxx
-\par    call xxxx
-\par    test eax, eax
-\par    je xxxx ; <-- patch
-\par 
-\par that's the easiest way and you only have to invert or nop or  whatever some
-\par jumps. this is not a 100 % crack, but if it is done correctly  it is a 99 %
-\par crack ;). it could also be,  that you have to patch  on 50 places  and then 
-\par you might probably think that there are better ways....
-\par 
-\par 
-\par now  the problem  is to find the dongle check. sometimes you get a msg like
-\par 'dongle check failed'  or smth like  that and  you can search for that in a
-\par disassembler. the following should already be known. you trace up and might
-\par probably find something like that, described  above. here you have to patch
-\par the jump or whatever,  that means  all the jumps  that lead to the bad msg!
-\par for sure it would be better to trace into the call,because the dongle check
-\par is inside of it and it would be clearer  to patch inside of it because  you
-\par might probably be able to finish more calls at one time (because the functi
-\par on might be called from more locations). well,  when you look inside of the
-\par call,  you will see nothing ;). better said, nothing that is easy to patch.
-\par you would have to follow the code and edit some stuff, and then we are back
-\par at the emulating thing... to put it in a nutshell.. a lot of work to do.
-\par 
-\par so, why all that work, let's try to patch the jump and maybe that' s enough
-\par for some programs.. :)  but now let's have a look at the example...
-\par 
-\par -haez-
-\par 
-\par translated by heXc (i am sorry for my english mistakes :)
-\par 
-\par 
-\par }{\f2\fs16\cf16\cgrid0 target: wings 4.01
-\par protection: sentinel dongle
-\par 
-\par you can get more information about this prog at http://www.strumpfl.com/en/
-\par download.html. 
-\par 
-\par after installing the piece it asks you for a serial. just enter some digits
-\par (don't remember how many of them, 7, 9 or 11, just try). then start the 
-\par program. you'll get msg: 'Dongle nicht eingesteckt' or english (Dongle not
-\par connected). well, now we know what we have to do.. load wings.exe into w32-
-\par dasm and wait. then look for the text of the msgbox in the string/refs...
-\par and double-click it... damn.. too many locations...
-\par 
-\par now we have to think about something: should we patch every call or should
-\par try to enter the checking routine and try to emulate the dongle? the sim-
-\par plier (even if more booring) method is to patch the calls.. and that's what
-\par we are going to do ;) here it is possible, but what if you have 100000
-\par possible locations, then you have to emulate the dongle and that (as said
-\par some times before) sometimes isn't possible without having the real dongle,
-\par because you need to know what the program asks the dongle and what it resp-
-\par onds. then you have to write down all the stuff... i wish you good luck ;)
-\par 
-\par well, how will we continue? we'll have to check out every location and pat-
-\par ch it with the trial-n-error way. maybe 2 or 3 locations are responsible 
-\par for the starting message... let's go through it :) all together we have 9
-\par calls... if i didn't count wrong. i will now show you all the locations on
-\par which i patched something, it describes itself i think. only nop or change
-\par into a jmp...
-\par 
-\par 
-\par :0042A449 7406                    je 0042A451 \tab \tab <- nop\tab \tab 
-\par :0042A44B 66C745DC0000            mov [ebp-24], 0000
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:0042A449(C)
-\par |
-\par :0042A451 8B4DDC                  mov ecx, dword ptr [ebp-24]
-\par :0042A454 81E1FFFF0000            and ecx, 0000FFFF
-\par :0042A45A 85C9                    test ecx, ecx
-\par :0042A45C 753C                    jne 0042A49A         <--- JMP (EB3C)
-\par :0042A45E 8D8DB0FDFFFF            lea ecx, dword ptr [ebp+FFFFFDB0]
-\par :0042A464 E878111100              call 0053B5E1
-\par :0042A469 6A01                    push 00000001
-\par :0042A46B 8B95A0FCFFFF            mov edx, dword ptr [ebp+FFFFFCA0]
-\par :0042A471 52                      push edx
-\par :0042A472 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :00462F79 7406                    je 00462F81                   <--- NOP!
-\par :00462F7B 66C745D80000            mov [ebp-28], 0000
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:00462F79(C)
-\par |
-\par :00462F81 8B4DD8                  mov ecx, dword ptr [ebp-28]
-\par :00462F84 81E1FFFF0000            and ecx, 0000FFFF
-\par :00462F8A 85C9                    test ecx, ecx
-\par :00462F8C 754C                    jne 00462FDA             <--- JMP (EB4C)
-\par :00462F8E 8D8DACFDFFFF            lea ecx, dword ptr [ebp+FFFFFDAC]
-\par :00462F94 E848860D00              call 0053B5E1
-\par :00462F99 6A01                    push 00000001
-\par :00462F9B 8B958CFCFFFF            mov edx, dword ptr [ebp+FFFFFC8C]
-\par :00462FA1 52                      push edx
-\par :00462FA2 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :00463338 7406                    je 00463340\tab \tab  <--- NOP!
-\par :0046333A 66C745DC0000            mov [ebp-24], 0000
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:00463338(C)
-\par |
-\par :00463340 8B55DC                  mov edx, dword ptr [ebp-24]
-\par :00463343 81E2FFFF0000            and edx, 0000FFFF
-\par :00463349 85D2                    test edx, edx
-\par :0046334B 753C                    jne 00463389\tab \tab <--- JMP (EB3C)
-\par :0046334D 8D8DB0FDFFFF            lea ecx, dword ptr [ebp+FFFFFDB0]
-\par :00463353 E889820D00              call 0053B5E1
-\par :00463358 6A01                    push 00000001
-\par :0046335A 8B85A0FCFFFF            mov eax, dword ptr [ebp+FFFFFCA0]
-\par :00463360 50                      push eax
-\par :00463361 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :00479DF6 0F84AC000000            je 00479EA8          <--- JMP (E9AD0000)
-\par :00479DFC 8D4DE4                  lea ecx, dword ptr [ebp-1C]
-\par :00479DFF E8EC8CFAFF              call 00422AF0
-\par :00479E04 C745FC00000000          mov [ebp-04], 00000000
-\par :00479E0B 8D4DDC                  lea ecx, dword ptr [ebp-24]
-\par :00479E0E E84DABFBFF              call 00434960
-\par :00479E13 8B5508                  mov edx, dword ptr [ebp+08]
-\par :00479E16 33C0                    xor eax, eax
-\par :00479E18 668B420C                mov ax, word ptr [edx+0C]
-\par :00479E1C 8945DC                  mov dword ptr [ebp-24], eax
-\par :00479E1F 8B4D08                  mov ecx, dword ptr [ebp+08]
-\par :00479E22 8B510C                  mov edx, dword ptr [ecx+0C]
-\par :00479E25 C1EA10                  shr edx, 10
-\par :00479E28 81E2FFFF0000            and edx, 0000FFFF
-\par :00479E2E 81E2FFFF0000            and edx, 0000FFFF
-\par :00479E34 8955E0                  mov dword ptr [ebp-20], edx
-\par :00479E37 8D45DC                  lea eax, dword ptr [ebp-24]
-\par :00479E3A 50                      push eax
-\par :00479E3B 8B4DF0                  mov ecx, dword ptr [ebp-10]
-\par :00479E3E E8ED95FBFF              call 00433430
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :0047D9C9 753C                    jne 0047DA07           <-- JMP (EB3C)
-\par :0047D9CB 8D8DA4FDFFFF            lea ecx, dword ptr [ebp+FFFFFDA4]
-\par :0047D9D1 E80BDC0B00              call 0053B5E1
-\par :0047D9D6 6A01                    push 00000001
-\par :0047D9D8 8B9594FCFFFF            mov edx, dword ptr [ebp+FFFFFC94]
-\par :0047D9DE 52                      push edx
-\par :0047D9DF 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :004B614B 753C                    jne 004B6189\tab \tab <--- JMP (EB3C)
-\par :004B614D 6A01                    push 00000001
-\par :004B614F 6A00                    push 00000000
-\par :004B6151 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :004FA5EC 0F8486000000            je 004FA678\tab      <--- JMP (E987000000)
-\par 
-\par * Possible Reference to String Resource ID=00255: "Das Steuerger\'e4t ist keine PC-Version!"
-\par                                   |
-\par :004FA5F2 6AFF                    push FFFFFFFF
-\par :004FA5F4 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :004FAA92 0F8486000000            je 004FAB1E\tab <- JMP (E987000000)
-\par 
-\par * Possible Reference to String Resource ID=00255: "Das Steuerger\'e4t ist keine PC-Version!"
-\par                                   |
-\par :004FAA98 6AFF                    push FFFFFFFF
-\par :004FAA9A 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :004FAC5C 0F8486000000            je 004FACE8\tab  <--- JMP (E987000000)
-\par 
-\par * Possible Reference to String Resource ID=00255: "Das Steuerger\'e4t ist keine PC-Version!"
-\par                                   |
-\par :004FAC62 6AFF                    push FFFFFFFF
-\par :004FAC64 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par =============================================================================
-\par 
-\par :0052AC86 7509                    jne 0052AC91\tab \tab <--- JMP (EB09)
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par 
-\par okay :) these were the locations that were easy to find. let's have a try.
-\par hmmmmm... again error-msgs... but nothing about the dongle anymore :)
-\par 'ung\'fcltiger freigabecode'. well.. search the text of the msgbox in w32dasm
-\par and.. ye, only one call to this location.
-\par 
-\par :004FB214 0F8591000000            jne 004FB2AB     <--- JMP (E992000000)
-\par :004FB21A 68204E0000              push 00004E20
-\par 
-\par * Reference To: KERNEL32.Sleep, Ord:0296h
-\par                                   |
-\par :004FB21F FF1538335600            Call dword ptr [00563338]
-\par 
-\par * Possible Reference to String Resource ID=00255: "Das Steuerger\'e4t ist keine PC-Version!"
-\par                                   |
-\par :004FB225 6AFF                    push FFFFFFFF
-\par :004FB227 6A10                    push 00000010
-\par 
-\par * Possible Reference to String Resource ID=00374: "Ung\'fcltiger Freigabecode!"
-\par 
-\par 
-\par well, let's do another test.. aaand? yeahh! it starts.. very beautiful.hm..
-\par but something is strange here... there are only a few menu items and when
-\par i try to load a show and play it, it doesn't work. btw. when i was at this
-\par point i gave the thingy to the tester, and he told me that menuitems are
-\par missing and that the Play-Button should better work.... bah! so continue
-\par with cracking this piece. after some time of analizing we find out that
-\par we should again have a look at this location:
-\par 
-\par 
-\par :004FAC5C 0F8486000000            je 004FACE8
-\par 
-\par * Possible Reference to String Resource ID=00255: "Das Steuerger\'e4t ist keine PC-Version!"
-\par                                   |
-\par :004FAC62 6AFF                    push FFFFFFFF
-\par :004FAC64 6A10                    push 00000010
-\par 
-\par * Possible Reference to Menu: MenuID_0082 
-\par                                   |
-\par 
-\par * Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
-\par 
-\par ==========================================================================================
-\par 
-\par here we did some patching... then we read on through the code...
-\par 
-\par * Possible StringData Ref from Data Obj ->"Global"
-\par                                   |
-\par :004FACE8 68E0945900              push 005994E0
-\par :004FACED 8D4DD8                  lea ecx, dword ptr [ebp-28]
-\par :004FACF0 E8A1F50300              call 0053A296
-\par 
-\par * Possible StringData Ref from Data Obj ->"Enable Code"
-\par 
-\par 
-\par global??? enable code???? hehe that sounds good :) but here's nothing to
-\par patch yet.. so let's go down some lines...
-\par =================================================================================
-\par 
-\par :004FADBF 85C9                    test ecx, ecx
-\par :004FADC1 7413                    je 004FADD6               <---JMP (EB13)
-\par :004FADC3 8B958CFDFFFF            mov edx, dword ptr [ebp+FFFFFD8C]
-\par :004FADC9 8B45E0                  mov eax, dword ptr [ebp-20]
-\par :004FADCC 0B0495F88D5900          or eax, dword ptr [4*edx+00598DF8]
-\par :004FADD3 8945E0                  mov dword ptr [ebp-20], eax
-\par 
-\par * Referenced by a (U)nconditional or (C)onditional Jump at Address:
-\par |:004FADC1(C)
-\par |
-\par :004FADD6 EBB7                    jmp 004FAD8F                         
-\par 
-\par ==================================================================================
-\par 
-\par that wasn't really neccessary, i only needed to patch here to prevent the
-\par program from crashing all the time. here comes the real patch that opens
-\par the whole program for us!
-\par 
-\par ==================================================================================
-\par 
-\par :004FB05E 7548                    jne 004FB0A8            <---- NOP! 9090
-\par :004FB060 66C705DE8259000100      mov word ptr [005982DE], 0001
-\par :004FB069 66A1DE825900            mov ax, word ptr [005982DE]
-\par :004FB06F 66A3DC825900            mov word ptr [005982DC], ax
-\par :004FB075 668B0DDC825900          mov cx, word ptr [005982DC]
-\par :004FB07C 66890DE0825900          mov word ptr [005982E0], cx
-\par :004FB083 66C705E28259000100      mov word ptr [005982E2], 0001
-\par :004FB08C 66C705A26059000100      mov word ptr [005960A2], 0001
-\par :004FB095 668B15A2605900          mov dx, word ptr [005960A2]
-\par :004FB09C 668915A4605900          mov word ptr [005960A4], dx
-\par :004FB0A3 E945010000              jmp 004FB1ED  <- here's the real good jmp
-\par 
-\par ====================================================================================
-\par 
-\par the above jne always brought us to our.. well, somehow handicapped version.
-\par bah! that sucks! so we nop the jne to reach the jmp that brings us to the
-\par real good code ;)
-\par 
-\par 
-\par it looks, as if this piece of code decides wheter we start the right prog-
-\par ram or not.
-\par 
-\par :004FB1A1 8B459C                  mov eax, dword ptr [ebp-64]
-\par :004FB1A4 2DC80E0000              sub eax, 00000EC8
-\par :004FB1A9 99                      cdq
-\par :004FB1AA B99B120000              mov ecx, 0000129B
-\par :004FB1AF F7F9                    idiv ecx
-\par :004FB1B1 8B95B0FDFFFF            mov edx, dword ptr [ebp+FFFFFDB0]
-\par :004FB1B7 81E2FFFF0000            and edx, 0000FFFF
-\par :004FB1BD 3BC2                    cmp eax, edx
-\par :004FB1BF 752C                    jne 004FB1ED
-\par :004FB1C1 66C705DC8259000100      mov word ptr [005982DC], 0001
-\par :004FB1CA 66A1DC825900            mov ax, word ptr [005982DC]
-\par :004FB1D0 66A3E0825900            mov word ptr [005982E0], ax
-\par :004FB1D6 66C705A26059000100      mov word ptr [005960A2], 0001
-\par :004FB1DF 668B0DA2605900          mov cx, word ptr [005960A2]
-\par :004FB1E6 66890DA4605900          mov word ptr [005960A4], cx
-\par 
-\par 
-\par well, the program should now run perfectly, at least it does that on my pc.
-\par you should in any case check everything i did, and try other solutions.
-\par here are a million ways to crack the piece, maybe i made some mistakes :)
-\par don't care about them and make it better yourself :)
-\par 
-\par greets: PWA DWP FALLEN HARVEST
-\par  
-\par Personal Greets: heXc (Hallo!:) Haldir, redCREW, sys2, Delko (bah...schei\'df
-\par                  Tester ;) und nat\'fcrlich J ;) ! 
-\par \tab \tab \tab 
-\par that's it... i don't think there are any complaints so there's no e-mail
-\par addy at which you can reach me ;P
-\par 
-\par regards haez..........
-\par 
-\par -=PWA/DWP\\FALLEN=-UTIL/CRACKING DOMINATION'99-=FALLEN/DWP\\PWA=-
-\par 
-\par *notes from the translator* here it is 4.44 am.. i  am very tired now.. so
-\par maybe i made some mistakes while translating haez's tutorial.. plz, if you
-\par encounter any mistakes, hit me, not haez ;), thanks.
-\par 
-\par -heXc-
-\par }{\f2\fs16\cf16\cgrid0 
-\par }}
+
+                         -=haez 2k=-
+
+-=PWA/DWP\FALLEN=-UTIL/CRACKING DOMINATION'99-=FALLEN/DWP\PWA=-
+
+proggie to crack: wings 4.01 (http://www.stumpfl.com/en/download.html)
+protection: sentinel dongle
+
+Tools used: w32dsm8.9
+	    hiew 5.6 or something
+
+what is a dongle
+----------------
+
+a dongle is a hardware protection. it is a little piece that has to be plu-
+gged into the lptport. it has some code btr info inside of it. a dongle pr-
+otected programme checks if the dongle is  plugged in and  some more stuff. 
+there are some different dongles. if  you want to know more  about them get
+the info on fravias page or whatever. imo dongles are not really for newbi-
+es that don't have any experience. but if you read through the whole tutor-
+ial and if you want to try your first dongle, read this nice tutorial.
+
+thanks for this article haez!
+
+-heXc-
+
+well, here we are going to crack a dongle, better the dongle check. the do-
+ngle  itself is normally  very good protected -> so it's not a good idea to
+try to crack the dongle itself. that means to patch the dongle driver or to
+emulate the dongle is something for very advanced crackers :)
+
+we do it simplier, works in most of the cases, but it's more work to do. so
+what  we are going to do is to crack the dongle implementation in the prog.
+somewhere in the code the program has to get some information from the don-
+gle. it calls some procedure, goes on to the dongle-driver and gets some in
+formation.
+
+there are 2 possibilities:
+
+1. look for the information that is asked and/or changed from/in the dongle
+   *note from the translator - my english gets worse :)* to be able to emu-
+   late the dongle,the problem: you might probably need the dongle for that
+   but maybe you are lucky and you only need to trace through the programme
+   using SICE and  spy at some checks,  to find out what  the prog wants to
+   know from  the dongle. the next  problem is  to emulate the dongle, that
+   means that you have to fake the appearience of the dongle.
+
+2. brute force approach
+   that means: you have to find every call to the dongle check and patch it
+   and if you are lucky this is only a
+
+   push xxxx
+   call xxxx
+   test eax, eax
+   je xxxx ; <-- patch
+
+that's the easiest way and you only have to invert or nop or  whatever some
+jumps. this is not a 100 % crack, but if it is done correctly  it is a 99 %
+crack ;). it could also be,  that you have to patch  on 50 places  and then 
+you might probably think that there are better ways....
+
+now  the problem  is to find the dongle check. sometimes you get a msg like
+'dongle check failed'  or smth like  that and  you can search for that in a
+disassembler. the following should already be known. you trace up and might
+probably find something like that, described  above. here you have to patch
+the jump or whatever,  that means  all the jumps  that lead to the bad msg!
+for sure it would be better to trace into the call,because the dongle check
+is inside of it and it would be clearer  to patch inside of it because  you
+might probably be able to finish more calls at one time (because the functi
+on might be called from more locations). well,  when you look inside of the
+call,  you will see nothing ;). better said, nothing that is easy to patch.
+you would have to follow the code and edit some stuff, and then we are back
+at the emulating thing... to put it in a nutshell.. a lot of work to do.
+
+so, why all that work, let's try to patch the jump and maybe that' s enough
+for some programs.. :)  but now let's have a look at the example...
+
+-haez-
+
+translated by heXc (i am sorry for my english mistakes :)
+
+target: wings 4.01
+protection: sentinel dongle
+
+you can get more information about this prog at http://www.strumpfl.com/en/
+download.html. 
+
+after installing the piece it asks you for a serial. just enter some digits
+(don't remember how many of them, 7, 9 or 11, just try). then start the 
+program. you'll get msg: 'Dongle nicht eingesteckt' or english (Dongle not
+connected). well, now we know what we have to do.. load wings.exe into w32-
+dasm and wait. then look for the text of the msgbox in the string/refs...
+and double-click it... damn.. too many locations...
+
+now we have to think about something: should we patch every call or should
+try to enter the checking routine and try to emulate the dongle? the sim-
+plier (even if more booring) method is to patch the calls.. and that's what
+we are going to do ;) here it is possible, but what if you have 100000
+possible locations, then you have to emulate the dongle and that (as said
+some times before) sometimes isn't possible without having the real dongle,
+because you need to know what the program asks the dongle and what it resp-
+onds. then you have to write down all the stuff... i wish you good luck ;)
+
+well, how will we continue? we'll have to check out every location and pat-
+ch it with the trial-n-error way. maybe 2 or 3 locations are responsible 
+for the starting message... let's go through it :) all together we have 9
+calls... if i didn't count wrong. i will now show you all the locations on
+which i patched something, it describes itself i think. only nop or change
+into a jmp...
+
+:0042A449 7406                    je 0042A451 		<- nop		
+:0042A44B 66C745DC0000            mov [ebp-24], 0000
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:0042A449(C)
+|
+:0042A451 8B4DDC                  mov ecx, dword ptr [ebp-24]
+:0042A454 81E1FFFF0000            and ecx, 0000FFFF
+:0042A45A 85C9                    test ecx, ecx
+:0042A45C 753C                    jne 0042A49A         <--- JMP (EB3C)
+:0042A45E 8D8DB0FDFFFF            lea ecx, dword ptr [ebp+FFFFFDB0]
+:0042A464 E878111100              call 0053B5E1
+:0042A469 6A01                    push 00000001
+:0042A46B 8B95A0FCFFFF            mov edx, dword ptr [ebp+FFFFFCA0]
+:0042A471 52                      push edx
+:0042A472 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:00462F79 7406                    je 00462F81                   <--- NOP!
+:00462F7B 66C745D80000            mov [ebp-28], 0000
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00462F79(C)
+|
+:00462F81 8B4DD8                  mov ecx, dword ptr [ebp-28]
+:00462F84 81E1FFFF0000            and ecx, 0000FFFF
+:00462F8A 85C9                    test ecx, ecx
+:00462F8C 754C                    jne 00462FDA             <--- JMP (EB4C)
+:00462F8E 8D8DACFDFFFF            lea ecx, dword ptr [ebp+FFFFFDAC]
+:00462F94 E848860D00              call 0053B5E1
+:00462F99 6A01                    push 00000001
+:00462F9B 8B958CFCFFFF            mov edx, dword ptr [ebp+FFFFFC8C]
+:00462FA1 52                      push edx
+:00462FA2 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:00463338 7406                    je 00463340		 <--- NOP!
+:0046333A 66C745DC0000            mov [ebp-24], 0000
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:00463338(C)
+|
+:00463340 8B55DC                  mov edx, dword ptr [ebp-24]
+:00463343 81E2FFFF0000            and edx, 0000FFFF
+:00463349 85D2                    test edx, edx
+:0046334B 753C                    jne 00463389		<--- JMP (EB3C)
+:0046334D 8D8DB0FDFFFF            lea ecx, dword ptr [ebp+FFFFFDB0]
+:00463353 E889820D00              call 0053B5E1
+:00463358 6A01                    push 00000001
+:0046335A 8B85A0FCFFFF            mov eax, dword ptr [ebp+FFFFFCA0]
+:00463360 50                      push eax
+:00463361 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:00479DF6 0F84AC000000            je 00479EA8          <--- JMP (E9AD0000)
+:00479DFC 8D4DE4                  lea ecx, dword ptr [ebp-1C]
+:00479DFF E8EC8CFAFF              call 00422AF0
+:00479E04 C745FC00000000          mov [ebp-04], 00000000
+:00479E0B 8D4DDC                  lea ecx, dword ptr [ebp-24]
+:00479E0E E84DABFBFF              call 00434960
+:00479E13 8B5508                  mov edx, dword ptr [ebp+08]
+:00479E16 33C0                    xor eax, eax
+:00479E18 668B420C                mov ax, word ptr [edx+0C]
+:00479E1C 8945DC                  mov dword ptr [ebp-24], eax
+:00479E1F 8B4D08                  mov ecx, dword ptr [ebp+08]
+:00479E22 8B510C                  mov edx, dword ptr [ecx+0C]
+:00479E25 C1EA10                  shr edx, 10
+:00479E28 81E2FFFF0000            and edx, 0000FFFF
+:00479E2E 81E2FFFF0000            and edx, 0000FFFF
+:00479E34 8955E0                  mov dword ptr [ebp-20], edx
+:00479E37 8D45DC                  lea eax, dword ptr [ebp-24]
+:00479E3A 50                      push eax
+:00479E3B 8B4DF0                  mov ecx, dword ptr [ebp-10]
+:00479E3E E8ED95FBFF              call 00433430
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:0047D9C9 753C                    jne 0047DA07           <-- JMP (EB3C)
+:0047D9CB 8D8DA4FDFFFF            lea ecx, dword ptr [ebp+FFFFFDA4]
+:0047D9D1 E80BDC0B00              call 0053B5E1
+:0047D9D6 6A01                    push 00000001
+:0047D9D8 8B9594FCFFFF            mov edx, dword ptr [ebp+FFFFFC94]
+:0047D9DE 52                      push edx
+:0047D9DF 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:004B614B 753C                    jne 004B6189		<--- JMP (EB3C)
+:004B614D 6A01                    push 00000001
+:004B614F 6A00                    push 00000000
+:004B6151 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:004FA5EC 0F8486000000            je 004FA678	     <--- JMP (E987000000)
+
+* Possible Reference to String Resource ID=00255: "Das Steuergerät ist keine PC-Version!"
+                                  |
+:004FA5F2 6AFF                    push FFFFFFFF
+:004FA5F4 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:004FAA92 0F8486000000            je 004FAB1E	<- JMP (E987000000)
+
+* Possible Reference to String Resource ID=00255: "Das Steuergerät ist keine PC-Version!"
+                                  |
+:004FAA98 6AFF                    push FFFFFFFF
+:004FAA9A 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:004FAC5C 0F8486000000            je 004FACE8	 <--- JMP (E987000000)
+
+* Possible Reference to String Resource ID=00255: "Das Steuergerät ist keine PC-Version!"
+                                  |
+:004FAC62 6AFF                    push FFFFFFFF
+:004FAC64 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+=============================================================================
+
+:0052AC86 7509                    jne 0052AC91		<--- JMP (EB09)
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+okay :) these were the locations that were easy to find. let's have a try.
+hmmmmm... again error-msgs... but nothing about the dongle anymore :)
+'ungültiger freigabecode'. well.. search the text of the msgbox in w32dasm
+and.. ye, only one call to this location.
+
+:004FB214 0F8591000000            jne 004FB2AB     <--- JMP (E992000000)
+:004FB21A 68204E0000              push 00004E20
+
+* Reference To: KERNEL32.Sleep, Ord:0296h
+                                  |
+:004FB21F FF1538335600            Call dword ptr [00563338]
+
+* Possible Reference to String Resource ID=00255: "Das Steuergerät ist keine PC-Version!"
+                                  |
+:004FB225 6AFF                    push FFFFFFFF
+:004FB227 6A10                    push 00000010
+
+* Possible Reference to String Resource ID=00374: "Ungültiger Freigabecode!"
+
+well, let's do another test.. aaand? yeahh! it starts.. very beautiful.hm..
+but something is strange here... there are only a few menu items and when
+i try to load a show and play it, it doesn't work. btw. when i was at this
+point i gave the thingy to the tester, and he told me that menuitems are
+missing and that the Play-Button should better work.... bah! so continue
+with cracking this piece. after some time of analizing we find out that
+we should again have a look at this location:
+
+:004FAC5C 0F8486000000            je 004FACE8
+
+* Possible Reference to String Resource ID=00255: "Das Steuergerät ist keine PC-Version!"
+                                  |
+:004FAC62 6AFF                    push FFFFFFFF
+:004FAC64 6A10                    push 00000010
+
+* Possible Reference to Menu: MenuID_0082 
+                                  |
+
+* Possible Reference to String Resource ID=00130: "Dongle nicht eingesteckt!"
+
+==========================================================================================
+
+here we did some patching... then we read on through the code...
+
+* Possible StringData Ref from Data Obj ->"Global"
+                                  |
+:004FACE8 68E0945900              push 005994E0
+:004FACED 8D4DD8                  lea ecx, dword ptr [ebp-28]
+:004FACF0 E8A1F50300              call 0053A296
+
+* Possible StringData Ref from Data Obj ->"Enable Code"
+
+global??? enable code???? hehe that sounds good :) but here's nothing to
+patch yet.. so let's go down some lines...
+=================================================================================
+
+:004FADBF 85C9                    test ecx, ecx
+:004FADC1 7413                    je 004FADD6               <---JMP (EB13)
+:004FADC3 8B958CFDFFFF            mov edx, dword ptr [ebp+FFFFFD8C]
+:004FADC9 8B45E0                  mov eax, dword ptr [ebp-20]
+:004FADCC 0B0495F88D5900          or eax, dword ptr [4*edx+00598DF8]
+:004FADD3 8945E0                  mov dword ptr [ebp-20], eax
+
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:
+|:004FADC1(C)
+|
+:004FADD6 EBB7                    jmp 004FAD8F                         
+
+==================================================================================
+
+that wasn't really neccessary, i only needed to patch here to prevent the
+program from crashing all the time. here comes the real patch that opens
+the whole program for us!
+
+==================================================================================
+
+:004FB05E 7548                    jne 004FB0A8            <---- NOP! 9090
+:004FB060 66C705DE8259000100      mov word ptr [005982DE], 0001
+:004FB069 66A1DE825900            mov ax, word ptr [005982DE]
+:004FB06F 66A3DC825900            mov word ptr [005982DC], ax
+:004FB075 668B0DDC825900          mov cx, word ptr [005982DC]
+:004FB07C 66890DE0825900          mov word ptr [005982E0], cx
+:004FB083 66C705E28259000100      mov word ptr [005982E2], 0001
+:004FB08C 66C705A26059000100      mov word ptr [005960A2], 0001
+:004FB095 668B15A2605900          mov dx, word ptr [005960A2]
+:004FB09C 668915A4605900          mov word ptr [005960A4], dx
+:004FB0A3 E945010000              jmp 004FB1ED  <- here's the real good jmp
+
+====================================================================================
+
+the above jne always brought us to our.. well, somehow handicapped version.
+bah! that sucks! so we nop the jne to reach the jmp that brings us to the
+real good code ;)
+
+it looks, as if this piece of code decides wheter we start the right prog-
+ram or not.
+
+:004FB1A1 8B459C                  mov eax, dword ptr [ebp-64]
+:004FB1A4 2DC80E0000              sub eax, 00000EC8
+:004FB1A9 99                      cdq
+:004FB1AA B99B120000              mov ecx, 0000129B
+:004FB1AF F7F9                    idiv ecx
+:004FB1B1 8B95B0FDFFFF            mov edx, dword ptr [ebp+FFFFFDB0]
+:004FB1B7 81E2FFFF0000            and edx, 0000FFFF
+:004FB1BD 3BC2                    cmp eax, edx
+:004FB1BF 752C                    jne 004FB1ED
+:004FB1C1 66C705DC8259000100      mov word ptr [005982DC], 0001
+:004FB1CA 66A1DC825900            mov ax, word ptr [005982DC]
+:004FB1D0 66A3E0825900            mov word ptr [005982E0], ax
+:004FB1D6 66C705A26059000100      mov word ptr [005960A2], 0001
+:004FB1DF 668B0DA2605900          mov cx, word ptr [005960A2]
+:004FB1E6 66890DA4605900          mov word ptr [005960A4], cx
+
+well, the program should now run perfectly, at least it does that on my pc.
+you should in any case check everything i did, and try other solutions.
+here are a million ways to crack the piece, maybe i made some mistakes :)
+don't care about them and make it better yourself :)
+
+greets: PWA DWP FALLEN HARVEST
+ 
+Personal Greets: heXc (Hallo!:) Haldir, redCREW, sys2, Delko (bah...scheiß
+                 Tester ;) und natürlich J ;) ! 
+			
+that's it... i don't think there are any complaints so there's no e-mail
+addy at which you can reach me ;P
+
+regards haez..........
+
+-=PWA/DWP\FALLEN=-UTIL/CRACKING DOMINATION'99-=FALLEN/DWP\PWA=-
+
+*notes from the translator* here it is 4.44 am.. i  am very tired now.. so
+maybe i made some mistakes while translating haez's tutorial.. plz, if you
+encounter any mistakes, hit me, not haez ;), thanks.
+
+-heXc-
