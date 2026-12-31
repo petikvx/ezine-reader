@@ -22,6 +22,11 @@ IR = os.path.join(ROOT, 'ir')
 CRYPT = os.path.join(ROOT, 'crypt')
 DDT = os.path.join(ROOT, 'ddt-1')
 LOD = os.path.join(ROOT, 'lod')
+CDC = os.path.join(ROOT, 'cdc')
+MINO = os.path.join(ROOT, 'mino')
+IV = os.path.join(ROOT, 'iv')
+THC = os.path.join(ROOT, 'thc')
+AMIGVIR = os.path.join(ROOT, 'amigvir')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -70,11 +75,11 @@ def parse_idx(path):
     return secs
 
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR)):
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR)):
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -1021,6 +1026,124 @@ if os.path.isdir(LOD):
         json.dump([[rel(fp), os.path.getsize(fp), 't']], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
         index_issue_search(iid, secs)
 
+# --- Cult of the Dead Cow (cDc) ---
+CDC_ART = [
+    "       ____        ",
+    "  ___ |  _ \\  ___  ",
+    " / __|| | | |/ __| ",
+    "| (__ | |_| | (__  ",
+    " \\___||____/ \\___| ",
+]
+if os.path.isdir(CDC):
+    titles_p = os.path.join(CDC, '_titles.json')
+    cdc_titles = json.load(open(titles_p, encoding='utf-8')) if os.path.isfile(titles_p) else {}
+    buckets = {'1': [], '2': [], '3': [], '4': [], 'misc': []}
+    for fn in sorted(os.listdir(CDC), key=lambda s: s.lower()):
+        if fn == '_titles.json': continue
+        fp = os.path.join(CDC, fn)
+        if not os.path.isfile(fp) or not is_text(fp): continue
+        t = cdc_titles.get(fn) or guess_title(fp)
+        it = mk_item(fp, t[:95])
+        m = re.match(r'^cDc-0*(\d+)', fn, re.I)
+        if m:
+            num = int(m.group(1))
+            if num <= 100: buckets['1'].append((num, it))
+            elif num <= 200: buckets['2'].append((num, it))
+            elif num <= 300: buckets['3'].append((num, it))
+            else: buckets['4'].append((num, it))
+        else:
+            buckets['misc'].append((0, it))
+    b_meta = [
+        ('1', 'cdc1', 'cDc #001–100', '1986'),
+        ('2', 'cdc2', 'cDc #101–200', '1989'),
+        ('3', 'cdc3', 'cDc #201–300', '1992'),
+        ('4', 'cdc4', 'cDc #301+', '1995'),
+        ('misc', 'cdcm', 'cDc Extras', '1990'),
+    ]
+    for bk, iid, name, year in b_meta:
+        rows = sorted(buckets[bk], key=lambda x: x[0]) if bk != 'misc' else buckets[bk]
+        items = [x[1] for x in rows]
+        if not items: continue
+        secs = [{'key':'articles','name':'Philes','items':items}]
+        flat = [[it['p'], it['size'], 't'] for it in items]
+        diz = '\n'.join(CDC_ART) + f'\n\n  [ Cult of the Dead Cow - {name} ]'
+        issues.append({'id': iid, 'ezine': 'cdc', 'name': name, 'year': year, 'folder': 'cdc', 'diz': diz, 'sections': secs, 'fileCount': len(flat)})
+        json.dump(flat, open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- Generic helper for simple text/folder ezines ---
+def add_simple_ezine(root_dir, ez_id, ez_prefix, ez_name, art_lines, default_year, name_fn=None, year_fn=None):
+    if not os.path.isdir(root_dir): return
+    for entry in sorted(os.listdir(root_dir), key=lambda s: s.lower()):
+        full = os.path.join(root_dir, entry)
+        if os.path.isdir(full):
+            files = walk_files(full)
+            if not files: continue
+            txts = sorted((f for f in files if is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: x.lower())
+            items = [mk_item(fp, smart_title(fp)) for fp in txts]
+            if not items: continue
+            secs = [{'key':'articles','name':'Articles','items':items}]
+            flat = [[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files]
+            folder = rel(full)
+            diz_base = full
+        elif os.path.isfile(full) and is_text(full):
+            secs = [{'key':'articles','name':'Issue','items':[mk_item(full, smart_title(full))]}]
+            flat = [[rel(full), os.path.getsize(full), 't']]
+            folder = os.path.basename(root_dir)
+            diz_base = None
+        else:
+            continue
+        slug = re.sub(r'[^a-z0-9]+', '', entry.lower())
+        iid = f'{ez_prefix}-{slug}'
+        name = name_fn(entry) if name_fn else f'{ez_name} {entry}'
+        year = year_fn(entry) if year_fn else default_year
+        diz = read_diz(diz_base, '\n'.join(art_lines) + f'\n\n  [ {name} - {year} ]') if diz_base else '\n'.join(art_lines) + f'\n\n  [ {name} - {year} ]'
+        issues.append({'id': iid, 'ezine': ez_id, 'name': name, 'year': year, 'folder': folder, 'diz': diz, 'sections': secs, 'fileCount': len(flat)})
+        json.dump(flat, open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+MINO_ART = [
+    " __  __ _             ",
+    "|  \\/  (_)_ __   ___  ",
+    "| |\\/| | | '_ \\ / _ \\ ",
+    "| |  | | | | | | (_) |",
+    "|_|  |_|_|_| |_|\\___/ ",
+]
+add_simple_ezine(MINO, 'mino', 'mn', 'Minotauro', MINO_ART, '1994',
+                 lambda e: f'Minotauro {e.replace("minotauro.", "#")}')
+
+IV_ART = [
+    " ___       __          _           _ ",
+    "|_ _|_ __ / _| ___  __| |_ ___  __| |",
+    " | || '_ \\ |_ / _ \\/ _| __/ _ \\/ _` |",
+    " | || | | |  _|  __/ (_| ||  __/ (_| |",
+    "|___|_| |_|_|  \\___|\\___\\__\\___|\\__,_|",
+]
+add_simple_ezine(IV, 'iv', 'iv', 'IV', IV_ART, '1995',
+                 lambda e: f'IV {e.replace("iv_", "#")}')
+
+THC_ART = [
+    " _____ _   _  ____ ",
+    "|_   _| | | |/ ___|",
+    "  | | | |_| | |    ",
+    "  | | |  _  | |___ ",
+    "  |_| |_| |_|\\____|",
+]
+add_simple_ezine(THC, 'thc', 'thc', 'THC', THC_ART, '1995',
+                 lambda e: f'THC #{e.replace("thc", "")}',
+                 lambda e: {'thc1':'1995','thc2':'1996','thc3':'1997','thc4':'1999'}.get(e.lower(), '1995'))
+
+AMIG_ART = [
+    "    _             _             ",
+    "   / \\   _ __ ___ (_) __ _  __ _ ",
+    "  / _ \\ | '_ ` _ \\| |/ _` |/ _` |",
+    " / ___ \\| | | | | | | (_| | (_| |",
+    "/_/   \\_\\_| |_| |_|_|\\__, |\\__,_|",
+    "                     |___/       ",
+]
+add_simple_ezine(AMIGVIR, 'amigvir', 'av', 'AmigaVir', AMIG_ART, '1992',
+                 lambda e: f'AmigaVir #{re.sub(r"[^0-9]", "", e) or e}')
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -1031,8 +1154,13 @@ ezines = [
     {'id':'nuke','name':'NuKE'},
     {'id':'slam','name':'SLAM'},
     {'id':'ir','name':'Insane Reality'},
+    {'id':'mino','name':'Minotauro'},
+    {'id':'iv','name':'Infected Voice'},
+    {'id':'thc','name':'THC'},
+    {'id':'amigvir','name':'AmigaVir'},
     {'id':'ddt','name':'DDT'},
     {'id':'lod','name':'LOD/H'},
+    {'id':'cdc','name':'Cult of the Dead Cow'},
     {'id':'phrack','name':'Phrack'},
     {'id':'rrlf','name':'rRlf'},
     {'id':'eof','name':'EOF'},
