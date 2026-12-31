@@ -32,6 +32,14 @@ MOONBUG = os.path.join(ROOT, 'moonbug')
 VXTASY1 = os.path.join(ROOT, 'vxtasy1')
 NOMERCY = os.path.join(ROOT, 'nomercy')
 LZ0 = os.path.join(ROOT, 'lz0')
+ASTERIX = os.path.join(ROOT, 'asterix')
+B8 = os.path.join(ROOT, 'b8')
+CODERZ = os.path.join(ROOT, 'coderz')
+PVW = os.path.join(ROOT, 'pvw')
+CVC = os.path.join(ROOT, 'cvc')
+VBB = os.path.join(ROOT, 'vbb')
+HEXFILE = os.path.join(ROOT, 'hexfile')
+SOK = os.path.join(ROOT, 'sok')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -79,12 +87,23 @@ def parse_idx(path):
         cur[1].append((clean_title(parts[0]), parts[1].strip() if len(parts) > 1 else ''))
     return secs
 
+EXTRA_DIRS = (
+    ('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD),
+    ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z),
+    ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR),
+    ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC),
+    ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR),
+    ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1),
+    ('nomercy/', NOMERCY), ('lz0/', LZ0), ('asterix/', ASTERIX), ('b8/', B8),
+    ('coderz/', CODERZ), ('pvw/', PVW), ('cvc/', CVC), ('vbb/', VBB),
+    ('hexfile/', HEXFILE), ('sok/', SOK),
+)
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR), ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1), ('nomercy/', NOMERCY), ('lz0/', LZ0)):
+    for prefix, base in EXTRA_DIRS:
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR), ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1), ('nomercy/', NOMERCY), ('lz0/', LZ0)):
+    for prefix, base in EXTRA_DIRS:
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -1222,6 +1241,22 @@ LZ0_ART = [
 add_simple_ezine(LZ0, 'lz0', 'lz0', 'LineZer0', LZ0_ART, '1999',
                  lambda e: f'LineZer0 #{re.sub(r"[^0-9]", "", e.replace("lz0", "")) or e}')
 
+def simple_banner(name):
+    return f"╔══════════════════════════╗\n║  {name:<22s}  ║\n╚══════════════════════════╝"
+
+for root_d, ez_id, pref, title, yr in (
+    (ASTERIX, 'asterix', 'ast', 'Asterix', '1998'),
+    (B8,      'b8',      'b8',  'B8',      '1999'),
+    (CODERZ,  'coderz',  'cz',  'Coderz',  '1999'),
+    (PVW,     'pvw',     'pvw', 'PVW',     '1996'),
+    (CVC,     'cvc',     'cvc', 'CVC',     '1997'),
+    (VBB,     'vbb',     'vbb', 'VBB',     '1997'),
+    (HEXFILE, 'hexfile', 'hf',  'HexFiles','1997'),
+    (SOK,     'sok',     'sok', 'SoK',     '1998'),
+):
+    add_simple_ezine(root_d, ez_id, pref, title, simple_banner(title).splitlines(), yr,
+                     lambda e, t=title: f'{t} #{re.sub(r"[^0-9]", "", e) or e}')
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -1241,6 +1276,14 @@ ezines = [
     {'id':'vxtasy','name':'VX-tasy'},
     {'id':'nomercy','name':'NoMercy'},
     {'id':'lz0','name':'LineZer0'},
+    {'id':'asterix','name':'Asterix'},
+    {'id':'b8','name':'B8'},
+    {'id':'coderz','name':'Coderz'},
+    {'id':'pvw','name':'PVW'},
+    {'id':'cvc','name':'CVC'},
+    {'id':'vbb','name':'VBB'},
+    {'id':'hexfile','name':'HexFiles'},
+    {'id':'sok','name':'Source of Kaos'},
     {'id':'ddt','name':'DDT'},
     {'id':'lod','name':'LOD/H'},
     {'id':'cdc','name':'Cult of the Dead Cow'},
