@@ -33,7 +33,27 @@ details.sec { margin: .4em 0; } details.sec > summary { cursor: pointer; color: 
 .reader { overflow-x: auto; } pre.txt { white-space: pre; tab-size: 8; color: var(--fg); } pre.txt.hit { background: #ffffff0f; } pre.hex { color: var(--fg); }
 mark { background: var(--mark); color: var(--hi); } .pic { max-width: 100%; image-rendering: pixelated; } .pic.inline { display: block; margin: .8em 0; border: 1px solid var(--dim); image-rendering: auto; }
 .tk-c { color: #55aa55; } .tk-s { color: #ffaa55; } .tk-n { color: #55ffff; } .tk-k { color: #ffff55; } .tk-r { color: #ff77ff; } .tk-d { color: #77aaff; } .tk-l { color: #ff5555; }
-.theme-green .tk-c, .theme-amber .tk-c { color: var(--dim); } .theme-green [class^=tk-]:not(.tk-c), .theme-amber [class^=tk-]:not(.tk-c) { color: var(--acc); }
+.theme-green .tk-c { color: #2a8a2a; font-style: italic; }
+.theme-green .tk-k { color: #ccff66; }
+.theme-green .tk-s { color: #88ffcc; }
+.theme-green .tk-n { color: #e8ffe8; }
+.theme-green .tk-r { color: #aaff55; }
+.theme-green .tk-d { color: #66ffaa; }
+.theme-green .tk-l { color: #ffffff; }
+.theme-amber .tk-c { color: #996611; font-style: italic; }
+.theme-amber .tk-k { color: #ffee66; }
+.theme-amber .tk-s { color: #ffcc88; }
+.theme-amber .tk-n { color: #fff4cc; }
+.theme-amber .tk-r { color: #ff9933; }
+.theme-amber .tk-d { color: #ffdd44; }
+.theme-amber .tk-l { color: #ffffff; }
+.theme-blue .tk-c { color: #88cc88; font-style: italic; }
+.theme-blue .tk-k { color: #ffff55; }
+.theme-blue .tk-s { color: #ffffff; }
+.theme-blue .tk-n { color: #55ffff; }
+.theme-blue .tk-r { color: #ff99ff; }
+.theme-blue .tk-d { color: #ffcc66; }
+.theme-blue .tk-l { color: #ff7777; }
 .res { display: block; padding: .4em .5em; border-bottom: 1px dotted var(--dim); color: var(--fg); } .res b { color: var(--hi); } .res .snip { color: var(--fg); white-space: pre-wrap; word-break: break-word; opacity: .85; }
 .res:hover { background: #ffffff12; color: var(--fg); }
 /* CRT effect */
