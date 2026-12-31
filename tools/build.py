@@ -1260,6 +1260,13 @@ LZ0_ART = [
 ]
 def lz0_title_from_header(path, fallback):
     lines = read_text(path).splitlines()[:25]
+    # Phreaky Macro Primer series (LineZer0 #2, ezine128-143)
+    full_head = '\n'.join(lines)
+    if re.search(r'phreaky macro primer', full_head, re.I):
+        for l in lines:
+            cm = re.search(r'=-=\[\s*([^]]+?)\s*\]=', l)
+            if cm:
+                return f'Phreaky Macro Primer: {cm.group(1).strip()}'
     for l in lines:
         s = re.sub(r'[=\-<>/\\~+*\[\]\xb0\xba\xdf\xfe\xfc\xfa\xb1\xb2\xb3\xdb]+', ' ', l)
         s = re.sub(r'\s+', ' ', s).strip(' .:;,|_')
@@ -1268,6 +1275,14 @@ def lz0_title_from_header(path, fallback):
         if re.search(r'[A-Za-z]{3}', s):
             return s[:85]
     return fallback
+
+LZ0_2_OVERRIDES = {
+    'ezine000': ('Introduction to LineZer0 Network Zine issue #2', ''),
+    'ezine005': ('Current members of the LineZer0 Network', ''),
+    'ezine121': ('32-bit Assembler Patch (Borland)', ''),
+    'ezine122': ('DOS Assembly Patch (source)', ''),
+    'ezine303': ('IRoK v1.1', 'Raid / SLAM'),
+}
 
 if os.path.isdir(LZ0):
     for n, iid, yr in ((1, 'lz0-lz01', '1999'), (2, 'lz0-lz02', '1999')):
@@ -1289,9 +1304,15 @@ if os.path.isdir(LZ0):
             mnum = re.fullmatch(r'ezine(\d{3})', stem)
             if mnum:
                 num = mnum.group(1)
-                raw_t = toc.get(stem) or lz0_title_from_header(fp, bn)
+                author = ''
+                if n == 2 and stem in LZ0_2_OVERRIDES:
+                    raw_t, author = LZ0_2_OVERRIDES[stem]
+                else:
+                    raw_t = toc.get(stem) or lz0_title_from_header(fp, bn)
+                    if raw_t.startswith('Phreaky Macro Primer:'):
+                        author = 'jackie / Metaphase'
                 title = f'Article #{num} — {raw_t}'
-                it = mk_item(fp, title)
+                it = mk_item(fp, title, author)
                 if num.startswith('0'): editorial.append(it)
                 else: articles.append(it)
             else:
