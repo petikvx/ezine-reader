@@ -64,9 +64,67 @@ function tokenize(line, L) {
   }
   return out;
 }
+const ASM_STRONG_LINE = /^\s*(?:[A-Za-z_@?.$][\w@?.$]*:{1,2}\s*)?(?:(?:mov|movzx|movsx|push|pop|call|retn?|retf|jmp|je|jne|jz|jnz|ja|jae|jb|jbe|jg|jge|jl|jle|jc|jnc|js|jns|jo|jno|loop|loope|loopne|jcxz|lea|xor|add|sub|cmp|test|neg|inc|dec|shl|shr|sal|sar|rol|ror|rcl|rcr|int|xchg|div|idiv|mul|imul|syscall|sysenter|bswap|bt|bts|btr|btc|setz|setnz|cmovz|cmovnz)\s+(?:byte|word|dword|qword|ptr|short|near|far|offset|\[|@|0x[0-9a-f]+|[0-9]+[0-9a-f]*h\b|[re]?[abcd]x\b|[re]?[sd]i\b|[re]?[bs]p\b|[abcd][lh]\b|[cdefgs]s\b|[A-Za-z_.$][\w.$]*\s*(?:,|;|\[|$))|(?:and|or|in|out)\s+[^;\n]+,\s*[^;\n]+|(?:[A-Za-z_@?.$][\w@?.$]*\s+)?(?:equ|db|dw|dd|dq|dt|org|assume|segment|ends|proc|endp|macro|endm|include|includelib|extern|extrn|global|public|title)\b|\.(?:model|code|data|data\?|stack|386|386p|486|586|686|if|else|elseif|endif|while|endw|const|startup|exit|text|globl|byte|word|long|asciz|ascii)\b)/i;
+const ASM_SOLO_LINE = /^\s*(?:[A-Za-z_@?.$][\w@?.$]*:{1,2}\s*(?:;.*)?|;.*|(?:nop|ret|retn|retf|iret|cli|sti|cld|std|clc|stc|cmc|cwd|cdq|cbw|hlt|pusha|popa|pushad|popad|pushf|popf|pushfd|popfd|lodsb|lodsw|lodsd|stosb|stosw|stosd|movsb|movsw|movsd|scasb|scasw|scasd|cmpsb|cmpsw|cmpsd|rep\s+\w+|leave|syscall|cpuid|rdtsc|sahf|lahf)\s*(?:;.*)?)$/i;
+const C_STRONG_LINE = /^\s*(?:#\s*(?:include|define|ifdef|ifndef|endif|pragma|if|else)\b|(?:static\s+|const\s+|extern\s+|unsigned\s+)?(?:int|void|char|long|short|float|double|struct|typedef|enum)\s+[A-Za-z_]\w*\s*(?:\(|;|=|\[|\*)|return\b[^.]*;|printf\s*\(|fprintf\s*\(|malloc\s*\(|memcpy\s*\()/;
+
+function looksLikeProse(line) {
+  const t = line.trim();
+  if (!t || t.startsWith(";") || t.startsWith("//") || t.startsWith("/*")) return false;
+  if (ASM_STRONG_LINE.test(t) || C_STRONG_LINE.test(t)) return false;
+  // Prose tends to have several space-separated lowercase words and sentence punctuation
+  const words = t.match(/\b[a-z]{2,}\b/g) || [];
+  return words.length >= 4 && !/[{};]/.test(t);
+}
+
+function highlightMixed(text) {
+  const lines = text.split("\n");
+  const out = new Array(lines.length);
+  // Mark lines belonging to embedded ASM or C blocks
+  let mode = null; // null | "asm" | "c"
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    const tr = l.trim();
+    if (!tr) { out[i] = ""; continue; }
+    if (mode === "asm") {
+      if (ASM_STRONG_LINE.test(l) || ASM_SOLO_LINE.test(l)) { out[i] = tokenize(l, "asm"); continue; }
+      if (looksLikeProse(l) || /^[-=_*]{6,}$/.test(tr)) { mode = null; out[i] = esc(l); continue; }
+      // short ambiguous line inside an asm block (e.g. "end main")
+      out[i] = tokenize(l, "asm");
+      continue;
+    }
+    if (mode === "c") {
+      if (looksLikeProse(l)) { mode = null; out[i] = esc(l); continue; }
+      out[i] = tokenize(l, "c");
+      if (/^}\s*$/.test(tr) && (i + 1 >= lines.length || !lines[i + 1].trim() || looksLikeProse(lines[i + 1]))) mode = null;
+      continue;
+    }
+    // Not currently in a block: detect entry
+    if (ASM_STRONG_LINE.test(l)) {
+      mode = "asm";
+      out[i] = tokenize(l, "asm");
+    } else if (/^\s*;/.test(l)) {
+      // only color leading `;` comments if an ASM line follows soon
+      let found = false;
+      for (let j = i + 1; j < Math.min(lines.length, i + 18); j++) {
+        if (ASM_STRONG_LINE.test(lines[j])) { found = true; break; }
+        if (lines[j].trim() && !/^\s*;/.test(lines[j])) break;
+      }
+      if (found) { mode = "asm"; out[i] = tokenize(l, "asm"); }
+      else out[i] = esc(l);
+    } else if (C_STRONG_LINE.test(l)) {
+      mode = "c";
+      out[i] = tokenize(l, "c");
+    } else {
+      out[i] = esc(l);
+    }
+  }
+  return out.join("\n");
+}
+
 export function highlight(text, name) {
   const L = lang(name);
-  if (!L) return esc(text);
+  if (!L) return highlightMixed(text);
   return text.split("\n").map(l => tokenize(l, L)).join("\n");
 }
 // ANSI SGR -> HTML (for .ans files)
