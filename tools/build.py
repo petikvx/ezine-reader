@@ -1281,6 +1281,7 @@ LZ0_2_OVERRIDES = {
     'ezine005': ('Current members of the LineZer0 Network', ''),
     'ezine121': ('32-bit Assembler Patch (Borland)', ''),
     'ezine122': ('DOS Assembly Patch (source)', ''),
+    'ezine129': ('Phreaky Macro Primer: Introduction', 'jackie / Metaphase'),
     'ezine303': ('IRoK v1.1', 'Raid / SLAM'),
 }
 
