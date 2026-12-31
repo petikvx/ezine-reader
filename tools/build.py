@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build catalog + search index for the 29A reader. Usage: build.py [raw_dir] [out_dir]
-raw_dir contains the two archives: 29a/ (29a-1 ... 29a-8) and MATRiX/ (mtx, mtx2, mtx3). Default: ../raw"""
+"""Build catalog + search index for the ezine reader. Usage: build.py [raw_dir] [out_dir]
+raw_dir contains: 29a/, MATRiX/ and tmpout/. Default: ../raw"""
 import os, re, sys, json, zipfile
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '../raw'))
@@ -8,9 +8,10 @@ RAW = os.path.join(ROOT, '29a')
 OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(__file__), '../data'))
 os.makedirs(OUT, exist_ok=True)
 MATRIX = os.path.join(ROOT, 'MATRiX')
+TMPOUT = os.path.join(ROOT, 'tmpout')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
-TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_'}
+TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
 def is_text(path, data=None):
     ext = path.rsplit('.',1)[-1].lower() if '.' in os.path.basename(path) else ''
     if ext in TEXT_EXT: return True
@@ -57,9 +58,12 @@ def parse_idx(path):
 
 def rel(p):
     if p == MATRIX or p.startswith(MATRIX + os.sep): return 'MATRiX/' + os.path.relpath(p, MATRIX).replace(os.sep, '/')
+    if p == TMPOUT or p.startswith(TMPOUT + os.sep): return 'tmpout/' + os.path.relpath(p, TMPOUT).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    return os.path.join(MATRIX, r[7:]) if r.startswith('MATRiX/') else os.path.join(RAW, r[4:])
+    if r.startswith('MATRiX/'): return os.path.join(MATRIX, r[7:])
+    if r.startswith('tmpout/'): return os.path.join(TMPOUT, r[7:])
+    return os.path.join(RAW, r[4:])
 
 import html as _html
 from html.parser import HTMLParser
@@ -287,7 +291,143 @@ if os.path.isdir(MATRIX):
                     if is_text(full) and os.path.getsize(full) < 400000:
                         search.append({'i': iid, 's': sec['key'], 'p': pp, 't': it['t'], 'x': search_text(full)})
 
-json.dump({'ezines':[{'id':'29a','name':'29A'},{'id':'matrix','name':'MATRiX'}],'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
+# ---------------- tmp.0ut ----------------
+TMPOUT_ART = [
+    " _                        ___        _   ",
+    "| |_ _ __ ___  _ __      / _ \\ _   _| |_ ",
+    "| __| '_ ` _ \\| '_ \\    | | | | | | | __|",
+    "| |_| | | | | | |_) | _ | |_| | |_| | |_ ",
+    " \\__|_| |_| |_| .__/ (_) \\___/ \\__,_|\\__|",
+    "              |_|                        ",
+]
+def tmpout_banner(vol, date_str):
+    return '\n'.join(TMPOUT_ART) + f'\n\n  [ volume #{vol} - {date_str} ]'
+
+def parse_tmpout_index(base, vol):
+    idx_path = os.path.join(base, 'index.html')
+    if not os.path.isfile(idx_path): return []
+    raw = open(idx_path, 'rb').read().decode('utf-8', 'replace')
+    m = re.search(r'<pre[^>]*>(.*?)</pre>', raw, re.I | re.S)
+    body = m.group(1) if m else raw
+    entries = []  # ordered list of dicts {href, title, author}
+    by_href = {}
+    for line in body.splitlines():
+        am = re.search(r'<a\s+[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', line, re.I | re.S)
+        if not am: continue
+        href = am.group(1).strip()
+        if href.startswith(('http://','https://','mailto:')): continue
+        # skip translation dir links like de/, es/, fr/, etc.
+        if re.fullmatch(r'[a-z]{2}/', href): continue
+        if href.startswith('./'): href = href[2:]
+        plain = _html.unescape(re.sub(r'<[^>]+>', '', line))
+        # strip box-drawing / block chars used for borders
+        inner = clean_title(_html.unescape(re.sub(r'<[^>]+>', '', am.group(2))))
+        if vol == 4:
+            # e.g. "┌││┐ 03 herm1t .... Pride and Prejudice: Revisiting 03 ┌││┐"
+            if href == 'art.html':
+                title, author = 'ANSI / ASCII Art', 'tmp.0ut'
+            else:
+                # remove leading/trailing box chars and repeated item numbers
+                seg = re.sub(r'^[\s┌│└┐┘┤├┬┴┼]+', '', plain)
+                seg = re.sub(r'[\s┌│└┐┘┤├┬┴┼]+$', '', seg)
+                seg = re.sub(r'^\d+\s+', '', seg)
+                seg = re.sub(r'\s+\d+$', '', seg)
+                parts = re.split(r'\.{2,}', seg)
+                if len(parts) >= 2:
+                    left, right = clean_title(parts[0]), clean_title(' '.join(parts[1:]))
+                    author, title = (left, right) if left else ('', right)
+                else:
+                    author, title = '', inner
+        elif vol == 3:
+            # e.g. "Intro ~ t0 │" (author may be outside <a>)
+            seg = re.sub(r'[\s│█▀▄─└┌┐┘┤├┬┴┼]+$', '', plain).strip()
+            mm = re.search(r'~\s*([^~│]+)$', seg)
+            author = clean_title(mm.group(1)) if mm else ''
+            title = clean_title(re.sub(r'\s*~.*$', '', inner))
+        elif vol == 5:
+            # e.g. "03 <a href='./3.html'>Inside and Outside a 57-Byte</a>......h4x.cz ┈│─│┈│"
+            after_a = _html.unescape(re.sub(r'<[^>]+>', '', line[am.end():]))
+            after_a = re.sub(r'[│┊┈└┌┼─┴╰╯┌┐┘┤├┬┴┼]+', ' ', after_a).strip()
+            am_au = re.search(r'\.{2,}\s*(.+)$', after_a)
+            author = clean_title(am_au.group(1)) if am_au else ''
+            title = inner
+        else:
+            # vol 1 & 2: strip box art before/after TOC content, split on leader dots
+            tok = re.search(r'(?:\[\d+\]|\d+\.\d+)\s+(.*)', plain)
+            if tok:
+                seg = tok.group(1)
+            else:
+                # continuation line: strip leading box chars like "│ │▀ "
+                seg = re.sub(r'^[\s│█▀▄─└┌┐┘┤├┬┴┼]+', '', plain)
+            seg = re.sub(r'[\s│█▀▄─└┌┐┘┤├┬┴┼]+$', '', seg).strip()
+            parts = re.split(r'\.{2,}', seg)
+            if len(parts) >= 2:
+                title, author = clean_title(parts[0]), clean_title(parts[-1])
+            else:
+                title, author = clean_title(seg), ''
+        if href in by_href:
+            e = by_href[href]
+            if title and title not in e['title']:
+                e['title'] = (e['title'] + ' ' + title).strip()
+            if author and not e['author']:
+                e['author'] = author
+        else:
+            e = {'href': href, 'title': title, 'author': author}
+            by_href[href] = e
+            entries.append(e)
+
+    editorial, interviews, articles = [], [], []
+    for e in entries:
+        href = e['href']
+        target = os.path.join(base, href)
+        if os.path.isdir(target):
+            idx = os.path.join(target, 'index.html')
+            if os.path.isfile(idx):
+                target = idx
+            else:
+                continue
+        if not os.path.isfile(target):
+            continue
+        title = e['title'] or os.path.basename(target)
+        author = e['author']
+        it = mk_item(target, title, author)
+        tl = title.lower().strip()
+        if re.fullmatch(r'intro(duction)?', tl):
+            editorial.append(it)
+        elif 'interview' in tl:
+            interviews.append(it)
+        else:
+            articles.append(it)
+    secs = []
+    if editorial: secs.append({'key': 'editorial', 'name': 'Editorial', 'items': editorial})
+    if interviews: secs.append({'key': 'interviews', 'name': 'Interviews', 'items': interviews})
+    if articles: secs.append({'key': 'articles', 'name': 'Articles', 'items': articles})
+    return secs
+
+TMPOUT_ISSUES = [
+    ('t1', 1, '2021', '2021-04'),
+    ('t2', 2, '2022', '2022-02'),
+    ('t3', 3, '2023', '2023-11'),
+    ('t4', 4, '2025', '2025-03'),
+    ('t5', 5, '2026', '2026-08'),
+]
+if os.path.isdir(TMPOUT):
+    for iid, vol, year, date_str in TMPOUT_ISSUES:
+        base = os.path.join(TMPOUT, str(vol))
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        sections = parse_tmpout_index(base, vol)
+        info = {'id': iid, 'ezine': 'tmpout', 'name': f'tmp.0ut #{vol}', 'year': year, 'folder': rel(base), 'diz': tmpout_banner(vol, date_str), 'sections': sections, 'fileCount': len(files)}
+        issues.append(info)
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        for sec in sections:
+            for it in sec['items']:
+                for pp in ([it['p']] if it['k'] != 'dir' else [x for x in [it.get('main')] if x]):
+                    full = absp(pp)
+                    if is_text(full) and os.path.getsize(full) < 400000:
+                        search.append({'i': iid, 's': sec['key'], 'p': pp, 't': it['t'], 'x': search_text(full)})
+
+json.dump({'ezines':[{'id':'29a','name':'29A'},{'id':'matrix','name':'MATRiX'},{'id':'tmpout','name':'tmp.0ut'}],'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
 json.dump(search, open(os.path.join(OUT,'search.json'),'w'), separators=(',',':'), ensure_ascii=False)
 for i in issues:
     print(i['id'], i['fileCount'], [(s['key'], len(s['items']), sum(1 for x in s['items'] if x.get('ok'))) for s in i['sections'] if not s['key'].startswith('viruses:')])

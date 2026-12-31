@@ -144,17 +144,56 @@ function hexdump(u8, max = 256 * 1024) {
   }
   return lines.join("\n") + (u8.length > max ? "\n" + t("truncated") : "");
 }
-function htmlToText(src) {
+function resolveImgSrc(src, baseDir) {
+  if (!src) return null;
+  src = src.trim();
+  if (/^data:image\//i.test(src)) return src;
+  // rewrite absolute tmpout.sh URLs to local raw/tmpout/
+  const tm = src.match(/^https?:\/\/(?:www\.)?tmpout\.sh\/(.+)$/i);
+  if (tm) return rawUrl("tmpout/" + decodeURI(tm[1]));
+  if (/^https?:\/\//i.test(src)) return null;
+  // resolve relative path against baseDir (e.g. "tmpout/2" + "./img/a.png")
+  const parts = (baseDir ? baseDir.split("/") : []).filter(Boolean);
+  for (const seg of decodeURI(src).split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") parts.pop();
+    else parts.push(seg);
+  }
+  return parts.length ? rawUrl(parts.join("/")) : null;
+}
+function htmlToParts(src, baseDir) {
   const doc = new DOMParser().parseFromString(src, "text/html");
   doc.querySelectorAll("script,style,head").forEach(n => n.remove());
   doc.querySelectorAll("br").forEach(n => n.replaceWith("\u0001"));
   doc.querySelectorAll("p,div,tr,li,h1,h2,h3,h4,h5,h6,table,hr").forEach(n => { n.prepend("\u0001"); n.append("\u0001"); });
-  doc.querySelectorAll("img").forEach(n => n.replaceWith(n.alt ? `[${n.alt}]` : ""));
+  const imgs = [];
+  doc.querySelectorAll("img").forEach(n => {
+    const resolved = baseDir != null ? resolveImgSrc(n.getAttribute("src"), baseDir) : null;
+    const alt = n.getAttribute("alt") || "";
+    if (resolved) {
+      const idx = imgs.push({ src: resolved, alt }) - 1;
+      n.replaceWith(`\u0001\u0002IMG:${idx}\u0002\u0001`);
+    } else {
+      n.replaceWith(alt ? `[${alt}]` : "");
+    }
+  });
   const pre = new Set([...doc.querySelectorAll("pre")]);
   const out = []; const walk = (n, inPre) => { for (const c of n.childNodes) { if (c.nodeType === 3) out.push(inPre ? c.nodeValue : c.nodeValue.replace(/\s+/g, " ")); else if (c.nodeType === 1) { walk(c, inPre || pre.has(c)); } } };
   walk(doc.body || doc, false);
-  return out.join("").replace(/\u00a0/g, " ").replace(/\u0001/g, "\n").replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  const full = out.join("").replace(/\u00a0/g, " ").replace(/\u0001/g, "\n").replace(/[ \t]*\n[ \t]*/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  const parts = [];
+  let pos = 0;
+  for (const m of full.matchAll(/\u0002IMG:(\d+)\u0002/g)) {
+    const chunk = full.slice(pos, m.index).replace(/^\n+|\n+$/g, "");
+    if (chunk) parts.push({ kind: "text", text: chunk });
+    parts.push({ kind: "img", ...imgs[+m[1]] });
+    pos = m.index + m[0].length;
+  }
+  const tail = full.slice(pos).replace(/^\n+|\n+$/g, "");
+  if (tail) parts.push({ kind: "text", text: tail });
+  return { text: full.replace(/\u0002IMG:(\d+)\u0002/g, (_, i) => imgs[+i].alt ? `[${imgs[+i].alt}]` : ""), parts };
 }
+function htmlToText(src) { return htmlToParts(src, null).text; }
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 function highlightHits(text, name, terms) {
   const lines = text.split("\n"); const re = new RegExp(terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "i");
@@ -185,15 +224,23 @@ async function renderBytes(name, u8, params, extra) {
     wrap.append(h("p", { class: "note" }, t("binary")), h("pre", { class: "txt hex" }, hexdump(u8)));
     return wrap;
   }
-  let text, isHtml = /^html?$/.test(ext);
-  if (isHtml) { try { text = new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch (e) { text = new TextDecoder("windows-1252").decode(u8); } text = htmlToText(text); }
-  else text = decodeText(u8);
+  let text, parts = null, isHtml = /^html?$/.test(ext);
+  if (isHtml) {
+    let raw; try { raw = new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch (e) { raw = new TextDecoder("windows-1252").decode(u8); }
+    const parsed = htmlToParts(raw, extra && extra.baseDir != null ? extra.baseDir : "");
+    text = parsed.text; parts = parsed.parts;
+  } else text = decodeText(u8);
   const terms = (params.get("hl") || "").split(/\s+/).filter(Boolean);
   if (terms.length) {
     const { frag, first } = highlightHits(text, name, terms); wrap.append(frag);
     wrap._scroll = first;
   } else if (ext === "ans") {
     const pre = h("pre", { class: "txt ans" }); pre.innerHTML = ansiToHtml(text); wrap.append(pre);
+  } else if (isHtml && parts && parts.some(p => p.kind === "img")) {
+    for (const p of parts) {
+      if (p.kind === "img") wrap.append(h("img", { class: "pic inline", src: p.src, alt: p.alt || "", loading: "lazy" }));
+      else { const pre = h("pre", { class: "txt wrap" }); pre.innerHTML = highlight(p.text, "x.txt") + "\n"; wrap.append(pre); }
+    }
   } else {
     const pre = h("pre", { class: isHtml ? "txt wrap" : "txt" }); pre.innerHTML = highlight(text, isHtml ? "x.txt" : name) + "\n"; wrap.append(pre);
   }
@@ -225,7 +272,7 @@ async function pageRead(path, params) {
     window._nav = { prev: sec.items[n - 1] && itemHref(is, sec, sec.items[n - 1], n - 1), next: sec.items[n + 1] && itemHref(is, sec, sec.items[n + 1], n + 1) };
   } else window._nav = {};
   const head = [bar, h("h2", { class: "doc" }, title, item && item.a ? h("span", { class: "au" }, " — " + item.a) : null), act];
-  let body = await renderBytes(name, u8, params);
+  let body = await renderBytes(name, u8, params, { baseDir: fileDir });
   if (!body) body = await renderZip(path, u8.buffer, params);
   view.replaceChildren(...head, body);
   if (body._scroll) body._scroll.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);

@@ -31,7 +31,7 @@ details.sec { margin: .4em 0; } details.sec > summary { cursor: pointer; color: 
 .toc .tt { color: var(--hi); } .toc li a:hover .tt { color: var(--bg); }
 .files { list-style: none; padding: 0; margin: 0; } .files li { display: flex; padding: 0 .4em; } .files li:hover { background: #ffffff10; } .files .dirent a { color: var(--acc2); } .files .binf a { color: var(--fg); } .files .txtf a { color: var(--hi); }
 .reader { overflow-x: auto; } pre.txt { white-space: pre; tab-size: 8; color: var(--fg); } pre.txt.hit { background: #ffffff0f; } pre.hex { color: var(--fg); }
-mark { background: var(--mark); color: var(--hi); } .pic { max-width: 100%; image-rendering: pixelated; }
+mark { background: var(--mark); color: var(--hi); } .pic { max-width: 100%; image-rendering: pixelated; } .pic.inline { display: block; margin: .8em 0; border: 1px solid var(--dim); image-rendering: auto; }
 .tk-c { color: #55aa55; } .tk-s { color: #ffaa55; } .tk-n { color: #55ffff; } .tk-k { color: #ffff55; } .tk-r { color: #ff77ff; } .tk-d { color: #77aaff; } .tk-l { color: #ff5555; }
 .theme-green .tk-c, .theme-amber .tk-c { color: var(--dim); } .theme-green [class^=tk-]:not(.tk-c), .theme-amber [class^=tk-]:not(.tk-c) { color: var(--acc); }
 .res { display: block; padding: .4em .5em; border-bottom: 1px dotted var(--dim); color: var(--fg); } .res b { color: var(--hi); } .res .snip { color: var(--fg); white-space: pre-wrap; word-break: break-word; opacity: .85; }

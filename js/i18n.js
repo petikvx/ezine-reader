@@ -8,7 +8,7 @@ export const STR = {
     results: "results", noresults: "no result", searching: "building search index…", zipOf: "ZIP archive", member: "member", size: "size",
     notext: "(empty)", crtOn: "CRT: on", crtOff: "CRT: off", theme: "theme", year: "year", sections: "sections", openIssue: "open", truncated: "… truncated, download the file to see everything",
     hits: "matches", hit1: "match", keys: "/ search · [ ] prev/next · Esc back · j k scroll", home: "home", unsupported: "cannot extract this member (unsupported or encrypted)", fileTree: "all files",
-    tagline: "Archive of late-90s virus-writing ezines (29A, MATRiX). Read-only. Nothing is ever executed.", up: "up",
+    tagline: "Archive of virus-writing & low-level ezines (29A, MATRiX, tmp.0ut). Read-only. Nothing is ever executed.", up: "up",
   },
   fr: {
     search: "chercher dans tous les numéros…", library: "Bibliothèque", issue: "Numéro", files: "Explorateur de fichiers", back: "retour",
@@ -19,6 +19,6 @@ export const STR = {
     results: "résultats", noresults: "aucun résultat", searching: "construction de l'index de recherche…", zipOf: "Archive ZIP", member: "membre", size: "taille",
     notext: "(vide)", crtOn: "CRT : oui", crtOff: "CRT : non", theme: "thème", year: "année", sections: "sections", openIssue: "ouvrir", truncated: "… tronqué, téléchargez le fichier pour tout voir",
     hits: "occurrences", hit1: "occurrence", keys: "/ chercher · [ ] préc./suiv. · Échap retour · j k défiler", home: "accueil", unsupported: "extraction impossible (méthode non gérée ou chiffré)", fileTree: "tous les fichiers",
-    tagline: "Archive d'ezines de virus de la fin des années 90 (29A, MATRiX). Lecture seule. Rien n'est jamais exécuté.", up: "dossier parent",
+    tagline: "Archive d'ezines de virus et bas niveau (29A, MATRiX, tmp.0ut). Lecture seule. Rien n'est jamais exécuté.", up: "dossier parent",
   },
 };
