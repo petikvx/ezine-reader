@@ -10,7 +10,7 @@ export const STR = {
     hits: "matches", hit1: "match", keys: "/ search · [ ] prev/next · n/p hits · Esc back · j k scroll", home: "home", unsupported: "cannot extract this member (unsupported or encrypted)", fileTree: "all files",
     copy: "copy", copied: "copied!", wrapOn: "wrap: on", wrapOff: "wrap: off", imgsOn: "images: on", imgsOff: "images: off",
     filterAll: "All", resume: "continue reading", read: "read", hitNav: "hit", original: "orig",
-    tagline: "Archive of virus-writing & low-level ezines (29A, MATRiX, iKX Xine, VLAD, 40Hex, tmp.0ut). Read-only. Nothing is ever executed.", up: "up",
+    tagline: "Archive of virus-writing & low-level ezines (29A, MATRiX, iKX Xine, VLAD, 40Hex, Phrack, tmp.0ut). Read-only. Nothing is ever executed.", up: "up",
   },
   fr: {
     search: "chercher dans tous les numéros…", library: "Bibliothèque", issue: "Numéro", files: "Explorateur de fichiers", back: "retour",
@@ -23,6 +23,6 @@ export const STR = {
     hits: "occurrences", hit1: "occurrence", keys: "/ chercher · [ ] préc./suiv. · n/p occ. · Échap retour · j k défiler", home: "accueil", unsupported: "extraction impossible (méthode non gérée ou chiffré)", fileTree: "tous les fichiers",
     copy: "copier", copied: "copié !", wrapOn: "retour ligne : oui", wrapOff: "retour ligne : non", imgsOn: "images : oui", imgsOff: "images : non",
     filterAll: "Tout", resume: "reprendre la lecture", read: "lu", hitNav: "occ.", original: "orig",
-    tagline: "Archive d'ezines de virus et bas niveau (29A, MATRiX, iKX Xine, VLAD, 40Hex, tmp.0ut). Lecture seule. Rien n'est jamais exécuté.", up: "dossier parent",
+    tagline: "Archive d'ezines de virus et bas niveau (29A, MATRiX, iKX Xine, VLAD, 40Hex, Phrack, tmp.0ut). Lecture seule. Rien n'est jamais exécuté.", up: "dossier parent",
   },
 };

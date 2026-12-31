@@ -12,6 +12,7 @@ TMPOUT = os.path.join(ROOT, 'tmpout')
 XINE = os.path.join(ROOT, 'xine')
 VLAD = os.path.join(ROOT, 'vlad')
 HEX40 = os.path.join(ROOT, '40hex')
+PHRACK = os.path.join(ROOT, 'phrack')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -60,11 +61,11 @@ def parse_idx(path):
     return secs
 
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK)):
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK)):
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -625,12 +626,105 @@ if os.path.isdir(HEX40):
                 if is_text(full) and os.path.getsize(full) < 400000:
                     search.append({'i': iid, 's': sec['key'], 'p': it['p'], 't': it['t'], 'x': search_text(full)})
 
+# ---------------- Phrack ----------------
+PHRACK_ART = [
+    " ____  _                    _    ",
+    "|  _ \\| |__  _ __ __ _  ___| | __",
+    "| |_) | '_ \\| '__/ _` |/ __| |/ /",
+    "|  __/| | | | | | (_| | (__|   < ",
+    "|_|   |_| |_|_|  \\__,_|\\___|_|\\_\\",
+]
+def phrack_banner(n, year):
+    return '\n'.join(PHRACK_ART) + f'\n\n  [ ==Phrack Inc.== issue #{n} - {year} ]'
+
+def phrack_meta(path, fallback):
+    """Extract (title, author) from a Phrack article header."""
+    lines = read_text(path).splitlines()[:30]
+    # Phrack 57-60 style: |=---=[ Title ]=---=| and |=---=[ Author ]=---=|
+    boxed = []
+    for l in lines:
+        bm = re.search(r'=\[\s*(.*?)\s*\]=', l)
+        if bm: boxed.append(re.sub(r'\s+', ' ', bm.group(1)).strip(' -_=*~#|'))
+    if boxed:
+        return boxed[0][:90], (boxed[1][:60] if len(boxed) > 1 else '')
+    title, author = '', ''
+    skip = re.compile(r'^(==?\s*phrack|oO\s+phrack|phrack\s+(?:inc|magazine|\d)|volume\s+|issue\s+\d|file\s+\d|phile\s+|x{4,}|_{4,}|-{4,}|={4,}|~{4,}|p\s+h\s+r\s+a\s+c\s+k|bugtraq,|bring you|january|february|march|april|may|june|july|august|september|october|november|december)', re.I)
+    for l in lines:
+        s = re.sub(r'\s+', ' ', l).strip(' -_=*~#;.|\xc4\xcd')
+        if not s or len(s) < 3 or skip.search(s): continue
+        if not title and re.search(r'[A-Za-z]{3}', s):
+            title = s[:90]; continue
+        if title and not author:
+            am = re.match(r'^by\s+(.+)$', s, re.I)
+            if am: author = re.sub(r'\s+', ' ', am.group(1)).strip()[:60]; break
+    return title or fallback, author
+
+def phrack_year(path, n):
+    txt = read_text(path)[:2000]
+    m = re.search(r'\b(198[5-9]|199\d|200[0-5])\b', txt)
+    if m: return m.group(1)
+    # approximate fallback from Phrack publication timeline
+    if n <= 15: return '1986'
+    if n <= 19: return '1988'
+    if n <= 30: return '1989'
+    if n <= 32: return '1990'
+    if n <= 41: return '1992'
+    if n <= 47: return '1994'
+    if n <= 50: return '1997'
+    if n <= 56: return '1999'
+    return '2001'
+
+if os.path.isdir(PHRACK):
+    entries = []
+    for name in os.listdir(PHRACK):
+        m = re.search(r'(\d+)$', name)
+        if not m: continue
+        entries.append((int(m.group(1)), name, os.path.join(PHRACK, name)))
+    for n, name, full in sorted(entries, key=lambda x: x[0]):
+        iid = f'p{n}'
+        if os.path.isdir(full):
+            files = walk_files(full)
+            if not files: continue
+            year = phrack_year(files[0], n)
+            folder = rel(full)
+            editorial, articles = [], []
+            for fp in files:
+                bn = os.path.basename(fp)
+                if len(files) == 1:
+                    editorial.append(mk_item(fp, f'Phrack #{n} (full issue)', 'Phrack Inc.'))
+                else:
+                    t, a = phrack_meta(fp, bn)
+                    it = mk_item(fp, t, a)
+                    if re.search(r'(?:^|[-_x])0?1(?:\.txt)?$', bn, re.I) or re.search(r'\bindex\b', t, re.I):
+                        editorial.append(it)
+                    else:
+                        articles.append(it)
+            secs = []
+            if editorial: secs.append({'key': 'editorial', 'name': 'Editorial', 'items': editorial})
+            if articles: secs.append({'key': 'articles', 'name': 'Articles', 'items': articles})
+            flat = [[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files]
+        else:
+            year = phrack_year(full, n)
+            folder = 'phrack'
+            it = mk_item(full, f'Phrack #{n} (full issue)', 'Phrack Inc.')
+            secs = [{'key': 'articles', 'name': 'Issue', 'items': [it]}]
+            flat = [[rel(full), os.path.getsize(full), 't']]
+        info = {'id': iid, 'ezine': 'phrack', 'name': f'Phrack #{n}', 'year': year, 'folder': folder, 'diz': phrack_banner(n, year), 'sections': secs, 'fileCount': len(flat)}
+        issues.append(info)
+        json.dump(flat, open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        for sec in secs:
+            for it in sec['items']:
+                fp = absp(it['p'])
+                if is_text(fp) and os.path.getsize(fp) < 400000:
+                    search.append({'i': iid, 's': sec['key'], 'p': it['p'], 't': it['t'], 'x': search_text(fp)})
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
     {'id':'xine','name':'iKX Xine'},
     {'id':'vlad','name':'VLAD'},
     {'id':'40hex','name':'40Hex'},
+    {'id':'phrack','name':'Phrack'},
     {'id':'tmpout','name':'tmp.0ut'},
 ]
 json.dump({'ezines': ezines, 'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
