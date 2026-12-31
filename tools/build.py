@@ -27,6 +27,11 @@ MINO = os.path.join(ROOT, 'mino')
 IV = os.path.join(ROOT, 'iv')
 THC = os.path.join(ROOT, 'thc')
 AMIGVIR = os.path.join(ROOT, 'amigvir')
+CODEBRK = os.path.join(ROOT, 'codebrk')
+MOONBUG = os.path.join(ROOT, 'moonbug')
+VXTASY1 = os.path.join(ROOT, 'vxtasy1')
+NOMERCY = os.path.join(ROOT, 'nomercy')
+LZ0 = os.path.join(ROOT, 'lz0')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -75,11 +80,11 @@ def parse_idx(path):
     return secs
 
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR), ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1), ('nomercy/', NOMERCY), ('lz0/', LZ0)):
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD), ('cdc/', CDC), ('mino/', MINO), ('iv/', IV), ('thc/', THC), ('amigvir/', AMIGVIR), ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1), ('nomercy/', NOMERCY), ('lz0/', LZ0)):
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -1144,6 +1149,79 @@ AMIG_ART = [
 add_simple_ezine(AMIGVIR, 'amigvir', 'av', 'AmigaVir', AMIG_ART, '1992',
                  lambda e: f'AmigaVir #{re.sub(r"[^0-9]", "", e) or e}')
 
+CODEBRK_ART = [
+    "  ____          _      ____            _    ",
+    " / ___|___   __| | ___| __ ) _ __ ___ | | __",
+    "| |   / _ \\ / _` |/ _ \\  _ \\| '__/ _ \\| |/ /",
+    "| |__| (_) | (_| |  __/ |_) | | |  __/|   < ",
+    " \\____\\___/ \\__,_|\\___|____/|_|  \\___||_|\\_\\",
+]
+add_simple_ezine(CODEBRK, 'codebrk', 'cb', 'CodeBreakers', CODEBRK_ART, '1998',
+                 lambda e: f'CodeBreakers {e.replace("codbrk", "#")}',
+                 lambda e: '1997' if '1' in e else ('1998' if ('2' in e or '3' in e or '4' in e) else '1999'))
+
+MOONBUG_ART = [
+    " __  __                   ____              ",
+    "|  \\/  | ___   ___  _ __ | __ ) _   _  __ _ ",
+    "| |\\/| |/ _ \\ / _ \\| '_ \\|  _ \\| | | |/ _` |",
+    "| |  | | (_) | (_) | | | | |_) | |_| | (_| |",
+    "|_|  |_|\\___/ \\___/|_| |_|____/ \\__,_|\\__, |",
+    "                                      |___/ ",
+]
+add_simple_ezine(MOONBUG, 'moonbug', 'mb', 'Moonbug', MOONBUG_ART, '1998',
+                 lambda e: f'Moonbug #{re.sub(r"[^0-9]", "", e) or e}',
+                 lambda e: '1997' if re.search(r'(?<!\d)[1-4]$', e) else ('1998' if re.search(r'(?<!\d)[5-8]$', e) else '1999'))
+
+VXT_ART = [
+    "__     ____  ___                   ",
+    "\\ \\   / /\\ \\/ / |_ __ _ ___ _   _  ",
+    " \\ \\ / /  \\  /| __/ _` / __| | | | ",
+    "  \\ V /   /  \\| || (_| \\__ \\ |_| | ",
+    "   \\_/   /_/\\_\\\\__\\__,_|___/\\__, | ",
+    "                            |___/  ",
+]
+if os.path.isdir(VXTASY1):
+    files = walk_files(VXTASY1)
+    txts = sorted((f for f in files if os.path.dirname(f) == VXTASY1 and re.match(r'^VXTASY#1\.\d{3}$', os.path.basename(f), re.I)), key=lambda x: os.path.basename(x).lower())
+    groups = {}
+    for fp in txts:
+        g = os.path.basename(fp).split('.')[1][0]
+        groups.setdefault(g, []).append(fp)
+    sec_map = {'0':('editorial','Editorial'),'1':('articles','Articles'),'2':('articles','Articles'),'3':('utilities','Utilities'),'4':('viruses','Viruses'),'5':('viruses','Viruses')}
+    secs, by_key = [], {}
+    for k in sorted(groups):
+        key, name = sec_map.get(k, ('articles', f'Section {k}'))
+        items = [mk_item(fp, guess_title(fp)) for fp in groups[k]]
+        if key in by_key: by_key[key]['items'].extend(items)
+        else:
+            sec = {'key':key,'name':name,'items':items}
+            by_key[key] = sec; secs.append(sec)
+    diz = read_diz(VXTASY1, '\n'.join(VXT_ART) + '\n\n  [ VX-tasy #1 by Lord Julus - 1999 ]')
+    issues.append({'id': 'vxt1', 'ezine': 'vxtasy', 'name': 'VX-tasy #1', 'year': '1999', 'folder': rel(VXTASY1), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+    json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, 'files-vxt1.json'),'w'), separators=(',',':'))
+    index_issue_search('vxt1', secs)
+
+NM_ART = [
+    " _   _       __  __                     ",
+    "| \\ | | ___ |  \\/  | ___ _ __ ___ _   _ ",
+    "|  \\| |/ _ \\| |\\/| |/ _ \\ '__/ __| | | |",
+    "| |\\  | (_) | |  | |  __/ | | (__| |_| |",
+    "|_| \\_|\\___/|_|  |_|\\___|_|  \\___|\\__, |",
+    "                                  |___/ ",
+]
+add_simple_ezine(NOMERCY, 'nomercy', 'nm', 'NoMercy', NM_ART, '1998',
+                 lambda e: f'NoMercy #{re.sub(r"[^0-9]", "", e) or e}')
+
+LZ0_ART = [
+    " _     _           _____          ___  ",
+    "| |   (_)_ __   __/__  / ___ _ __ / _ \\ ",
+    "| |   | | '_ \\ / _ \\/ / / _ \\ '__| | | |",
+    "| |___| | | | |  __/ /_|  __/ |  | |_| |",
+    "|_____|_|_| |_|\\___/____\\___|_|   \\___/ ",
+]
+add_simple_ezine(LZ0, 'lz0', 'lz0', 'LineZer0', LZ0_ART, '1999',
+                 lambda e: f'LineZer0 #{re.sub(r"[^0-9]", "", e.replace("lz0", "")) or e}')
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -1158,6 +1236,11 @@ ezines = [
     {'id':'iv','name':'Infected Voice'},
     {'id':'thc','name':'THC'},
     {'id':'amigvir','name':'AmigaVir'},
+    {'id':'codebrk','name':'CodeBreakers'},
+    {'id':'moonbug','name':'Moonbug'},
+    {'id':'vxtasy','name':'VX-tasy'},
+    {'id':'nomercy','name':'NoMercy'},
+    {'id':'lz0','name':'LineZer0'},
     {'id':'ddt','name':'DDT'},
     {'id':'lod','name':'LOD/H'},
     {'id':'cdc','name':'Cult of the Dead Cow'},
