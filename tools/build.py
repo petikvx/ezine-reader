@@ -1265,7 +1265,7 @@ def lz0_title_from_header(path, fallback):
     if re.search(r'phreaky macro primer', full_head, re.I):
         for l in lines:
             cm = re.search(r'=-=\[\s*([^]]+?)\s*\]=', l)
-            if cm:
+            if cm and 'linezer0' not in cm.group(1).lower():
                 return f'Phreaky Macro Primer: {cm.group(1).strip()}'
     for l in lines:
         s = re.sub(r'[=\-<>/\\~+*\[\]\xb0\xba\xdf\xfe\xfc\xfa\xb1\xb2\xb3\xdb]+', ' ', l)
