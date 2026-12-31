@@ -47,6 +47,14 @@ BCVGE = os.path.join(ROOT, 'bcvge')
 NIGHTFALL = os.path.join(ROOT, 'nightfall')
 DIABOLIC = os.path.join(ROOT, 'diabolic')
 DOJO = os.path.join(ROOT, 'dojo')
+NEMESIS = os.path.join(ROOT, 'nemesis')
+CRH = os.path.join(ROOT, 'crh')
+PHZINE = os.path.join(ROOT, 'phzine')
+ZF = os.path.join(ROOT, 'zf')
+CHAOS = os.path.join(ROOT, 'chaos')
+TPVO = os.path.join(ROOT, 'tpvo')
+TNO = os.path.join(ROOT, 'tno')
+RING0 = os.path.join(ROOT, 'ring0-1')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -106,6 +114,8 @@ EXTRA_DIRS = (
     ('hexfile/', HEXFILE), ('sok/', SOK), ('dvl/', DVL), ('darkcodes/', DARKCODES),
     ('mitosis/', MITOSIS), ('bcvge/', BCVGE), ('nightfall/', NIGHTFALL),
     ('diabolic/', DIABOLIC), ('dojo/', DOJO),
+    ('nemesis/', NEMESIS), ('crh/', CRH), ('phzine/', PHZINE), ('zf/', ZF),
+    ('chaos/', CHAOS), ('tpvo/', TPVO), ('tno/', TNO), ('ring0-1/', RING0),
 )
 def rel(p):
     for prefix, base in EXTRA_DIRS:
@@ -1284,6 +1294,33 @@ for root_d, ez_id, pref, title, yr in (
     add_simple_ezine(root_d, ez_id, pref, title, simple_banner(title).splitlines(), yr,
                      lambda e, t=title: f'{t} #{re.sub(r"[^0-9]", "", e) or e}')
 
+def add_single_dir_ezine(root_dir, ez_id, iid, name, yr):
+    if not os.path.isdir(root_dir): return
+    files = walk_files(root_dir)
+    if not files: return
+    txts = sorted((f for f in files if is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: x.lower())
+    items = [mk_item(fp, guess_title(fp)) for fp in txts]
+    if not items: return
+    secs = [{'key':'articles','name':'Articles','items':items}]
+    diz = read_diz(root_dir, simple_banner(name) + f'\n\n  [ {name} - {yr} ]')
+    issues.append({'id': iid, 'ezine': ez_id, 'name': name, 'year': yr, 'folder': rel(root_dir), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+    json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+    index_issue_search(iid, secs)
+
+add_single_dir_ezine(NEMESIS, 'nemesis', 'nem1', 'Nemesis #1', '1997')
+add_single_dir_ezine(RING0, 'ring0', 'r01', 'Ring0 #1', '1999')
+
+for root_d, ez_id, pref, title, yr in (
+    (CRH,    'crh',    'crh', 'CRH',    '1998'),
+    (PHZINE, 'phzine', 'phz', 'Phzine', '2003'),
+    (ZF,     'zf',     'zf',  'ZF',     '2004'),
+    (CHAOS,  'chaos',  'chs', 'Chaos',  '2001'),
+    (TPVO,   'tpvo',   'tpv', 'TPVO',   '1996'),
+    (TNO,    'tno',    'tno', 'TNO',    '1999'),
+):
+    add_simple_ezine(root_d, ez_id, pref, title, simple_banner(title).splitlines(), yr,
+                     lambda e, t=title: f'{t} #{re.sub(r"[^0-9]", "", e) or e}')
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -1298,6 +1335,7 @@ ezines = [
     {'id':'iv','name':'Infected Voice'},
     {'id':'thc','name':'THC'},
     {'id':'amigvir','name':'AmigaVir'},
+    {'id':'tpvo','name':'TPVO'},
     {'id':'codebrk','name':'CodeBreakers'},
     {'id':'moonbug','name':'Moonbug'},
     {'id':'vxtasy','name':'VX-tasy'},
@@ -1311,6 +1349,10 @@ ezines = [
     {'id':'vbb','name':'VBB'},
     {'id':'hexfile','name':'HexFiles'},
     {'id':'sok','name':'Source of Kaos'},
+    {'id':'nemesis','name':'Nemesis'},
+    {'id':'crh','name':'CRH'},
+    {'id':'tno','name':'TNO'},
+    {'id':'ring0','name':'Ring0'},
     {'id':'ddt','name':'DDT'},
     {'id':'lod','name':'LOD/H'},
     {'id':'cdc','name':'Cult of the Dead Cow'},
@@ -1322,6 +1364,9 @@ ezines = [
     {'id':'nightfall','name':'Nightfall'},
     {'id':'diabolic','name':'Diabolic'},
     {'id':'dojo','name':'Dojo'},
+    {'id':'chaos','name':'Chaos'},
+    {'id':'phzine','name':'Phzine'},
+    {'id':'zf','name':'ZF'},
     {'id':'darkcodes','name':'Darkcodes'},
     {'id':'eof','name':'EOF'},
     {'id':'valhalla','name':'Valhalla'},
