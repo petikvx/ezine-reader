@@ -5,17 +5,32 @@ const ASM_OPS = kw("mov push pop call ret retn retf jmp je jne jz jnz ja jae jb 
 const ASM_REG = kw("eax ebx ecx edx esi edi ebp esp ax bx cx dx si di bp sp al ah bl bh cl ch dl dh cs ds es fs gs ss cr0 cr2 cr3 cr4 dr0 dr1 dr2 dr3 dr6 dr7");
 const ASM_DIR = kw("db dw dd dq dt equ org end ends segment proc endp assume offset ptr byte word dword qword short near far dup struc struct macro endm include includelib invoke extrn public global extern .model .code .data .data? .stack .386 .386p .486 .586 .686 .if .else .elseif .endif .while .endw .repeat .until .const .startup .exit locals proc local uses addr");
 const C_KW = kw("auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while class public private protected new delete template this operator virtual bool true false BYTE WORD DWORD HANDLE HWND LPVOID LPSTR");
+const PY_KW = kw("and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield self");
+const RS_KW = kw("as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while");
+const GO_KW = kw("break case chan const continue default defer else fallthrough for func go goto if import interface map package range return select struct switch type var true false nil");
+const PL_KW = kw("my our local sub if elsif else unless while until for foreach do last next redo return use require package print printf say die warn chomp chop split join push pop shift unshift keys values exists delete defined ref bless");
+const JAVA_KW = kw("abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null");
+const SH_KW = kw("if then else elif fi for while until do done case esac in function return exit export local readonly shift trap eval exec source echo printf test");
 const BAT_KW = kw("echo off on set if else goto call for in do pause exit cd md mkdir rd del copy move ren type cls rem path choice shift errorlevel exist not nul");
 
 function lang(name) {
   const e = (name.split(".").pop() || "").toLowerCase();
   if (["asm", "inc", "mac", "s", "lst"].includes(e)) return "asm";
   if (["c", "h", "cpp", "hpp", "cc"].includes(e)) return "c";
+  if (["py"].includes(e)) return "py";
+  if (["rs"].includes(e)) return "rs";
+  if (["go"].includes(e)) return "go";
+  if (["pl", "pm"].includes(e)) return "pl";
+  if (["java"].includes(e)) return "java";
+  if (["sh", "bash"].includes(e)) return "sh";
   if (["bat", "cmd"].includes(e)) return "bat";
-  if (["pas", "bas", "vbs", "pl", "php", "js", "sh"].includes(e)) return "c";
+  if (["pas", "bas", "vbs", "php", "js"].includes(e)) return "c";
   return null;
 }
 export function languageOf(name) { return lang(name); }
+
+const HASH_LANGS = new Set(["py", "pl", "sh"]);
+const KW_MAP = { c: C_KW, py: PY_KW, rs: RS_KW, go: GO_KW, pl: PL_KW, java: JAVA_KW, sh: SH_KW };
 
 function tokenize(line, L) {
   let out = "", i = 0;
@@ -26,7 +41,9 @@ function tokenize(line, L) {
   }
   const re = L === "asm"
     ? /(;.*$)|("(?:[^"]*)"|'(?:[^']*)')|(\b(?:0x[0-9a-f]+|[0-9][0-9a-f]*h|[0-9]+)\b|\$)|([A-Za-z_.@?$][\w.@?$]*)|(\s+|.)/gi
-    : /(\/\/.*$|\/\*.*?\*\/|\/\*.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:0x[0-9a-f]+|[0-9]+)\b)|([A-Za-z_#][\w]*)|(\s+|.)/gi;
+    : HASH_LANGS.has(L)
+      ? /(#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:0x[0-9a-f]+|[0-9]+)\b)|([A-Za-z_][\w]*)|(\s+|.)/gi
+      : /(\/\/.*$|\/\*.*?\*\/|\/\*.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b(?:0x[0-9a-f]+|[0-9]+)\b)|([A-Za-z_#][\w]*)|(\s+|.)/gi;
   let m, first = true;
   if (L === "asm") { const lm = line.match(/^([A-Za-z_@?$.][\w@?$.]*)(:{1,2})/); if (lm) { w("tk-l", lm[0]); i = lm[0].length; first = false; } }
   re.lastIndex = i;
@@ -40,7 +57,8 @@ function tokenize(line, L) {
         if (ASM_OPS.has(lo)) w("tk-k", t); else if (ASM_REG.has(lo)) w("tk-r", t); else if (ASM_DIR.has(lo)) w("tk-d", t);
         else if (/^(invoke|call)$/.test(lo)) w("tk-k", t); else out += esc(t);
       } else if (L === "bat") { if (BAT_KW.has(lo)) w("tk-k", t); else out += esc(t); }
-      else { if (t[0] === "#") w("tk-d", t); else if (C_KW.has(t)) w("tk-k", t); else out += esc(t); }
+      else if (L === "c") { if (t[0] === "#") w("tk-d", t); else if (C_KW.has(t)) w("tk-k", t); else out += esc(t); }
+      else { const set = KW_MAP[L] || C_KW; if (set.has(t)) w("tk-k", t); else out += esc(t); }
     } else out += esc(m[5]);
     if (m[0] === "") re.lastIndex++;
   }

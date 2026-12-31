@@ -6,9 +6,31 @@ import { openZip, extract } from "./zip.js";
 
 const $ = s => document.querySelector(s);
 const view = $("#view");
-const S = { cat: null, files: {}, search: null, lang: localStorage.lang || (navigator.language || "en").startsWith("fr") ? "fr" : "en", theme: localStorage.theme || "vga", crt: localStorage.crt !== "0", font: +(localStorage.font || 16) };
+const S = {
+  cat: null, files: {}, searchByEz: {},
+  lang: localStorage.lang || (navigator.language || "en").startsWith("fr") ? "fr" : "en",
+  theme: localStorage.theme || "vga", crt: localStorage.crt !== "0",
+  font: +(localStorage.font || 16),
+  wrap: localStorage.wrap !== "0", showImgs: localStorage.showImgs !== "0",
+};
 if (localStorage.lang) S.lang = localStorage.lang;
 const t = k => STR[S.lang][k] || STR.en[k] || k;
+function getReadSet() { try { return new Set(JSON.parse(localStorage.readItems || "[]")); } catch { return new Set(); } }
+function markRead(path, title, href, issueLabel) {
+  try {
+    const s = getReadSet(); s.add(path); localStorage.readItems = JSON.stringify([...s].slice(-500));
+    localStorage.lastRead = JSON.stringify({ path, title, href, issue: issueLabel });
+  } catch {}
+}
+function getLastRead() { try { return JSON.parse(localStorage.lastRead || "null"); } catch { return null; } }
+async function getSearch(ezId) {
+  if (!S.searchByEz[ezId]) {
+    const docs = await json(`data/search-${ezId}.json`);
+    docs.forEach(d => { d.l = d.x.toLowerCase(); d.ez = ezId; });
+    S.searchByEz[ezId] = docs;
+  }
+  return S.searchByEz[ezId];
+}
 
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -77,6 +99,16 @@ const CARD_ART = { "3": ` _______   _______   _______
 async function pageLibrary() {
   const cat = await getCat();
   const frag = [h("p", { class: "tag" }, t("tagline"))];
+  const last = getLastRead();
+  if (last && last.href) {
+    frag.push(h("div", { class: "resume" }, h("span", { class: "dim" }, t("resume") + ": "), h("a", { href: last.href }, last.title), last.issue ? h("span", { class: "dim" }, " · " + last.issue) : null));
+  }
+  const jump = h("nav", { class: "jumpbar" });
+  for (const ez of cat.ezines) {
+    const cnt = cat.issues.filter(i => i.ezine === ez.id).length;
+    jump.append(h("a", { class: "chip", href: "#/", onclick: e => { e.preventDefault(); const el = document.getElementById("ez-" + ez.id); if (el) el.scrollIntoView({ behavior: "smooth" }); } }, ez.name + " [" + cnt + "]"));
+  }
+  frag.push(jump);
   for (const ez of cat.ezines) {
     const list = h("div", { class: "issues" });
     for (const is of cat.issues.filter(i => i.ezine === ez.id)) {
@@ -85,7 +117,7 @@ async function pageLibrary() {
         h("pre", { class: "art" }, CARD_ART[is.id] || is.diz.split("\n").slice(0, 10).join("\n").replace(/\s+$/, "") || is.name),
         h("div", { class: "meta" }, h("b", {}, is.name), " · " + is.year, h("br"), n + " " + t("items") + " · " + is.fileCount + " " + t("filesN"))));
     }
-    frag.push(ez.id === "29a" ? h("pre", { class: "logo" }, LOGO) : h("h2", { class: "ezhead" }, "░▒▓ " + ez.name), list);
+    frag.push(ez.id === "29a" ? h("pre", { class: "logo", id: "ez-" + ez.id }, LOGO) : h("h2", { class: "ezhead", id: "ez-" + ez.id }, "░▒▓ " + ez.name), list);
   }
   view.replaceChildren(...frag);
   setStatus(cat.issues.length + " " + t("issue").toLowerCase() + "s");
@@ -116,9 +148,17 @@ function itemHref(is, s, it, i) {
 }
 function sectionBlock(is, s, collapsed) {
   const body = h("ol", { class: "toc" });
+  const readSet = getReadSet();
   s.items.forEach((it, i) => {
-    body.append(h("li", {}, h("a", { href: itemHref(is, s, it, i) }, h("span", { class: "tt" }, it.t || it.p), it.a ? h("span", { class: "au" }, it.a) : null,
-      h("span", { class: "sz" }, it.k === "dir" ? it.n + " " + t("filesN") : fmtSize(it.size)))));
+    const isRead = readSet.has(it.p) || (it.main && readSet.has(it.main));
+    const trLinks = it.tr ? h("span", { class: "tr" }, ...Object.entries(it.tr).map(([lg, tp]) => h("a", { href: `#/read/${enc(tp)}?i=${is.id}&s=${encodeURIComponent(s.key)}&n=${i}`, title: lg.toUpperCase() }, "[" + lg.toUpperCase() + "]"))) : null;
+    const row = h("li", { class: isRead ? "is-read" : "" },
+      h("a", { href: itemHref(is, s, it, i) },
+        h("span", { class: "tt" }, (isRead ? "✓ " : "") + (it.t || it.p)),
+        it.a ? h("span", { class: "au" }, it.a) : null,
+        h("span", { class: "sz" }, it.k === "dir" ? it.n + " " + t("filesN") : fmtSize(it.size))));
+    if (trLinks) row.append(trLinks);
+    body.append(row);
   });
   const d = h("details", { class: "sec" }, h("summary", {}, secLabel(s) + " ", h("span", { class: "dim" }, "[" + s.items.length + "]")), body);
   if (!collapsed) d.open = true;
@@ -224,25 +264,29 @@ async function renderBytes(name, u8, params, extra) {
     wrap.append(h("p", { class: "note" }, t("binary")), h("pre", { class: "txt hex" }, hexdump(u8)));
     return wrap;
   }
-  let text, parts = null, isHtml = /^html?$/.test(ext);
+  let text, parts = null, hasImgs = false, isHtml = /^html?$/.test(ext);
   if (isHtml) {
     let raw; try { raw = new TextDecoder("utf-8", { fatal: true }).decode(u8); } catch (e) { raw = new TextDecoder("windows-1252").decode(u8); }
     const parsed = htmlToParts(raw, extra && extra.baseDir != null ? extra.baseDir : "");
     text = parsed.text; parts = parsed.parts;
+    hasImgs = parts.some(p => p.kind === "img");
   } else text = decodeText(u8);
+  wrap._text = text;
+  wrap._hasImgs = hasImgs;
+  const wrapCls = (isHtml && S.wrap) || (!isHtml && S.wrap && extra && extra.forceWrap) ? "txt wrap" : (isHtml ? (S.wrap ? "txt wrap" : "txt") : (S.wrap && !extra?.noWrapDefault ? "txt" : "txt"));
   const terms = (params.get("hl") || "").split(/\s+/).filter(Boolean);
   if (terms.length) {
     const { frag, first } = highlightHits(text, name, terms); wrap.append(frag);
     wrap._scroll = first;
   } else if (ext === "ans") {
     const pre = h("pre", { class: "txt ans" }); pre.innerHTML = ansiToHtml(text); wrap.append(pre);
-  } else if (isHtml && parts && parts.some(p => p.kind === "img")) {
+  } else if (isHtml && parts && hasImgs) {
     for (const p of parts) {
-      if (p.kind === "img") wrap.append(h("img", { class: "pic inline", src: p.src, alt: p.alt || "", loading: "lazy" }));
-      else { const pre = h("pre", { class: "txt wrap" }); pre.innerHTML = highlight(p.text, "x.txt") + "\n"; wrap.append(pre); }
+      if (p.kind === "img") wrap.append(S.showImgs ? h("img", { class: "pic inline", src: p.src, alt: p.alt || "", loading: "lazy" }) : (p.alt ? h("pre", { class: "txt dim" }, "[" + p.alt + "]\n") : null));
+      else { const pre = h("pre", { class: S.wrap ? "txt wrap" : "txt" }); pre.innerHTML = highlight(p.text, "x.txt") + "\n"; wrap.append(pre); }
     }
   } else {
-    const pre = h("pre", { class: isHtml ? "txt wrap" : "txt" }); pre.innerHTML = highlight(text, isHtml ? "x.txt" : name) + "\n"; wrap.append(pre);
+    const pre = h("pre", { class: isHtml ? (S.wrap ? "txt wrap" : "txt") : "txt" }); pre.innerHTML = highlight(text, isHtml ? "x.txt" : name) + "\n"; wrap.append(pre);
   }
   return wrap;
 }
@@ -263,20 +307,55 @@ async function pageRead(path, params) {
   const item = sec && n != null ? sec.items[n] : null;
   const title = item ? item.t : name;
   const fileDir = path.split("/").slice(0, -1).join("/");
+  let body = await renderBytes(name, u8, params, { baseDir: fileDir });
+  if (!body) body = await renderZip(path, u8.buffer, params);
   const act = h("div", { class: "actions" },
     h("a", { class: "btn", href: folderIssue ? `#/files/${folderIssue.id}/${enc(fileDir.slice(folderIssue.folder.length + 1))}` : "#/" }, "▒ " + t("fileTree")),
     h("a", { class: "btn", href: rawUrl(path), download: name, onclick: e => { if (!confirm(t("warn"))) e.preventDefault(); } }, "↓ " + t("download") + " (" + fmtSize(u8.length) + ")"));
+  if (body._text != null) {
+    const cpBtn = h("button", { class: "btn", type: "button", onclick: async () => {
+      try { await navigator.clipboard.writeText(body._text); cpBtn.textContent = "✓ " + t("copied"); setTimeout(() => cpBtn.textContent = "⧉ " + t("copy"), 1500); } catch {}
+    } }, "⧉ " + t("copy"));
+    const wrBtn = h("button", { class: "btn", type: "button", onclick: () => {
+      S.wrap = !S.wrap; localStorage.wrap = S.wrap ? "1" : "0";
+      wrBtn.textContent = S.wrap ? t("wrapOn") : t("wrapOff");
+      body.querySelectorAll("pre.txt:not(.hex):not(.ans)").forEach(p => p.classList.toggle("wrap", S.wrap));
+    } }, S.wrap ? t("wrapOn") : t("wrapOff"));
+    act.append(cpBtn, wrBtn);
+  }
+  if (body._hasImgs) {
+    const imgBtn = h("button", { class: "btn", type: "button", onclick: () => {
+      S.showImgs = !S.showImgs; localStorage.showImgs = S.showImgs ? "1" : "0";
+      route();
+    } }, S.showImgs ? t("imgsOn") : t("imgsOff"));
+    act.append(imgBtn);
+  }
+  if (item && item.tr) {
+    const qSuffix = `?i=${is.id}&s=${encodeURIComponent(skey)}&n=${n}`;
+    if (path !== item.p) act.append(h("a", { class: "btn", href: `#/read/${enc(item.p)}${qSuffix}` }, "[" + t("original") + "]"));
+    for (const [lg, tp] of Object.entries(item.tr)) {
+      if (tp === path) continue;
+      act.append(h("a", { class: "btn", href: `#/read/${enc(tp)}${qSuffix}` }, "[" + lg.toUpperCase() + "]"));
+    }
+  }
   if (sec && n != null) {
     const mk = (d, lbl) => { const j = n + d; const o = sec.items[j]; return o ? h("a", { class: "btn", href: itemHref(is, sec, o, j) }, lbl) : null; };
     act.prepend(mk(-1, "◄ " + t("prev")), mk(1, t("next") + " ►"));
     window._nav = { prev: sec.items[n - 1] && itemHref(is, sec, sec.items[n - 1], n - 1), next: sec.items[n + 1] && itemHref(is, sec, sec.items[n + 1], n + 1) };
   } else window._nav = {};
   const head = [bar, h("h2", { class: "doc" }, title, item && item.a ? h("span", { class: "au" }, " — " + item.a) : null), act];
-  let body = await renderBytes(name, u8, params, { baseDir: fileDir });
-  if (!body) body = await renderZip(path, u8.buffer, params);
   view.replaceChildren(...head, body);
-  if (body._scroll) body._scroll.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
-  setStatus(path, fmtSize(u8.length));
+  markRead(path, title, location.hash, is ? issueName(is.id) : "");
+  const hits = [...body.querySelectorAll("pre.txt.hit")];
+  window._hits = hits; window._hitIdx = 0;
+  if (hits.length) {
+    hits[0].classList.add("cur");
+    hits[0].scrollIntoView({ block: "center" });
+    setStatus(path, `${t("hitNav")} 1/${hits.length} · ${fmtSize(u8.length)}`);
+  } else {
+    window.scrollTo(0, 0);
+    setStatus(path, fmtSize(u8.length));
+  }
 }
 
 async function renderZip(path, buf, params) {
@@ -327,19 +406,37 @@ async function pageFiles(id, dir) {
 }
 
 // ---------- search ----------
-async function pageSearch(q) {
+async function pageSearch(q, params = new URLSearchParams()) {
   $("#q").value = q;
   view.replaceChildren(h("p", { class: "dim" }, t("searching")));
-  if (!S.search) { S.search = (await json("data/search.json")); S.search.forEach(d => d.l = d.x.toLowerCase()); }
+  const cat = await getCat();
+  const fEz = params.get("ez") || "";
+  const fSec = params.get("sec") || "";
+  const ezIds = fEz ? [fEz] : cat.ezines.map(e => e.id);
+  const chunks = await Promise.all(ezIds.map(id => getSearch(id)));
+  const corpus = chunks.flat();
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
   const res = [];
-  for (const d of S.search) {
+  for (const d of corpus) {
+    if (fSec && d.s !== fSec) continue;
     let ok = true, score = 0;
     for (const w of terms) { const c = d.l.split(w).length - 1; if (!c) { ok = false; break; } score += c; }
     if (ok) res.push({ d, score: score + (terms.some(w => d.t.toLowerCase().includes(w)) ? 1000 : 0) });
   }
   res.sort((a, b) => b.score - a.score);
-  const cat = await getCat();
+  const mkUrl = (ez, sec) => {
+    const p = new URLSearchParams();
+    if (ez) p.set("ez", ez); if (sec) p.set("sec", sec);
+    const qs = p.toString();
+    return `#/search/${enc(q)}${qs ? "?" + qs : ""}`;
+  };
+  const ezBar = h("div", { class: "filters" },
+    h("a", { class: "chip" + (!fEz ? " on" : ""), href: mkUrl("", fSec) }, t("filterAll")),
+    ...cat.ezines.map(ez => h("a", { class: "chip" + (fEz === ez.id ? " on" : ""), href: mkUrl(ez.id, fSec) }, ez.name)));
+  const secKeys = ["editorial", "articles", "interviews", "utilities"];
+  const secBar = h("div", { class: "filters" },
+    h("a", { class: "chip" + (!fSec ? " on" : ""), href: mkUrl(fEz, "") }, t("filterAll")),
+    ...secKeys.map(sk => h("a", { class: "chip" + (fSec === sk ? " on" : ""), href: mkUrl(fEz, sk) }, secLabel({ key: sk, name: sk }))));
   const out = h("div", { class: "results" });
   for (const { d, score } of res.slice(0, 150)) {
     const i = d.l.indexOf(terms[0]); const s = Math.max(0, i - 80), e = Math.min(d.x.length, i + 160);
@@ -350,13 +447,13 @@ async function pageSearch(q) {
     const sn = h("div", { class: "snip" }); sn.innerHTML = esc(snip).replace(new RegExp(terms.map(x => esc(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi"), m => `<mark>${m}</mark>`);
     out.append(h("a", { class: "res", href }, h("b", {}, d.t), h("span", { class: "dim" }, "  " + issueName(d.i) + " · " + secLabel({ key: d.s, name: d.s }) + " · " + score + " " + (score === 1 ? t("hit1") : t("hits"))), sn));
   }
-  view.replaceChildren(h("h2", {}, "░▒▓ " + t("results") + ": " + res.length + " — “" + q + "”"), res.length ? out : h("p", {}, t("noresults")));
+  view.replaceChildren(h("h2", {}, "░▒▓ " + t("results") + ": " + res.length + " — “" + q + "”"), ezBar, secBar, res.length ? out : h("p", {}, t("noresults")));
   setStatus(res.length + " " + t("results"));
 }
 
 // ---------- router ----------
 async function route() {
-  window._nav = {};
+  window._nav = {}; window._hits = []; window._hitIdx = 0;
   const raw = location.hash.slice(1) || "/";
   const [pathPart, qs] = raw.split("?"); const params = new URLSearchParams(qs || "");
   const seg = pathPart.split("/").slice(1).map(decodeURIComponent);
@@ -365,7 +462,7 @@ async function route() {
     else if (seg[0] === "issue") await pageIssue(seg[1]);
     else if (seg[0] === "read") await pageRead(seg.slice(1).join("/"), params);
     else if (seg[0] === "files") await pageFiles(seg[1], seg.slice(2).join("/").replace(/\/$/, ""));
-    else if (seg[0] === "search") await pageSearch(seg.slice(1).join("/"));
+    else if (seg[0] === "search") await pageSearch(seg.slice(1).join("/"), params);
     else notFound();
   } catch (err) { console.error(err); view.replaceChildren(h("pre", { class: "err" }, String(err))); }
 }
@@ -377,6 +474,13 @@ document.addEventListener("keydown", e => {
   if (inInput || e.ctrlKey || e.metaKey) return;
   if (e.key === "[" && window._nav.prev) location.hash = window._nav.prev;
   else if (e.key === "]" && window._nav.next) location.hash = window._nav.next;
+  else if ((e.key === "n" || e.key === "p") && window._hits && window._hits.length) {
+    window._hits[window._hitIdx]?.classList.remove("cur");
+    window._hitIdx = (window._hitIdx + (e.key === "n" ? 1 : -1) + window._hits.length) % window._hits.length;
+    const el = window._hits[window._hitIdx];
+    el.classList.add("cur"); el.scrollIntoView({ block: "center" });
+    setStatus($("#st-left").textContent, `${t("hitNav")} ${window._hitIdx + 1}/${window._hits.length}`);
+  }
   else if (e.key === "j") window.scrollBy(0, 48); else if (e.key === "k") window.scrollBy(0, -48);
 });
 applyChrome(); route();

@@ -91,7 +91,11 @@ def read_html(path):
     except UnicodeDecodeError: s = b.decode('cp1252', 'replace')
     return html_to_text(s)
 def search_text(path):
-    return read_html(path) if path.lower().endswith(('.htm','.html')) else read_text(path)
+    t = read_html(path) if path.lower().endswith(('.htm','.html')) else read_text(path)
+    # compact repeated spaces/blank lines and long ASCII rule lines to keep search chunks small
+    t = re.sub(r'[ \t]{2,}', ' ', t)
+    t = re.sub(r'\n{3,}', '\n\n', t)
+    return t.strip()
 
 def walk_files(d):
     out = []
@@ -303,6 +307,21 @@ TMPOUT_ART = [
 def tmpout_banner(vol, date_str):
     return '\n'.join(TMPOUT_ART) + f'\n\n  [ volume #{vol} - {date_str} ]'
 
+def find_tmpout_translations(base, target):
+    """Find translated versions in sibling 2-letter lang dirs (e.g. 1/fr/1.html, 1/fr/10.html for 1/10/index.html)."""
+    rel_t = os.path.relpath(target, base).replace(os.sep, '/')
+    if re.fullmatch(r'\d+/index\.html', rel_t):
+        cand_name = rel_t.split('/')[0] + '.html'
+    else:
+        cand_name = os.path.basename(target)
+    tr = {}
+    for entry in sorted(os.listdir(base)):
+        if not re.fullmatch(r'[a-z]{2}', entry): continue
+        fp = os.path.join(base, entry, cand_name)
+        if os.path.isfile(fp):
+            tr[entry] = rel(fp)
+    return tr
+
 def parse_tmpout_index(base, vol):
     idx_path = os.path.join(base, 'index.html')
     if not os.path.isfile(idx_path): return []
@@ -391,6 +410,8 @@ def parse_tmpout_index(base, vol):
         title = e['title'] or os.path.basename(target)
         author = e['author']
         it = mk_item(target, title, author)
+        tr = find_tmpout_translations(base, target)
+        if tr: it['tr'] = tr
         tl = title.lower().strip()
         if re.fullmatch(r'intro(duction)?', tl):
             editorial.append(it)
@@ -427,8 +448,20 @@ if os.path.isdir(TMPOUT):
                     if is_text(full) and os.path.getsize(full) < 400000:
                         search.append({'i': iid, 's': sec['key'], 'p': pp, 't': it['t'], 'x': search_text(full)})
 
-json.dump({'ezines':[{'id':'29a','name':'29A'},{'id':'matrix','name':'MATRiX'},{'id':'tmpout','name':'tmp.0ut'}],'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
-json.dump(search, open(os.path.join(OUT,'search.json'),'w'), separators=(',',':'), ensure_ascii=False)
+ezines = [{'id':'29a','name':'29A'},{'id':'matrix','name':'MATRiX'},{'id':'tmpout','name':'tmp.0ut'}]
+json.dump({'ezines': ezines, 'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
+issue_ez = {iss['id']: iss['ezine'] for iss in issues}
+search_by_ez = {ez['id']: [] for ez in ezines}
+for doc in search:
+    search_by_ez.setdefault(issue_ez.get(doc['i'], '29a'), []).append(doc)
+old_search = os.path.join(OUT, 'search.json')
+if os.path.exists(old_search): os.remove(old_search)
+total_bytes = 0
+for ez_id, docs in search_by_ez.items():
+    p = os.path.join(OUT, f'search-{ez_id}.json')
+    json.dump(docs, open(p, 'w'), separators=(',',':'), ensure_ascii=False)
+    sz = os.path.getsize(p); total_bytes += sz
+    print(f'search-{ez_id}: {len(docs)} docs, {sz} bytes')
 for i in issues:
     print(i['id'], i['fileCount'], [(s['key'], len(s['items']), sum(1 for x in s['items'] if x.get('ok'))) for s in i['sections'] if not s['key'].startswith('viruses:')])
-print('search docs', len(search), 'bytes', os.path.getsize(os.path.join(OUT,'search.json')))
+print('search total docs', len(search), 'bytes', total_bytes)

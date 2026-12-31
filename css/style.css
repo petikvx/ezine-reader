@@ -50,3 +50,16 @@ body.crt #view { text-shadow: 0 0 3px color-mix(in srgb, var(--fg) 45%, transpar
 @keyframes blink { 50% { opacity: .25; } }
 pre.txt.wrap { white-space: pre-wrap; word-break: break-word; max-width: 100ch; }
 h2.ezhead { font-size: 1.6em; color: var(--hi); margin-top: 1.4em; }
+.jumpbar, .filters { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0 .8em; }
+.chip { display: inline-block; border: 1px solid var(--dim); padding: 0 .5em; color: var(--fg); }
+.chip.on, .chip:hover { border-color: var(--acc); background: var(--acc); color: var(--bg); }
+.resume { border-left: 3px solid var(--acc); padding: .2em .6em; margin: .4em 0 .6em; }
+.toc li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4em; }
+.toc li > a { flex: 1; min-width: 0; }
+.toc li.is-read .tt { color: var(--fg); opacity: .85; }
+.toc .tr { display: inline-flex; gap: .25em; font-size: .85em; }
+.toc .tr a { color: var(--dim); border: none; padding: 0 .15em; }
+.toc .tr a:hover { color: var(--bg); background: var(--acc); }
+.actions button.btn { color: var(--acc); margin-left: 0; }
+.actions button.btn:hover { color: var(--bg); background: var(--acc); }
+pre.txt.hit.cur { outline: 1px solid var(--acc); background: #ffffff1c; }
