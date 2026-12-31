@@ -1098,7 +1098,8 @@ if os.path.isdir(CDC):
 # --- Generic helper for simple text/folder ezines ---
 def add_simple_ezine(root_dir, ez_id, ez_prefix, ez_name, art_lines, default_year, name_fn=None, year_fn=None):
     if not os.path.isdir(root_dir): return
-    for entry in sorted(os.listdir(root_dir), key=lambda s: s.lower()):
+    natkey = lambda s: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', s)]
+    for entry in sorted(os.listdir(root_dir), key=natkey):
         full = os.path.join(root_dir, entry)
         if os.path.isdir(full):
             files = walk_files(full)
