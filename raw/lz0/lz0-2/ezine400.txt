@@ -1,0 +1,306 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f250\froman\fcharset238\fprq2 Times New Roman CE;}{\f251\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f253\froman\fcharset161\fprq2 Times New Roman Greek;}{\f254\froman\fcharset162\fprq2 Times New Roman Tur;}
+{\f255\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f262\fmodern\fcharset238\fprq1 Courier New CE;}{\f263\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f265\fmodern\fcharset161\fprq1 Courier New Greek;}
+{\f266\fmodern\fcharset162\fprq1 Courier New Tur;}{\f267\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
+\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
+\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid \snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}
+{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy19\hr17\min8}{\revtim\yr2000\mo6\dy19\hr17\min9}{\version1}{\edmins0}{\nofpages5}{\nofwords1357}{\nofchars7738}{\*\company  }{\nofcharsws9502}{\vern73}}
+\paperw11906\paperh16838\margl1417\margr1417\margt1417\margb1134 \deftab708\widowctrl\ftnbj\aenddoc\hyphhotz425\formshade\viewkind4\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1
+\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
+\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
+{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+\par 
+\par                        \'ba Interview with Evul/Metaphase \'ba
+\par 
+\par 
+\par     Hi all,  for our second issue I interviewed Evul of Ultimate Chaos. For
+\par all who don't know,  Evul is also host of Coderz.net,  the server for virus
+\par contents. So we had a nice IRC session  doing this  interview, it was about
+\par 2:30 pm at my place and morning at Evul's place...so enjoy! Evul also hosts
+\par the homepage  of our VX Team,  so thanks Evul,  you do very good  and great
+\par work for the scene!
+\par 
+\par > jackie
+\par - Evul
+\par 
+\par 
+\par > Ok,  first a basic question,  tell us something about you (country,  age,
+\par   whatever else,.. :)
+\par 
+\par - My name is John, I am 29 years old and I live in USA, In real life I work
+\par   in civil engineering.  I like guitar,  heavy metal,  night clubs and fast
+\par   cars  =]
+\par 
+\par 
+\par > Why did you choose your handle and has it a special meaning?
+\par 
+\par - Ack! ... (after a short while) I like it!
+\par 
+\par 
+\par > When was your first contact with a computer?
+\par 
+\par - At age of 12, 17 years ago. It was a lil old TRS-80 16k mem, a sad thing.
+\par 
+\par 
+\par > What was your first contact with the genre 'virus'?
+\par 
+\par - My first contact was like YEARS ago with Stoned,  I really don't remember
+\par   HOW many, but it's quite a while...
+\par 
+\par 
+\par > How long have you been in the VX scene?
+\par 
+\par - That virus intrigued me, it was something I didn't understand, and I made
+\par   my mission to learn.  I have only been present  in the "scene" here,  for
+\par   about two or three years,  but I had been into viruses  for quite a while
+\par   before that.
+\par 
+\par 
+\par > How did you make your way in the VX Scene ?
+\par 
+\par - I wandered in I guess. With what I was doing, it was prolly  unavoidable,
+\par   huh?
+\par 
+\par 
+\par > How do you see the virus scene? What about past, present and future...?
+\par 
+\par - Past - errmm, it rocked!
+\par   Present is lacking in originality and really growing in general lameness,
+\par   but it has its good points too like...FEMALE CODERS!
+\par 
+\par > Yeah...we all love Gigabyte...hi Gigs!
+\par 
+\par - And two more are about to surface,  they dont want to be ID'd  though and
+\par   well,  back to the present .... we are rather tight and we all  know each
+\par   other,  thats good and  on the  most part  we all get  along not  as much
+\par   "group rivalry" ... also good; and for the future .. hard to tell.
+\par 
+\par 
+\par > Which programming languages do you know?
+\par 
+\par - Assembly, Basic.  I am learning C++ and Win32. I learned basic years ago,
+\par   found it useless so I got some asm books from the library,  and was happy
+\par   with it for quite a while =]
+\par 
+\par > Did you gave them back?
+\par 
+\par - Ya, I returned them! Hehe
+\par 
+\par 
+\par > How many viruses have you coded ?
+\par 
+\par - Really ... I dunno. Maybe 10 or 12 that are in encyclopedias, but I have
+\par   coded lots. =] 
+\par 
+\par 
+\par > If you spread, how do you spread your viruses?
+\par 
+\par - I don't spread virus! 
+\par 
+\par 
+\par > Are any of you viruses in the wild?
+\par 
+\par - I only posted them on my websites. I have never seen them on the wildlist
+\par   I rarely read it, though but several are listed as common symantec's site
+\par   says some are "in the wild" maybe I should check it out. =]
+\par 
+\par 
+\par > How do you name your viruses?
+\par 
+\par - Usually.. randomly  =]
+\par 
+\par 
+\par > Do you  have any new ideas  for viruses  you want  to write  in  the near
+\par   future? 
+\par 
+\par - Actually, after a nice long period of slack time, i am finishing up some-
+\par   thing  I started two  months ago.  Its a resident / runtime exe /sys /com
+\par   infector that executes run-time from program files and goes resident from
+\par   the system loader ( io.sys, etc.. ) and hooks int 21, 13, and uses 24 and
+\par   1ch.  Hopefully, it will work on PC-dos, win3x, win9x, dos 6x and NT.  =]
+\par 
+\par 
+\par > Which was your best virus you ever coded til yet?
+\par 
+\par - Herm.. each was a learning experience, but I have no favorite.
+\par 
+\par 
+\par > Which viruses do you think are the viruses of the next generation ?
+\par 
+\par - Really, that depends on the direction OS development moves., but, the way
+\par   things are going now, worms seem to be the future trend, sadly
+\par 
+\par 
+\par > What did you think about destructive payloads in viruses ?
+\par 
+\par - Yer on a turning point with me here,  up till now,  I have said they suck
+\par   my very first family was destructive, and none since ... but I don't feel
+\par   very friendly anymore.
+\par 
+\par 
+\par > Which payloads did you try in your viruses? Any special one?
+\par 
+\par - Well, I have made some that randomly kill a sector .. and one that cross-
+\par   links files  and the first of that family,  destroys the fat ohh,  and my
+\par   favorite ha ha,  wiping bios memory ( not destructive,  it sure is a pain
+\par   in the ass!)  =]
+\par 
+\par 
+\par > What is your opinion about virus construction kits?
+\par 
+\par - They are for losers,  they suck.  It shows a little skill on the author's
+\par   part, but as for those who use them ...  BAH!
+\par 
+\par 
+\par > What is your favourite virus/virus generator/poly engine?
+\par 
+\par - Once again, everything has its own merit (unless its a rip),  and I don't
+\par   have a favorite.
+\par 
+\par 
+\par > Which guys do you respect most in the virus scene?
+\par 
+\par - I respect everyone till you give me a reason not to.
+\par 
+\par > What could be a reason for you then?
+\par 
+\par - Ask me for CIH to trash yer schools computer!
+\par 
+\par > Hehe, what a question....
+\par 
+\par - Or disrespect old timers in the scene.
+\par 
+\par 
+\par > Which VX groups do you like best? and why?
+\par 
+\par - Ack ! Ahem! 
+\par 
+\par 
+\par > What was/is the best virus magazine in your oppinion?
+\par 
+\par - It's a tie! VDAT / 29A
+\par 
+\par 
+\par > Are you in any VX group?
+\par 
+\par - I am in Ultimate Chaos, but regretfully, I have been too tied up in other
+\par   shit to be very active.
+\par 
+\par 
+\par > Tell us something about Ultimate Chaos? (general info,members,etc)
+\par 
+\par - Well, UC are virus coders,  collectors,  and traders, and now moving into
+\par   security.  It was  founded by Rhape79,  and has had  a lot of members and
+\par   still has, I should say. =]
+\par 
+\par 
+\par > What do you think about AV's (and their products)? Which are best/worst?
+\par 
+\par - None are perfect.  AVP is very good at removal/detection, but their soft-
+\par   ware seems to be getting buggy,  McAfee couldnt find his ass in a mirror,
+\par   symantec's descriptions suck and so does their software. I personally use
+\par   AVP.
+\par 
+\par 
+\par > As anyone knows ( or not )  you are host of Coderz.net. Tell us about the
+\par   beginning and everything.
+\par 
+\par - Wow,  it's a long story.  Well, I got coderz.net domain some time ago. It
+\par   was just  my homepage and was hosted at hypermart ..it sucked.. Then came
+\par   the incident with the Melissa virus,  I got some hits from  .gov  domains
+\par   and closed it temporarily.  The closed page  said at the end  "coderz.net
+\par   had nuffin to  do with melissa,  go bother someone who did!"  and I had a
+\par   link  to microsoft.  Well,  as you prolly read,  it got printed in  ZDNN,
+\par   MSNBC, ABC, and several other news sites, so I figured hypermart was soon
+\par   to kill my account.  So, I moved into a full hosting  service. I had MUCH
+\par   more  room than  I could  ever need  so,  I hosted ultimatechaos.org  and
+\par   codebreakers.org  there along with  several other sites until the FBI and
+\par   others came to harrass my ISP... they closed me down. So, I found another
+\par   ISP, and started it all over again. Well, the story goes on the same shit
+\par   except this  ISP  cant seem to deal with the servers right,  but,  people
+\par   wanted hosting at coderz.net anyway, so I give it.
+\par 
+\par   Now there are about 25 sites there,  I guess, I would have to look for an
+\par   exact amount- but I am still having technical problems. I plan to move it
+\par   onto a machine here, at my house. Its gonna be a lot of work and money,so
+\par   dont look for it in the real NEAR future; the funny part is  ...  looking
+\par   back to  my reason to get paid hosting ... my site at  Hypermart is STILL
+\par   there! Hehe
+\par 
+\par   Anyway,  my service at the new  ISP is excellent,  if only they could get
+\par   the bugs out of the system, I would be very happy with it.I have had help
+\par   with coderz from Queen, Lethalmind,  Gigabyte,  Nucleii and the Contagion
+\par   site is Darkman and Midnyte's work and Gen did the logo.
+\par 
+\par 
+\par > Do your close friends, parents, girlfriend know you write Virus? 
+\par   What do they think about?
+\par 
+\par - Yes,  no,  and *sigh*  =]  Some say I am crazy, some call me a fool, some
+\par   think is kewl =].
+\par 
+\par 
+\par > Do you have any hobbies beside computer?
+\par 
+\par - Guitars, bars and cars =]
+\par 
+\par > Wow...a rhime
+\par 
+\par - Hehehehe
+\par 
+\par 
+\par > What is your best advice to a newbie in vx scene?
+\par 
+\par - Read zines before you ask a lot of stupid questions!!!
+\par 
+\par 
+\par > Greets to other virus people and groups?
+\par 
+\par -\tab Rhape79, Midnyte, Roadkil, Spyda, Pax, and all
+\par \tab other members of Ultimate Chaos.
+\par 
+\par \tab Darkman, Bumblebee, Griyo, Lord Julus, and all
+\par \tab other members of 29a.
+\par 
+\par \tab Knowdeth, jackie twoflower,and all the rest of
+\par \tab Metaphase & No Mercy.
+\par 
+\par \tab Technological Illusions,  Codebreakers,  NuKe, 
+\par \tab Immortal Riot, Feathered Serpents, 
+\par 
+\par \tab MetGod, BSL4, Cyberyoda, Virtual Daemon, Raid,
+\par \tab Opic, Spo0ky, Urgo,  Clau,  Mist, Morphi, and 
+\par         to everyone else in the VX channels on Undernet
+\par 
+\par \tab And a secial thanx to Nucleii, Gen, Lethalmind,
+\par \tab Queen, Gigs, and everyone else who has helped
+\par \tab and contributed to coderz.net .. Rock On!
+\par 
+\par \tab .. and to Rob Zombie and vodka for inspiration
+\par 
+\par \tab and anyone I forgot, sorry, I've had a \tab little
+\par \tab too much inspiration ! 
+\par 
+\par 
+\par > Any comments so far?
+\par 
+\par - Ya, let's get a beer to finish this with!
+\par 
+\par 
+\par > So I would like to say thanks for your time!
+\par 
+\par - Hehe, no problem =]
+\par 
+\par 
+\par PLEASE NOTE ..... THIS CONFESSION WAS MADE UNDER THREATS OF BODILY HARM AND
+\par                                INJURY!
+\par 
+\par In the end I would like to say a really big big thanks to my 'big brother'
+\par Evul who always helps me no matter whatever I need or how stupid my quest-
+\par ions are...thanks Evul!
+\par 
+\par jackie [1999]
+\par 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\f2\fs16\cf16 
+\par }}

@@ -1,0 +1,288 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f250\froman\fcharset238\fprq2 Times New Roman CE;}{\f251\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f253\froman\fcharset161\fprq2 Times New Roman Greek;}{\f254\froman\fcharset162\fprq2 Times New Roman Tur;}
+{\f255\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f262\fmodern\fcharset238\fprq1 Courier New CE;}{\f263\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f265\fmodern\fcharset161\fprq1 Courier New Greek;}
+{\f266\fmodern\fcharset162\fprq1 Courier New Tur;}{\f267\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
+\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
+\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid \snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\title =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\author Multivitaminsaft}
+{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy19\hr17\min11}{\revtim\yr2000\mo6\dy19\hr17\min11}{\version1}{\edmins0}{\nofpages4}{\nofwords1352}{\nofchars7712}{\*\company  }{\nofcharsws9470}{\vern73}}
+\paperw11906\paperh16838\margl1417\margr1417\margt1417\margb1134 \deftab708\widowctrl\ftnbj\aenddoc\hyphhotz425\formshade\viewkind4\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1
+\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
+\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
+{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+\par 
+\par                       \'ba Interview with SlageHammer \'ba
+\par 
+\par 
+\par     Aight, for our second issue in took an interview with SlageHammer, my
+\par main brother on the virus scene. He is a well known trader always friendly
+\par check out what he has to say...and the latest news about SlageHammer is,
+\par that he is now honoured member of the LineZer0 Netw0rk.
+\par 
+\par > jackie
+\par - SlageHammer
+\par 
+\par 
+\par > Tell us something about you (country, age, whatever else,.. :)
+\par 
+\par - Well, im 32 years old,im from Italy,  my job is a teacher in networks and
+\par   internet networks, im married and for now i have no kids! i like to dance
+\par   Salse and Merengue,  Cha-cha and Rumba.  I like the nature like mountans,
+\par   lakes and so on and i like to hunt too !!
+\par 
+\par 
+\par > Why did you choose your handle and has it a special meaning?
+\par 
+\par - I have spent a lot  years to play with  guns, handgun and shoot gun and i
+\par   was a teacher in  this so a lot  of my  friends and  other ppl called  me
+\par   Slage and some  my friend of hunt were colling me  SlageHammer, so i have
+\par   decided to has  this nick and i like it  because it rembembers  to myself
+\par   the old and very nice time when i was more young from now!!
+\par 
+\par 
+\par > When was your first contact with a computer?
+\par 
+\par - The first countact was about in 1986  when i have started to  work and it
+\par   was a Compaq 386 and after few week a got from a ploppy of a co worker my
+\par   first virus, it was the Filp !!!  Hehe, from this time i have increazed a
+\par   lot my skill of  software and  hardware and  i have changed  a lot  of pc
+\par   during all this time.
+\par 
+\par 
+\par > What was your first contact with the genre 'virus'?
+\par 
+\par - Well i think was in the middle of 1986  or so when here in italy a lot of
+\par   ppl were infected by the flip virus and with my surprise i have loosed my
+\par   work, and i rember the night  on wich i have decided to study viruses for
+\par   myself knowledge but before to do this i needed to know a lot about hard-
+\par   ware and software!!!
+\par 
+\par 
+\par > How long have you been in the VX scene?
+\par 
+\par - I think to be in the scene from last mounth of 1995 or first mounth of
+\par   1996 when i have started to collect viruses and i was looking for avery
+\par   sort of information about viruses.
+\par 
+\par 
+\par > How did you make your way in the VX Scene ?
+\par 
+\par - Was Foxz, the leader of the NoMercy Virus Team to make myself a member of
+\par   the tean as Honored member, than i was in the Narkotic Network and recent
+\par   ly but not now in the Virus Trade Center.
+\par 
+\par 
+\par > How do you see the virus scene? Past, present and future...
+\par 
+\par - The scene changed a lot from the  time of Melissa because  before Melissa
+\par   only ppl in the VX and AV world were really interested in the virus scene
+\par   but after Melissa a lot of incoming ppl is really interested in the virus
+\par   scene,  like reporters,  police,  governament ppl,  software company  and
+\par   other  so i see  the future  of the scene  again with a  lot of  problems
+\par   because as much people is interested more attantion is arrived so give to
+\par   everyone in  the scane problems,  problems for the writers,  problems for
+\par   the collector like me, problems for the AV ppl.
+\par 
+\par 
+\par > Which programming languages do you know?
+\par 
+\par - I know a bit of ASM,  something more  in VBA, i know  other languages too
+\par   but i prefer the VBA because  i like macro viruses even if  i never coded
+\par   one, but i can  read any source code  and understand in general  what the
+\par   virus does !!!
+\par 
+\par 
+\par > How many viruses have you coded ?
+\par 
+\par - 0, or in other words Zero
+\par 
+\par 
+\par > How do you spread your viruses? :o)
+\par 
+\par - Simple, i don't code viruses so i don't need to spread them
+\par 
+\par 
+\par > Are any of you viruses in the wild?
+\par 
+\par - No
+\par 
+\par 
+\par > How do you name your viruses?
+\par 
+\par - Hehe i name my viruses only in my fantasy !!! hahaha
+\par 
+\par 
+\par > Do you  have any  new ideas for  viruses you  want to  write  in the near
+\par   future? 
+\par 
+\par - Nope
+\par 
+\par 
+\par > How did you start as a trader?
+\par 
+\par - I have  started to  trade in 1996  when i had  only few  countacts around
+\par   internet, right now i have much more than 1996, heheh
+\par 
+\par 
+\par > Is it a hard job to collect viruses?
+\par 
+\par - For myself is an hobby but it keep a lot of time, as every hobby expecial
+\par   ly because i collect  viruses under some criteria  that sometimes give me
+\par   problems and a lot of time in one mounth i need to make a full organizat-
+\par   ion of my full collection !!!
+\par 
+\par 
+\par > How many viruses do you have in your collection?
+\par 
+\par - A lot !! belive at me the exact number is a secret but some friend around
+\par   know exacly how many viruses i have in my collection
+\par 
+\par 
+\par > Which viruses do you think are the viruses of the next generation ?
+\par 
+\par - I like this question !!!! I think that the future version of viruses will
+\par   be viruses or  better internet  worm that will be  able to spread them by
+\par   e-mail,ftp ports,  will be multi  platform and  maybe auto upgrading like
+\par   the Babylonia !!!  Again Melissa have changed  the world of the scene !!!
+\par 
+\par 
+\par > What did you think about destructive payloads in viruses ?
+\par 
+\par - I don't like the destructive payload,  fist of all because to be famous a
+\par   virus don't need a destructive  payload and second  becasue to code some-
+\par   thing special a destructive payload don't increase the particolarities of
+\par   the virus, and  again destructive  payload keep to much  attention by ppl
+\par   that usually have no interested in viruses !!!
+\par 
+\par > Which payloads did you try in your viruses? Any special one?
+\par 
+\par - No viruses, no payload
+\par 
+\par 
+\par > What is your oppinion about virus construction kits?
+\par 
+\par - I like Vck for dos and expecially for macro viruses because they are use-
+\par   full to study viruses because  usually avery vck  is able to create a lot
+\par   of different viruses  with different  payload and usually  every vck have
+\par   any interesting and courious payload !!!
+\par 
+\par > What is your favourite virus/virus generator/poly engine?
+\par 
+\par - Great question, simple answer - every vck and engine coded by Vic !!!!
+\par 
+\par 
+\par > Which guys do you respect most in the virus scene?
+\par 
+\par - I repsect every one in the scene,  friend or not,  av or not !!!  i think
+\par   the world  of internet  can be  opened to  everyone  even if have  totaly
+\par   different ideas  from mine !!!  i think  that making so maybe we have an-
+\par   other way to make the world better than now !!!
+\par 
+\par 
+\par > Which VX groups do you like best? and why?
+\par 
+\par - NoMercy Virus Team (is my team)
+\par   TI
+\par   29A
+\par   and every one i like all !!!
+\par 
+\par 
+\par > What were/are the best virus magazine in your oppinion?
+\par 
+\par - The magazine from 29a
+\par 
+\par 
+\par > Are you in any VX group?
+\par 
+\par - Im an honored member  of the NoMercy Virus Team  and i was member  of the
+\par   Narkotic Network  and Virus Trade Center.  An since today (3.1.2000) i am
+\par   honoured member of the LineZer0 Netw0rk.
+\par 
+\par 
+\par > Tell us something about your group?(general info,members,etc)
+\par 
+\par - Well  some ppl  consider NoMercy Virus  Team disbanded  because Foxz have
+\par   left  the scene but  i don't consideer it so  because i think  that maybe
+\par   Foxz can  come back in the scene  and because maybe i can  organize again
+\par   the  team if i have  the resources to do  this and the  opportunities and
+\par   the time to do this !!!
+\par 
+\par 
+\par > What do you think about AV's (and their products)? Which are best/worst?
+\par 
+\par - I use and i like AVP  platinum editon for win9xx/NT and f-prot for dos !!
+\par   there are  other really  good AV software  but i sue them  only sometimes
+\par   when i need some special scan for some interesting virus !!
+\par 
+\par 
+\par > Besides viruses coding, what do you do in real life?
+\par 
+\par - First  of all  i spent time in  collection viruses  when i don't  collect
+\par   viruses i spend all the time i have with my wife to dance, and when i can
+\par   inside  the mountains and  in general in the nature,  as i told before my
+\par   real job is a teacher  and i like this work  even is some times is really
+\par   boring.
+\par 
+\par 
+\par > Do your close friends, parents, girlfriend know you write Virus? 
+\par 
+\par - Nope, no one know my hope  related with viruses  only some friends in the
+\par   scene that know my real name !!!!
+\par 
+\par 
+\par > What music do you like?
+\par 
+\par - Whau !!!! Whau !!! Salsa !!! Merengue !!! Cha Cha !!!! Baciata !!!!
+\par 
+\par 
+\par > Do you have any hobbies beside computer?
+\par 
+\par - Yep sure:  i like  women without  my  wife !!!!  hehehe  i like  to  hunt
+\par   (animals) , to go across the mountains !!!
+\par 
+\par 
+\par > What is your best advice to a newbie in vx scene?
+\par 
+\par -Keep your mind and your eyes opened to everyone and to everything !!!
+\par 
+\par > What advice can you give someone new that wants to start collecting
+\par   viruses?
+\par 
+\par - Stay in coutact with  someone that have a big experience and first of all
+\par   get every virus as  possible !!! maybe are simple  words but i think they
+\par   are essential words !!!!
+\par 
+\par > Greets to other virus people and groups?
+\par 
+\par - I Have a lot , in no specific order !!!
+\par 
+\par   VicodinES
+\par   Foxz 
+\par   Knowdeth
+\par   Seper
+\par   Tally
+\par   Cicatrix
+\par   VirusBuster
+\par   T-2000
+\par }{\f2\fs16\cf16   You -> jackie}{\f2\fs16\cf16 
+\par 
+\par   and everyone i know and im and i was in contact with !!!!
+\par 
+\par > Any comments so far?
+\par 
+\par - I want to thankx u  for this interview  and i want to  give my best  to a
+\par   couple of girl that maybe one day will read this lines !!!
+\par 
+\par   Girls stay cool and remember that viruses are not so funny like a sensual
+\par   Salsa but they give me a lot of fun when i don't dance !!!
+\par 
+\par  Cya to all
+\par 
+\par  If someone want to be in contact with me my e-mail is: slagehammer@usa.net
+\par  or i can be countact at undernet irc at #vir; #vx-vtc; #vxtrader; #vx.
+\par 
+\par PLEASE NOTE ..... THIS CONFESSION WAS MADE UNDER THREATS OF BODILY HARM AND
+\par                                INJURY!
+\par 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=}{\f2\fs16\cf16 
+\par }}

@@ -1,0 +1,281 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f16\fdecor\fcharset0\fprq2{\*\panose 00000000000000000000}Felix Titling{\*\falt Courier New};}{\f17\froman\fcharset238\fprq2 Times New Roman CE;}
+{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}
+{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}
+{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;
+\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright 
+\f16\fs96\cgrid \sbasedon0 \snext0 heading 1;}{\s2\qc\keepn\nowidctlpar\widctlpar\adjustright \impr\f16\fs28\cf16\cgrid \sbasedon0 \snext0 heading 2;}{\*\cs10 \additive Default Paragraph Font;}{\*\cs15 \additive \ul\cf2 \sbasedon10 Hyperlink;}{
+\s16\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext16 Body Text;}{\s17\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext17 Body Text 2;}{\*\cs18 \additive \ul\cf12 \sbasedon10 FollowedHyperlink;}}{\*\listtable
+{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}{\*\listoverridetable
+{\listoverride\listid1382359558\listoverridecount0\ls1}}{\info{\title Read my first and second tutorial cause I am teaching in a series}{\author Preferred Customer}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min45}
+{\revtim\yr2000\mo6\dy28\hr7\min29}{\version3}{\edmins0}{\nofpages5}{\nofwords3430}{\nofchars19555}{\*\company Micron Electronics, Inc.}{\nofcharsws24014}{\vern73}}\margl1417\margr1417\margt1417\margb1134 
+\widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\formshade\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl {\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2
+\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6
+\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang
+{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par 
+\par tHE ULTIMATE ROUTINE - III
+\par 
+\par Hello there fellow crackers ! This is my third tutorial, and I will show you how to crack a program called \endash  FastCD personal edition. ( I only found 2 websites which had this program, but none of them
+ were working. E-mail me if you cant find this program on the web, I will send you the program)
+\par 
+\par }{\b\f2\fs16\ul\cf16 Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab The approach I will be using in my tutorials will be a little different to the other cracking tutorials you might have read, because I will be g
+oing through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will find the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
+ but, what you would be thinking is "How t
+he heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to prevent being cursed. The tutorials are made for newbies, but even intermedia
+t
+e crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating the code in most places, so that you understand the thought process I w
+ent through while cracking this as a beginner (In my first week as a cracker). So, don\rquote t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+\par 
+\par A little something about the program \endash  \rdblquote FastCD perso
+nal edition makes CD-ROM applications faster, more portable, and easier to use. It accomplishes this by turning your CD-ROM data into hard disk data in a FastCD container file, also referred to simply as a FastCD.\'94
+\par 
+\par }{\b\f2\fs16\ul\cf16 Contents :
+\par }{\f2\fs16\cf16 
+\par You will learn to crack a pr
+ogram similar to the previous two, but this one has a popular dynamic link library used (.dll) and I will give you some exposure to how a .dll is used and its functions. The APIs mentioned in earlier tutorials will be more fully explained, and some more k
+ernel32 functions such as the \lquote lstrcmp\rquote  will be discussed, that will enable you to understand other functions you may come across. I\rquote 
+ve included a lot of general information which will help you in cracking other programs. Finally, this tutorial is a conclusion to the \lquote Ultimate Routine\rquote  chapter. The next turorial will not discuss similar types of protection mechanisms. 
+
+\par 
+\par }{\f2\fs16\ul\cf16 The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
+\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
+\par }\pard\plain \s16\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
+\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls1\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls1\adjustright {\f2\fs16\cf16 A f
+ile monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at : }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
+00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
+ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d00000000000000000000}}}{\fldrslt {
+\cs15\f2\fs16\ul\cf16 http://soundream.esoterica.pt/crack_tools.htm}}}{\f2\fs16\ul\cf16 
+\par }{\f2\fs16\cf16 
+\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
+\par 
+\par 
+\par 
+\par First of all, you must have already checked out the \lquote searching\rquote  method we normally use by using W32Dasm, and searching for \lquote You have entered an incorrect code\'85\rquote 
+. Well you have figured out by now that there is no such string reference found in W32Dasm. If you searched for \lquote Thank you\rquote  which might be used in something like \lquote Thank you for registering\rquote 
+, you would have noticed that, that string reference is not found either. So, lets say bye bye to Wdasm. Time for SoftIce, my favourite tool }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+
+\par 
+\par You can go to the registration routine, and just like I had taught in my second tutorial, set a breakpoint on GetDlgItemTextA and GetWindowTextA since any of these two could have been used. Well, if you think it is a 16 bi
+t prog, set a breakpoint (bpx) on GetDlgItemText and GetWindowText as well. (Notice the \lquote A\rquote  at the end missing }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+ ). You will see that this is 32 bit, which is why we used the breakpoints ending in \lquote A\rquote . You can then enter the 
+fake registration code (any code of your choice, but type in something you can recognise, like your telephone number for example), name and company. When you click on \lquote ok\rquote  at the dialog box, SoftIce will break, and you will be in the 
+\lquote GetWindowTextA\rquote  API. (Note : Get an API reference so that you can figure out how exactly all these API\rquote 
+s like GetWindowTextA etc. etc. works. Otherwise you have to keep referring to tutorials like these. But hey, that aint bad either !) Now you know that this \lquote GetWindowTextA\rquote  
+was called because this FastCd program requires my fake registration code to be copied from the dialog box to wherever it has to be copied. After my fake code, it will need to copy my Name, and then again \lquote GetWindowTextA\rquote 
+ will be called to copy my Company name. So you see it\rquote s significance here. \lquote GetDlgItemTextA\rquote  does a similar function, so if you know one, you should know the other theoretically }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL
+ 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 . Now, your fake registration code was copied, then what ? Well, the best thing 
+you can do is to trace your code, to see where it goes, or to see where it gets compared etc. But in this program, that is not required, since it is just too easy }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
+\f14\fs16}}}{\f2\fs16\cf16 . But as you know, the purpose I am writing this tutorial is 
+to show you how a program works and goes about doing stuff, and although it differs from program to program, this lesson will give you a good idea about what to look for.
+\par \tab So now, you\rquote re in GetWindowTextA, and it seems that this API is called only twice, b
+ut there are three fields, namely, Unlock code, Name, and Company. Well, it seems that the second call to GetWindowTextA copies both the name and company. Anyway, that is not important, as long as we know that the first call copies the Unlock code we are 
+interested in. So when softice breaks for the first time, you just need to exit from that break, by pressing \lquote x\rquote 
+ and when you reach the second time softice breaks at the second call to GetWindowTextA, since that is what you set the breakpoint to, you can trace the code from there. Press F11 when you\rquote 
+re in GetWindowTextA for the second time, and then press F10 to trace. Let me just enlighten you on something, which you should already be knowing. Before the call to GetWindowTextA, there were some values that w
+ere pushed on to the stack. These value determine the buffer to place the copied code, handle, etc. which you can figure out using your API guide. You can see this code in this particular program : (These are obtained using softice, but you\rquote 
+ll see the same thing in SoftIce also }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ) Note : Whenever I say \rdblquote change \lquote jn\rquote  to \lquote jne\rquote \'94
+ for example, you should do it using the \lquote A\rquote  command, (\lquote A address\rquote  then change the contents of that address. All explained in the previous tutorials). For permanent change, use a hex editor.
+\par 
+\par * Reference To: USER32.GetDlgItem, Ord:00Ebh  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  This is called, but GetWindowTextA does the same trick. 
+\par                                   |
+\par :100020FD 8B2DAC130110           mov ebp, dword ptr [100113AC]
+\par :10002103 FFD5           \tab          call ebp
+\par :10002105 50                     \tab          push eax
+\par :10002106 8BF8                              mov edi, eax
+\par 
+\par * Reference To: USER32.GetWindowTextLengthA, Ord:0136h
+\par                                   |
+\par :10002108 FF1598130110               Call dword ptr [10011398]
+\par :1000210E 85C0                               test eax, eax
+\par :10002110 0F848C010000               je 100022A2
+\par :10002116 8D442410                       lea eax, dword ptr [esp+10]
+\par :1000211A 6A14                              push 00000014
+\par :1000211C 50                                   push eax
+\par 
+\par * Reference To: USER32.GetWindowTextA, Ord:0135h
+\par                                   |
+\par :1000211D 8B1DA8130110            mov ebx, dword ptr [100113A8]
+\par :10002123 57                                    push edi
+\par :10002124 FFD3                              call ebx
+\par 
+\par And what does my API guide tell me ?
+\par 
+\par int GetWindowText( 
+\par HWND hWnd, // handle of window or control with text 
+\par LPTSTR lpString, // address of buffer for text 
+\par int nMaxCount // maximum number of characters to copy);  Although GetWindowText is shown above, it is similar to GetWindowTextA.
+\par 
+\par Note : When using assembly, nMaxCount would be used first, LPTSTR would come next, and last would be the handle of the window.
+\par 
+\par Now, let\rquote s look back at the code:
+\par 
+\par :10002116 8D442410                       lea eax, dword ptr [esp+10] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+ loads the effective address to eax. That means, the buffer is located at esp+10. So if you type esp+10, you should be able to see your fake unlock code !!
+\par :1000211A 6A14                              push 00000014 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+ Max number of characters to be copied. Remember these are hexadecimal values, so converted to decimal would be 20 characters. (Notice this being pushed on to stack first as stated in the above \lquote Note\rquote ).
+\par :1000211C 50                                   push eax }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  eax was loaded with the buffer above.
+\par 
+\par * Reference To: USER32.GetWindowTextA, Ord:0135h
+\par                                   |
+\par :1000211D 8B1DA8130110            mov ebx, dword ptr [100113A8] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ebx now contains the \lquote GetWindowTextA\rquote 
+ API that will be called two lines below }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par :10002123 57                                    push edi }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  The handle is contained here (In the form of a number ofcourse !)
+\par :10002124 FFD3                              call ebx }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  \lquote GetWindowText\rquote  is called now !
+\par 
+\par On return from here, esp+10 (as mentioned above, is the buffer) will contain the value you entered as your registration/unlock code. Well, that is how it works in the world of  ASM }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings"
+ \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 . Note : \lquote GetDlgItemTextA/GetDlgItemText\rquote  is very similar. You should understand it easily.
+\par 
+\par Now, what happens to this code ? First, you have to return to the normal code by pressing F11 once when you\rquote re in GetWindowTextA for the second time. Then you will return to 
+the actual code the program is using, since GetWindoTextA is just an Application Interface (API) that the program is using. F11 will take you back to the actual code of the program/dll which the program could be using. More on this .dll stuff later }{
+\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par 
+\par This is the code you come back to on your F11
+\par 
+\par :10002162                 LEA EAX, DWORD PTR [ESP+24] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  your fake code is stored here !
+\par :10002166                 LEA ECX, DWORD PTR [ESP+10] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  your name & company is stored here !
+\par :1000216A                PUSH EAX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Save your fake code for later use
+\par :1000216B                PUSH ECX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Save your name & company for later use }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f 
+"Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par :1000216C \tab          CALL 10001320 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  This is so obvious (although not in some other 
+programs mind you !) This is the checking routine, where it is tested to see if the code entered is correct or not. We can see a comparison two lines below. If you don\rquote t know how I figured this out, lets get into the call, and I\rquote 
+ll show you how }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par :10002171                ADD ESP, 00000008
+\par :10002174                TEST EAX, EAX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+ Test made to see if eax=00000000. If yes, the code we entered is wrong, and if eax=00000001, then the code is correct. So all you have to do is to change the code below, to fool the program.
+\par :10002176                JE 1000223D
+\par :1000217C                PUSH 00000001
+\par :1000217E                CALL 10001410
+\par :10002183                ADD ESP, 00000004
+\par 
+\par Now we\rquote re inside the call at address \lquote 1000216C\rquote  :
+\par 
+\par :10001320                 SUB ESP, 00000014
+\par :10001323                 LEA EAX, DWORD PTR [ESP]
+\par :10001327                 PUSH EAX
+\par :10001328                 CALL 10001A70
+\par :1000132D                LEA EAX, DWORD PTR [ESP+04] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  What do you think this is ? Eax will now contain the actual unlock code !
+\par :10001331                 MOV ECX, DWORD PTR [ESP+1C] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Ecx will contain our fake code ! How sweeeet !
+\par :10001335                 ADD ESP, 00000004
+\par :10001338                 PUSH EAX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Correct code pushed on to stack to be used in \lquote lstrcmp\rquote , i.e. the comparison !
+\par :10001339                 PUSH ECX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Our fake code is stored here for the comparison below !
+\par :1000133A                CALL [KERNEL32!LSTRCMP] }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+ This is used for comparison of two lines of code. In this case, our registration code and the actual code }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par :10001340                 CMP EAX, 00000000 }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  This is required when this call is made from the address \lquote 1000216C\rquote 
+, where a test could be made to see if the result is a \lquote 00000000\rquote , where there is no match between our code and the actual code }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 76 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
+\f2\fs16\cf16\lang1024  ( a result of \lquote 00000001\rquote  means there is a match, so there\rquote s your hint, which you should know by now }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{
+\f2\fs16\cf16\lang1024  )}{\f2\fs16\cf16 
+\par :10001343                   SBB EAX, EAX
+\par :10001345                   ADD ESP, 00000014
+\par :10001348                   NEG EAX
+\par :1000134A                  RET
+\par 
+\par So, when the program returns from this call, a  test is made as you can see in the code discussed earlier, and if the test gives a positive result, t
+he code entered by us is correct, and a negative result would mean the code is invalid. So, if you make the code after the test from \lquote JE/JZ (same thing)\rquote  to \lquote JNE/JNZ (same thing again }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL
+ 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ). But as you might have guessed, is th
+is the same code that is called at the beginning of the program to see if the proper registration code is stored in the registry or a file which the program uses for storage ? Nope. How do I know ? That\rquote 
+s what I will tell you next. So we have to go deeper into the code, as I have mentioned quite well in the first two tutorials, so I wont mention that much in detail below.
+\par  
+\par Set a breakpoint (bpx 10002174) at the address you want softice to break at. If the program passes along this address at startup, which is where the code is tested to see if it is correct, SoftIce will break. Well, that\rquote s what I did, and Sice didn
+\rquote t break. So, if we go to that call, which is at address \lquote 1000216C\rquote , which is as you know, the actual comparison routine, we shouldn\rquote t be surprised if the code in that call (Most importantly that \lquote lstrcmp\rquote 
+ function) is what is called at startup to check if the proper registration code is present in the file where the reg. code you enter is stored. Well, if you set a breakpoint at 
+\par :1000133A                CALL [KERNEL32!LSTRCMP] (bpx 1000133A), Sice will break at startup. Then trace the code, and when it returns from this call, it will compare eax to 00000001 after a test, and jump if not equal (JNE/JNZ). Change that into it
+\rquote s opposite form (JE/JZ) and you\rquote ve got yourself a crack ! (Why ? Because at startup, this is checked, and you don\rquote 
+t even have to bother changing the JZ you get after entering your fake code, name and company, since that part of the program will never be reached, because, if the startup goes well, no registration is required!!)
+\par 
+\par Another simple way to crack it is, if you observe the code above, where \lquote eax\rquote  and \lquote ecx\rquote  is pushed onto stack, all we have to do is to put the actual code onto stack instead of our fake code. So all you have to do is to change :
+
+\par 
+\par :10001338                 PUSH EAX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Typing \lquote D eax\rquote 
+ will show you a memory dump of the actual code calculated by the tlock.dll (see below)
+\par :10001339                 PUSH ECX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Typing \lquote D eax\rquote 
+ will show you a memory dump of the fake unlock code and name we had entered. Only the code is used in the comparison obviously }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par :1000133A                CALL [KERNEL32!LSTRCMP]
+\par 
+\par }{\b\f2\fs16\ul\cf16 Change to :
+\par }{\f2\fs16\cf16 
+\par :10001338                      PUSH EAX
+\par :10001339                 PUSH EAX }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Ecx made into an \lquote eax\rquote 
+ so that the actual code is pushed onto the stack, and compared to the actual code itself pushed in the previous line, so that we\rquote ll always get the \rdblquote Thank you\'94 message !
+\par :1000133A                CALL [KERNEL32!LSTRCMP]
+\par 
+\par \tab Well, now we come to the interesting part. All this time you were working with the program, you were looking at memory locations like \lquote 1000133A\rquote . Have you seen these anywhere before ? Nope. All the other addresses you\rquote 
+ve seen begin with a \lquote 4\rquote . So this cant be the actual code can it ? What you have been working with all this time was a .dll (which is mentioned in my first tutorial by the way), and this is what act
+ually does the comparison and stuff. You don\rquote t have to worry about this .dll being used by some other program, because for one thing, other programs don\rquote 
+t use the exact code required by this program, and besides, I checked out the .dll and saw that only this program uses it. If you have other games/utilities which require \lquote Unlock code, Name and company\rquote 
+ that program will be using this same .dll file. This .dll is called the \lquote Timelock\rquote  dll. It is quite popular, and }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://www.faizal.com/singapura-mirrors/fravia/timelock.htm }{\f2\cf16 
+{\*\datafield 
+00d0c9ea79f9bace118c8200aa004ba90b02000000170000003c00000068007400740070003a002f002f007700770077002e006600610069007a0061006c002e0063006f006d002f00730069006e006700610070007500720061002d006d006900720072006f00720073002f006600720061007600690061002f0074006900
+6d0065006c006f0063006b002e00680074006d000000e0c9ea79f9bace118c8200aa004ba90b7800000068007400740070003a002f002f007700770077002e006600610069007a0061006c002e0063006f006d002f00730069006e006700610070007500720061002d006d006900720072006f00720073002f006600720061
+007600690061002f00740069006d0065006c006f0063006b002e00680074006d000000000000}}}{\fldrslt {\cs15\f2\fs16\ul\cf16 http://www.faizal.com/singapura-mirrors/fravia/timelock.htm}}}{\f2\fs16\cf16 
+ will give you enough information for you to get a PHd on this .dll alone ! So by altering this .dll, you are cracking all the programs which use this .dll on your pc
+ ! One crack does it all ! But how do you know the name of the .dll being used by the prog while you\rquote 
+re tracing the code using softice ? To find out the name, all you have to do is to look at the bottom of your screen when you are observing the code during your trace in softice. You will see a name called \lquote Tlock32.dll\rquote 
+ which is the name of the .dll the program is using. So what you are about to alter is the .dll, and not the actual program, and the advantage is that by altering the .dll, you can actually pu
+blish your crack on the web, in the form of a .dll, instead of going through all the trouble of making a keygen for it, but then again, that is better experience }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
+\f14\fs16}}}{\f2\fs16\cf16 . Now, go to your favourite hex editor, and just search for the hex values, as stated in my previous tutorials. When you see the hex value of \lquote 84\rquote  for a conditional jump, to make it the opposite, make it a \lquote 
+85\rquote  for example, and vice versa. Now when you use the program, you don\rquote t get a registration screen, or any nagging about registering. You will use a registered program.
+\par \tab 
+\par \tab Now to the interesting part of it. I will tell you a little bit about how this program actaully works, and how our fake code is used in many other areas of the program to see, for example, if the
+ code we entered is the code required to renew the 90 day trial period. (Yes there is something like that too). 
+\par 
+\par After you enter the code,name and company, and set a bpx on \lquote GetWindowTextA\rquote , and do the same thing you did before, you will get to the test eax, eax and the \lquote jz\rquote 
+ (assuming you hadnt changed any of this. I.e. it should be as it was originally) When you get to \lquote jz\rquote  and make the jump, there will be another test a few lines later and a \lquote jz\rquote 
+ again. That test was to see if your fake code entered was the code required for your trial period to be renewed, since there is that option in this prog. By making this \lquote jz\rquote  to \lquote jnz\rquote , and type \lquote x\rquote 
+ to exit SoftIce a few times (it will keep popping up because of the breakpoints you set), you will get the message \lquote Your trial period has been renewed\rquote 
+. Just for your information, this also happens by using that same tlock.dll used earlier, so you can even alter this .dll to renew the trial period, if you don\rquote t feel like people should have the cracks for it. Well, just an idea }{
+\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 . 
+\par 
+\par Another thing is that, if you keep on pressing \lquote d eax\rquote  or whichever register you are interested in, you will sometimes come across places where you
+r registration number appears with something that seems to be another registration number ! Now that is most probably the registration number you are interested in, but, if you write that down and try to use it when you launch the program again, you will 
+see that it does not work ! Well, this is a characteristic of the .dll being used. The Tlock32.dll calculates a new registration code everytime the program is launched, so using the unlock code you may see by a \lquote D eax\rquote 
+ is not the same code the program will require the next time you launch it. This is why we changed \lquote push ecx\rquote  to \lquote push eax\rquote  as mentioned earlier.
+\par 
+\par Now I will be talking about using two nice small programs called regmon and filemon. Regmon is mostly for monitoring the activities going on in the 
+registry at any time during program execution, or during program startup. All you have to do is to start regmon.exe (you can get these files from the net, the URL is mentioned at the start of this tutorial), and mess around with it first to understand how
+ 
+it works. Then you can open up regmon.exe and put it to a side of your screen, and then double click on Fastcdpe.exe. You will see ALL the registry entries/alterings/deletions etc. from the registry and you can see where the registration code is stored et
+c. When you see the process as \lquote explorer\rquote , it means the registry is altered by windows explorer, and when you see FastCdpe under the \lquote process\rquote 
+ section, you can be sure that you are looking at the right thing, since whatever the program we are cracking alter
+s can be seen here. But in this program, the registration code/unlock code you entered is stored in a file, so, you cannot detect it using regmon.exe. For monitoring files, you have to use filemon.exe (duh!) and it looks and works exactly like regmon, so 
+you have nothing to more to learn. Run filemon, and look for all the entries under process with \lquote FastCdpe\rquote 
+ as the process name, and on the right hand side, you will see a file called 71380.tdk being opened towards the end (win.ini is opened along with other files, which are typical for any program. Don\rquote t worry, you can only learn through experience }{
+\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  ) If you check out this 71380.tdk file, you will see the fake registration code you entered if you hadnt cracked the program alre
+ady, except for the crack which said \lquote Thank you for registering\rquote 
+ which was your first goal in cracking this before you got to the actual routine which was called at startup. This was just to show you how the filemon and regmon can be used, so that you can use it in other programs.
+\par 
+\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \f16\fs96\cgrid {\f2\fs16\ul\cf16 ACKNOWLEDGEMENTS
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par }\pard\plain \s17\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 
+Thanks go out to Sandman for his tutorials, from which I learnt my first few lessons. Thanks Qapla, and others for their tutorials published on the net. Thanks also go out to Haez, Muttkid, and TheCleriC on Unde
+rnet Mirc, for having a look at the tutorial, and for giving their opinion on it ;) 
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \impr\f16\fs28\cf16\cgrid {\impr0\f2\fs16\ul COPYRIGHT NOTICE : 
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
+\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote s me 
+!) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+\par 
+\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \impr\f16\fs28\cf16\cgrid {\impr0\f2\fs16\ul AND AGAIN, WHAT ARE WE DOING ???!!
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and restricting the development of better softw
+are. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The software I have cracked, are cracked for th
+e
+ purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet. This tutorial is only for people to underst
+and how to crack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
+\par 
+\par }{\b\f2\fs16\ul\cf16 
+\par 
+\par CONTACT ME :
+\par 
+\par }{\f2\fs16\cf16 I can be contacted at }{\cs15\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
+\par Or you may see me on MIRC in the #Cracking , #Comput
+ers or #Virus channel on Undernet. I would like to hear about further cracks to this program or any others, and also comments on this tutorial, being bad or good ! And weather you would like further tutorials like this, which includes the \lquote thought
+\rquote  processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+\par 
+\par - SopheCumen
+\par 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par }}

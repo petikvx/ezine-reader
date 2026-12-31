@@ -1,0 +1,627 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset0 Times New Roman;}}
+{\colortbl ;\red192\green192\blue192;}
+\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+USEFUL TOOLS\par
+-=-=-=-=-=-=-\par
+\par
+\par
+\par
+in order to do a crack you will need some basic tools.  you will need a de-\par
+bugger or disassembler  to view  the code of  a program  and a heXeditor to\par
+edit the code.  there  are also a lot of  other programs that you will need\par
+some day, some  time but not now :) you should be able to find the stuff in\par
+the net, but have a look at these urls:\par
+\par
+http://www.suddendischarge.com\par
+http://www.crackstore.com\par
+http://www.linezer0.org (yeah, thats us :)\par
+\par
+\par
+HIEW\par
+-=-=-\par
+\par
+hiew is  a heXeditor  that allows  to view a file in TEXT-, HEX- or DECODE-\par
+MODE. the decode  mode is very useful  because it shows the file's asm code\par
+and  so it is easier to  edit it  than in  a common heXeditor  that  is not\par
+capable of this function.\par
+\par
+the use of hiew in a few words:\par
+F4  (or ENTER) changes  the MODES. so, what do you now see, when you are in \par
+DECODE - MODE? there are 3 columns. the first column shows the adress where\par
+you currently are. the  2nd column shows the  commands in heXadecimal as in\par
+a common heXeditor and finally the 3rd column  shows the commands in assem-\par
+bly. hitting F3  you can edit the  code in  heXadecimal. if you also hit F2\par
+you can edit  the assembly  code of the program. after editing the code you\par
+hit F9 to apply for  the changes.  ESC quits hiew. sounds easy, doesn't it?\par
+\par
+\par
+w32dasm\par
+-=-=-=-\par
+\par
+now this is a disassembler (with debugger mode). you can use a disassembler\par
+to  view the code  of a program in assembly. in w32dasm you can view al the\par
+string references of the  disassembled  program, eg. the text of a message-\par
+box or whatever. doubleclicking  on that  text, w32dasm brings you right to\par
+the  position where  the messagebox is  called (in most of the cases ;) and\par
+you can have a look at the code around the box. w32dasm also has a debugger\par
+mode that allows you to step through the code and have a look at the regis-\par
+ters and flags (don't be afraid, i will tell you what this is later) a.s.o.\par
+\par
+there really a lot of functions, but it is easy to handle and you will find\par
+out yourself how to use it. however here is a little introduction to it:\par
+\par
+loading a prog to  disassemble -  it's easy, just hit the 1st button in the\par
+buttonbar, or click on the menu item 'disassembler- open file to disassem-\par
+ble. saving the file is nearly the same, just hit the 2nd button :).\par
+\par
+after you disassembled your first program you will see really strange sym-\par
+ bols on your monitor. don't be afraid its not assembly, you don't have to\par
+ learn  this. its only that you have to choose another FONT ;). do this by\par
+ clicking on the menu 'disassembler' - 'select font'. and after that click\par
+ 'save default font'.\par
+\par
+in the tutorial i might  sometimes  say,  'have a  look  in the string/refs\par
+ and go to  the place in the  code'.  that means,  you should  click on the\par
+ 2nd button from the right, or in the menu on 'REFS' - 'STRING DATA REFERE-\par
+ NZES'. then you  get a  dialogue that contains a list of the strings, used\par
+ in a  program  (arr,  sometimes  it doesn't show all of them). then you go\par
+ and doubleclick the string. you  should be warped to the place in the code\par
+ where this string is used = where  it is brougt to you = where eg. the msg\par
+ box (=messagebox) is shown. wow.. wild sentence ;)\par
+\par
+if you want  to step  through the  code you should use the DEBUGGER MODE of\par
+ w32dasm. using it, you can first  set a  breakpoint (= a place in the code\par
+ where the prog is automatically stopped) and let the program run. then yo-\par
+ u can access the programm at exactly  this position and have a look at the\par
+ code or the registers  and find  out whats going  on at that place. to use\par
+ the debugger mode you should first save the  file  as a project. then open\par
+ it again with  [menu: 'project' - 'open  project file']. you can start the\par
+ prog then with CTRL+L. then you can do some things:\par
+\par
+eg. set a breakpoint. its use is to show the program, that you want to stop\par
+ it when  it reaches that point.  hit F2 to set a breakpoint (BP) or hit F2\par
+ on the same position again to delete the BP.\par
+\par
+the bigger one of the 2 windows that popped up shows the registers and that\par
+ stuff. you will learn more about it later, dont panic :). clicking on ,mo-\par
+ dify data, you can change the contents of the registers or change the sta-\par
+ te of the flags etc.\par
+\par
+in the 2nd window that popped up, you can again see the asm-code of the pr-\par
+ ogram  and where  you currently  are. above the code you can see, in which\par
+ module the code is. if  there is  eg. crackme.exe you are in a code of the\par
+ program 'crackme'. but if there is something like 'crackme.dll' you are in\par
+ the .dll, that means, if you want to patch on that position you have to do\par
+ this  in  the  .dll  and not in  the .exe ... but thats  clear i think :).\par
+ hitting  the buttons ( or the shortcuts on them ) you navigate through the\par
+ code.\par
+\par
+ F9 lets the program run (till it reaches a breakpoint etc.)\par
+ F7 lets you step through the prog\par
+ F8 is nearly the same as F7, but it doesn't step into calls (you will\par
+    found out, what this is later :)\par
+    and CTRL+T terminates the prog.\par
+\par
+the next necessary  part for  a newbie  is the status line on the bottom of \par
+ the window. there you see the current  line of the code where you are, the\par
+ page  on that  you are, the adress and the more interesting offset adress.\par
+ lets say @Offset 0000031A4h. when you want to patch soemthing on that adr-\par
+ ess (using hiew) you will jump in hiew  on the adress (F5) 31A4. you don't\par
+ need the 0s and the h. the h only stands for heXadecimal.\par
+\par
+so, thats it  with w32dasm for now. i am sure you will learn the rest your-\par
+self or from other tutorials :).\par
+\par
+\par
+introduction to Softice:\par
+-=-=-=-=-=-=-=-=-=-=-=-=-=\par
+\par
+hi all\par
+\par
+this time i have  a tutorial  about softice.. i will explain  some commands \par
+and how to configure softice in the winice.dat          \par
+\par
+okay lets start: \par
+\par
+\tab 1.how to make a bootmenu for softice\par
+\tab 2.explain the winice.dat and how 2 edit it\par
+\tab 3.explain some commands\par
+\par
+\par
+1.      how to make a bootmenu for softice\par
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\par
+\par
+ok.. at first  we want to make a boot menu  for softice. with  the bootmenu\par
+we can choose if windows is loaded with or without softice!\par
+\par
+lets open the config.sys. edit it to this:\par
+\par
+--------CONFIG.SYS starts--------------------------------------------------\par
+\par
+[menu]\par
+menuitem SICE, Load Softice!\par
+Menuitem O_SICE, Start windows without Softice!\par
+Menudefault O_SICE,10\par
+[SICE]\par
+[O_SICE]\par
+[common]\par
+\par
+from here on your normal code from the config.sys goes on!\par
+\par
+--------CONFIG.SYS ends----------------------------------------------------\par
+\par
+now open the autoexec.bat\par
+\par
+--------AUTOEXEC.BAT starts------------------------------------------------\par
+\par
+heres the normal code from my autoexec.bat\par
+\par
+Goto %config%\par
+:SICE\par
+c:\\progra~1\\softice\\winice.exe\par
+goto common\par
+:O_SICE\par
+goto common\par
+:common\par
+\par
+--------AUTOEXEC.BAT ends--------------------------------------------------\par
+\par
+hey, thats all for the boot menu.. restart ur computer and it will work! ;)\par
+\par
+\par
+2.      explain the winice.dat and how 2 edit it\par
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\par
+\par
+the winice.dat is in ur softice directory.. make a copy from it.. (if some-\par
+thing doesnt work, we have its copy)  so make a copy and rename it to\par
+winice_bkp.dat.\par
+\par
+ok. open the winice.dat. now this should stand here if  you never have mod-\par
+ified it: (first i will explain the commands, but i  dont know all, sorry!)\par
+\par
+----------------------------START of WINICE.DAT----------------------------\par
+\par
+PENTIUM=ON                      ;this is off if an another prozessor  works\par
+\tab\tab\tab\tab ;in your computer as a pentium. so at an \par
+\tab\tab\tab\tab ;AMD prozessor it should be ON\par
+NMI=ON                          ;?, Non Mask Interrupt\par
+ECHOKEYS=OFF                    ;if the last command u typed in can be\par
+\tab\tab\tab\tab ;repeated!\par
+NOLEDS=OFF                      ;ON=switches NUM-LOCK & CAPSLOCK on\par
+NOPAGE=OFF                      ;?\par
+SIWVIDRANGE=ON                  ;?\par
+THREADP=ON                      ;?=Thread-Specific-Stepping\par
+LOWERCASE=OFF                   ;Assembler code in high or lower case\par
+WDMEXPORTS=OFF                  ;?\par
+MONITOR=0                       ;?\par
+\par
+PHYSMB=32                       ;how many RAM do u have\par
+SYM=1024                        ;how many memory you can use for symbol\par
+\tab\tab\tab\tab ;memory (1024 KB)\par
+HST=256                         ;how many memory you can use for history\par
+\tab\tab\tab\tab ;(command history) [256 KB]\par
+TRA=8                           ;how many memory u can use for tracing!\par
+MACROS=32                       ;Max number of macros\par
+DRAWSIZE=2048                   ;2058 KB for Videomemory\par
+INIT="X;"                       ;this line will be run at the start!\par
+\tab\tab\tab\tab ;you can do ur commands here.. eXample:\par
+\tab\tab\tab\tab ;INIT="LINES=25;X;" =\par
+\tab\tab\tab\tab ;this will set softice on 25 Line\par
+\tab\tab\tab\tab ;X = exit softice\par
+\tab\tab\tab\tab ;and the semikolon <;> is ENTER \par
+\par
+;---------------------from here theres the keyboard layout-----------------\par
+\par
+;here are the F1-F12 keyboard layouts\par
+\par
+F1="h;"                         ;F1 = Help\par
+F2="^wr;"                       ;F2 = show or hide Register Window\par
+F3="^src;"                      ;F3 = show Code window..\par
+\tab\tab\tab\tab ;(Toggle between source & mixed code)\par
+F4="^rs;"                       ;F4 = Restore Programm Screen\par
+\tab\tab\tab\tab ;Update the Programm Screen\par
+F5="^x;"                        ;F5 = exit softice\par
+F6="^ec;"                       ;F6 = show or hide code window\par
+F7="^here;"                     ;F7 = Here = Goto cursor line\par
+F8="^t;"                        ;F8 = trace every call \par
+F9="^bpx;"                      ;F9 = Breakpoint [address]\par
+F10="^p;"                       ;F10 = normal tracing\par
+F11="^G @SS:ESP;"               ;F11 = backtrace mode.. \par
+\tab\tab\tab\tab ;step out off the calls\par
+F12="^p ret;"                   ;one call back\par
+\par
+;here the SHIFT + F1-F12 keyboard layouts\par
+\par
+SF3="^format;"                  ;Shift + F3 = change the format of \par
+\tab\tab\tab\tab ;DATA Window\par
+\par
+;here are the CTRL + F1-F12 keyboard layouts\par
+\par
+CF8="^XT;"                              ;CTRL+F8 = deactivate\par
+\tab\tab\tab\tab\tab ;trace simulation mode\par
+CF9="TRACE OFF;"                        ;CTRL+F9 = ??\par
+CF10="^XP;"                             ;CTRL+F10 = activate \par
+\tab\tab\tab\tab\tab ;trace simulation mode\par
+CF11="SHOW B;"                          ;CTRL+F11 = show backtrace buffer\par
+CF12="TRACE B;"                         ;CTRL+F12 = trace backtrace buffer\par
+\par
+;here are the ALT + F1-F12 keyboard layouts\par
+\par
+AF1="^wr;"                              ;show/hide register window\par
+AF2="^wd;"                              ;show/hide Data window\par
+AF3="^wc;"                              ;show/hide Code Window\par
+AF4="^ww;"                              ;show/hide Watch window\par
+AF5="CLS;"                              ;clear softice code window\par
+AF8="^XT R;"                            ;?\par
+AF11="^dd dataaddr->0;"                 ;?\par
+AF12="^dd dataaddr->4;"                 ;?\par
+\par
+;CTRL keyboard layout\par
+\par
+CF1="altscr off; lines 60; wc 32; wd 8;"        ;CTRL+F1 =run this commands\par
+\tab\tab\tab\tab\tab\tab ;alternate display = off\par
+\tab\tab\tab\tab\tab\tab ;set lines from softice to \par
+\tab\tab\tab\tab\tab\tab ;60;code window to 32 lines\par
+\tab\tab\tab\tab\tab\tab ;data window to 8 lines\par
+CF2="^wr;^wd;^wc;"                              ;CTRL+F2 = show register \par
+\tab\tab\tab\tab\tab\tab ;window-show data window\par
+\tab\tab\tab\tab\tab\tab ;show code window\par
+\par
+;------------now are the symbols that will be loadet at softice start------\par
+;------------ATTENTION: change it to ur windows directory------------------\par
+;------------delete the semikolons you want to start at sice start!--------\par
+;------------i will mark the good ones with ~~~ ---------------------------\par
+\par
+; WINICE.DAT\par
+; (SIW95\\WINICE.DAT)\par
+; for use with SoftICE Version 3.2 (Windows 95)\par
+; 14 July 1997\par
+\par
+; *************************************************************************\par
+; If your have MORE than 32MB of physical memory installed, change\par
+; the PHYSMB line to the correct # of Megabytes.\par
+; If you have LESS than 32MB you can save a bit of memory by \par
+; specifying the correct # of Megabytes\par
+; Example: PHYSMB=32\par
+; *************************************************************************\par
+; ***** Examples of sym files that can be included if you have the SDK ****\par
+;       Change the path to the appropriate drive and directory\par
+\par
+;LOAD=c:\\win95\\system\\user.exe\par
+;LOAD=c:\\win95\\system\\gdi.exe\par
+;LOAD=c:\\win95\\system\\krnl386.exe\par
+;LOAD=c:\\win95\\system\\mmsystem.dll\par
+;LOAD=c:\\win95\\system\\win386.exe\par
+\par
+; ***** Examples of export symbols that can be included *****\par
+;       Change the path to the appropriate drive and directory\par
+\par
+;EXP=c:\\win95\\system\\vga.drv\par
+;EXP=c:\\win95\\system\\vga.3gr\par
+;EXP=c:\\win95\\system\\sound.drv\par
+;EXP=c:\\win95\\system\\mouse.drv\par
+;EXP=c:\\win95\\system\\netware.drv\par
+;EXP=c:\\win95\\system\\system.drv\par
+;EXP=c:\\win95\\system\\keyboard.drv\par
+;EXP=c:\\win95\\system\\toolhelp.dll\par
+;EXP=c:\\win95\\system\\shell.dll\par
+;EXP=c:\\win95\\system\\commdlg.dll\par
+;EXP=c:\\win95\\system\\olesvr.dll\par
+;EXP=c:\\win95\\system\\olecli.dll\par
+;EXP=c:\\win95\\system\\mmsystem.dll\par
+;EXP=c:\\win95\\system\\winoldap.mod\par
+;EXP=c:\\win95\\progman.exe \par
+;EXP=c:\\win95\\drwatson.exe \par
+\par
+; ***** Examples of export symbols that can be included for Windows 95 ****\par
+;       Change the path to the appropriate drive and directory\par
+\par
+;EXP=c:\\win95\\system\\kernel32.dll       ~~~\par
+;EXP=c:\\win95\\system\\user32.dll         ~~~     \par
+;EXP=c:\\win95\\system\\gdi32.dll          ~~~\par
+;EXP=c:\\win95\\system\\comdlg32.dll\par
+;EXP=c:\\win95\\system\\shell32.dll\par
+;EXP=c:\\win95\\system\\advapi32.dll\par
+;EXP=c:\\win95\\system\\shell232.dll\par
+;EXP=c:\\win95\\system\\comctl32.dll\par
+;EXP=c:\\win95\\system\\crtdll.dll\par
+;EXP=c:\\win95\\system\\version.dll\par
+;EXP=c:\\win95\\system\\netlib32.dll\par
+;EXP=c:\\win95\\system\\msshrui.dll\par
+;EXP=c:\\win95\\system\\msnet32.dll\par
+;EXP=c:\\win95\\system\\mspwl32.dll\par
+;EXP=c:\\win95\\system\\mpr.dll\par
+\par
+----------------------------END of WINICE.DAT------------------------------\par
+\par
+i hope u understand everything! now, i show you the  parts that i have modi\par
+fied at my winice.dat to make cracking  easier. and don't  forget to remove\par
+the ; in front of the EXPs and LOADs.\par
+\par
+at first we want to edit the init lines to activate the different registers\par
+so  this  commands   that are  standing  at the init  line will be executed \par
+when softice is started!\par
+\par
+;       the semikolon means ENTER\par
+^       this means.. run the command but dont show it!\par
+\par
+thats before we edit:\par
+\par
+INIT="X;"       ;X ends softice the semikolon means enter. so it do nothing\par
+\par
+thats after editing:\par
+\par
+INIT="LINES 25;"                ;LINES 25 means, show softice with 25 lines\par
+INIT="CODE ON;FAULTS OFF;"      ;CODE ON means, also  show the asm c ode in\par
+\tab\tab\tab\tab ;HEX.. Faults of means, softice  dont break\par
+\tab\tab\tab\tab ;on windows errors!\par
+INIT="WL;WR;WW 2;WD 4;WC 8;"    ;WL - switches toggle window off\par
+\tab\tab\tab\tab ;WR - show register window \par
+\tab\tab\tab\tab ;WW 2-show watch window to 2 lines \par
+\tab\tab\tab\tab ;WD 4-show data window to 4 lines\par
+\tab\tab\tab\tab ;WC 8-show code window to 8 lines\par
+INIT="WATCH EAX;WATCH EBX;X;"   ;WATCH EAX-watch eax register \par
+\tab\tab\tab\tab ;WATCH EBX-watch ebx register\par
+\tab\tab\tab\tab ;X - exit softice (X is very important-\par
+\tab\tab\tab\tab ;if this is not here you had to exit\par
+\tab\tab\tab\tab ;softice manually\par
+\par
+lets edit some  HOTKEYS  to get easier  to Visual Basic  Cracking.. at  the\par
+string search!\par
+\par
+before:\par
+\par
+AF3="^wc;"\par
+AF4="^ww;"\par
+AF5="CLS;"\par
+\par
+this  keys are unuseful..  we also can do this  without these  hotkey.. and\par
+these will also done by the init lines!\par
+\par
+after editing:\par
+\par
+AF3="^s 0 l fffffffff 8B,CA,F3,A6,74,01,9F,92,8D,5E,08,0E,06;"\par
+AF4="^s 0 l fffffffff 56,57,8B,7C,24,10,8B,74,24,0C,8B,4C,24,14,33,C0,F3,66,A7;"\par
+AF5="^s 0 l fffffffff FF,75,E0,E8,85,EF,FF,FF,DC,1D,28,10,40,00,DF,E0,9E,75,03;"\par
+\par
+so we only have to hit ALT F3 to search for VB 3 Strings. \par
+\par
+but also add this lines to winice.dat: (change this line to ur win-dir)\par
+\par
+EXP=c:\\win95\\system\\msvbvm50.dll\par
+EXP=c:\\win95\\system\\msvbvm60.dll\par
+\par
+now u only have to reboot and the new winice.dat will run! ;))\par
+\par
+\par
+3. explain some commands\par
+-=-=-=-=-=-=-=-=-=-=-=-=\par
+\par
+at first i will explain the different breakpoints:\par
+\par
+Bpx [adress] / [api function]   ;breakpoint on  execution.. this one breaks\par
+\tab\tab\tab\tab ;everytime when  the cpu reaches  this code\par
+\tab\tab\tab\tab ;part (address or api function)\par
+\par
+Bpm [adress] / [api function]   ;breakpoint  on  memory access... this  one\par
+\tab\tab\tab\tab ;breaks  when theres  access on the  memory\par
+\par
+Bpint [int-number]              ;Breakpoint on Interrupt.. this one  breaks\par
+\tab\tab\tab\tab ;if an  interrupt is called (good  for dos)\par
+\par
+Bmsg [window handle]            ;Break on Windows Message\par
+\par
+BL                              ;Breakpoint List\par
+\par
+BC 1                            ;delete breakpoint 1 that stands in the \par
+\tab\tab\tab\tab ;list under 1\par
+\tab\tab\tab\tab ;delete all breakpoints with bc *\par
+\par
+BD #                            ;instead of # type in the number of the \par
+\tab\tab\tab\tab ;breakpoint from the list! this would \par
+\tab\tab\tab\tab ;disable it!\par
+\par
+BE #                            ;enable the breakpoint!\par
+\par
+\par
+how do we look whats in the registers:\par
+\par
+D EAX                           ;this one shows whats in eax in the data\par
+\tab\tab\tab\tab ;window\par
+\par
+? EAX                           ;this shows the value from eax in hex\par
+\par
+the normal F keys\par
+\par
+F8                      ;this is normal  tracing.. but u step in every call\par
+\par
+F10                     ;normal tracing.. without stepping in calls\par
+\par
+F11                     ;get out of softice or out off a call or back\par
+\tab\tab\tab ;back from an breakpoint\par
+\par
+F12                     ;step back from calls (i dont know really exactly)\par
+\par
+some other commands\par
+\par
+R fl z                  ;change the zero flag or other flags as well \par
+\tab\tab\tab ;you can change the other flags by using them\par
+\tab\tab\tab ;instead of the z. eg. 'r fl o' would change\par
+\tab\tab\tab ;the overflow flag to 1 or 0. same with the \par
+\tab\tab\tab ;other flags.\par
+\par
+s 0 l fffffffff `7777777`       ;search for the string 7777777 \par
+\par
+s 0 l fffffffff hexvalues       ;u also can search in hexvalues, but dont\par
+\tab\tab\tab\tab ;forget the -,- betwenn the bytes\par
+\tab\tab\par
+\par
+\par
+\par
+i hope this  tutorial  helped u ...  if u find  any mistakes in it plz mail\par
+me.. also thanks to EVC-Incredible Fighter for the VB Trick. i have it from\par
+one of his tutorials!\par
+\par
+thnx for reading this!\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+Numega Smartcheck\par
+=-=-=-=-=-=-=-=-=\par
+\par
+smartcheck  is  a visual  basic debugger.. its really cool for vb programs,\par
+because you see what  the programs do.. so u  can follow the code! its also\par
+good for keygenerators (for VB programms)!\par
+\par
+a few words about smartcheck (how to use it, how  to configure it).. theres\par
+normally not much to configure!but i will show u whats important 4 cracking\par
+goto to the menu programm/Settings:\par
+\par
+at first u have a  register with Error Detection. here u can choose on what\par
+smartcheck  will react! for a closer look at this  error  detection  have a\par
+look in  the help! but  normally  u dont need it  for cracking a programm..\par
+\par
+the next register is Reporting. be sure that -Start event reporting when..-\par
+is enabled! if not nothing will be shown! \par
+\par
+Files  to Check. there u  can  load ocx  files, exe  files, dll files etc. \par
+normally smartcheck  will check all files that a program needs! if u  want \par
+to ignore a file you have to clear the checkbox!\par
+\par
+so the  register Error Suppression  is not very important.. but  here u can\par
+add Apis that should be suppressed while debugging!\par
+\par
+so the last register is Programm Info.here u can specify if ur programm has\par
+to run with any parameters. hmm thats all i think. because the other needed\par
+things are set by smartcheck!\par
+\par
+so now if u run a visual basic program there are also some other menu items\par
+that are now enabled! load a vb file and have a look at the view item. the-\par
+res a menu called  Specificy  Events.  here u  can choose what  smart check \par
+should show!\par
+\par
+so i think thats all important  for smartcheck.. try  to make  keygens with\par
+smartcheck... its not so hard!! examples will follow later in the tutorial.\par
+\par
+[nostradamus Lz0]\par
+\par
+\par
+API functions\par
+-=-=-=-=-=-=-\par
+\par
+in order to crack something, you need a hook in the prog. what is this now?\par
+well,  its a place where  you enter into the progs code and try to find the\par
+place, where you have to patch it. therefore we can use these api functions\par
+that are used to  let the  program do, what it does. well, its difficult to\par
+describe it, so i take the text out of the win32api.hlp . it describes apis\par
+as the following:\par
+\par
+A window  in an application  written for the Microsoft \'ae Windows\'99 operating\par
+system is a rectangular area of the screen where  the application  displays \par
+output and receives input from the user ... A window shares the screen with \par
+other windows, including those from other  applications. Only one window at\par
+a time can receive input  from the user. The user can use the mouse, keybo-\par
+ard, or other input device to interact with this window and the application\par
+that owns it. Windows are the only means a Windows-based application has to\par
+interact with the user and  accomplish tasks,  so one of the first tasks of\par
+a Windows-based application is to create a window. This online help descri-\par
+bes the application  programming interface (API) elements of the Microsoft\'ae\par
+Win32\'ae API that applications use to create and use windows; manage relation\par
+ships between windows; and size, move, and display windows.\par
+\par
+nah, not really good description. i  will try it. windows has a huge amount\par
+of functions that can  easyly be used  by programmers,  in the same  way as \par
+.dlls can be. eg. there are api functions that show a window, kill a window\par
+or a process, that get  information about your system, etc. they can nearly\par
+do everything, and they are easy to use... so they are used by programmers.\par
+thats now our luck! eg.: there are api  functions that get the registration\par
+code you entered.  you only have  to tell the debugger  to stop the prog at\par
+this point and to show you the code there. with a little snooping then, you\par
+can find the right key or position where to patch.. ;) sounds easy.. right?\par
+nah.. but it isn't really.. not always ;)\par
+\par
+hope you  understood it... if not, you will later :) i hope. so, i will now\par
+describe some of them, but get an api help. we have one on our page but th-\par
+ere should be some more out there. try to find em on:\par
+\par
+http://protools.cjb.net\par
+http://www.crackstore.com\par
+http://www.linezer0.org   (ye, its us ;)\par
+\par
+here is a tiny overview____________________________________________________\par
+\par
+\par
+.--------------------------.---------------------.\par
+|     description          |      name of api    |\par
+.--------------------------.---------------------.\par
+\par
+\par
+reads/writes in/from files\tab - ReadFile\par
+\tab\tab\tab\tab - WriteFile\par
+\par
+reads from the registry\tab\tab - RegQueryValue\par
+\par
+reads text from an edit box\tab - GetDlgItemText\par
+or something..\tab\tab\tab - GetWindowText\par
+\par
+hm, don't really know how to \tab - hmemcpy\par
+explain, but it has to do with\par
+copying memory from one plc\par
+to the other.. works nearly\par
+always with an edit box input\tab\par
+\par
+shows messageboxes\tab\tab - MessageBox\par
+\tab\tab\tab\tab - MessageBoxEx\par
+makes a sound to it ;)\tab\tab - MessageBeep\par
+\par
+makes a dialogbox\tab\tab - DialogBox\par
+\tab\tab\tab\tab - DialogBoxParam\par
+\tab\tab\tab\tab - DialogBoxIndirect\par
+\par
+gets the current time & date\tab - GetLocalTime\par
+\tab\tab\tab\tab - GetSystemTime\par
+\tab\tab\tab\tab - SystemTimeToFileTime\par
+\par
+determines the kind of drive,\tab - GetDriveType\par
+if it is a cdrom drive or hd\par
+or whatever\par
+\par
+sets the show state of a \tab -ShowWindow\par
+window, if it is maximized \par
+etc.. or visible and invisible\par
+\par
+destroys a given window\tab\tab -DestroyWindow\par
+\par
+terminates a process and its\tab -TerminateProcess\par
+threads\par
+\par
+enables/disables specified\tab -EnableWindow\par
+window or control\par
+\par
+\par
+\par
+___________________________________________________________________________\par
+\par
+normally  when you set a  breakpoint on such an API with SICE you will type\par
+'bpx messageboxa' or 'bpx messageboxw'.  the a and the w at the end specify\par
+different character codes. but most of the time the -a works...\par
+\par
+when SICE hooks on the API, you are in the file, that contains the function\par
+. you have to get back to your target program first.. (F12)... \par
+\par
+okki, thats  it so far for  the API functions  i think.. thanks for reading\par
+this.. ;)\par
+\par
+--heXc--\par
+\par
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\pard\cf0\lang3079\f1\fs20\par
+}
+ 

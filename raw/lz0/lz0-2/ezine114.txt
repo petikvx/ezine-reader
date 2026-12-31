@@ -1,0 +1,461 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset0 Times New Roman;}}
+{\colortbl ;\red192\green192\blue192;}
+\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+\par
+\par
+-=-=-=-=-=-=-=-\par
+ NAGSCREENS\par
+-=-=-=-=-=-=-=-\par
+\par
+\par
+there are different  nagscreens.  there are  messageboxes or dialogboxes or \par
+others, that can pop up and remember u that u must register or that ur tri-\par
+al period has expired! now we want to have a look at the different screens!\par
+most of them are not difficult, so i  think i dont  have to  explain it too\par
+much. we will now have a look at some codes.. so lets start:\par
+\par
+messageboxes\par
+-=-=-=-=-=-=-\par
+\par
+i think that messageboxes  are the easiest  nagscreen. we will mostly  find\par
+them or their strings with w32dasm and there we only have to search for the\par
+string and go  back were it  was called or where  it decidet to jump to the\par
+bad msgbox! or we can nop out the msgbox with its pushes. why nop the push-\par
+es too? because with the pushes there's information stored on the stack. so\par
+the pushes before the messagebox api store the  addresses of the text  aso.\par
+on the stack. when the api is called it it pops the info off the stack. \par
+\par
+\par
+\par
+-[intermezzo: how does the stack work?]-\par
+\par
+\par
+as you should have recognized information can be saved on the stack. in asm\par
+you store info on the stack with  'push'. push eax,  would push eax  to the\par
+stack (as if you wouldn't have recognized this yourself :). but how does it\par
+store it? an example in fools-code\par
+\par
+push heXcrasher\par
+push flashkid\par
+push jackie\par
+\par
+so, i am pushed to  the stack at  first, then  flashi and at  least jackie.\par
+the command 'pop'  gets something off the stack. but it pops the last thing\par
+that was pushed on  the stack at first. so, it would pop jackie first, then\par
+flashkid and at least  it would pop me off  the stack. ok? so far about the\par
+stack\par
+\par
+\par
+so ... it pops the info  off the stack and the  other stuff on the stack is\par
+ready for  being poped ...  if you don' t nop the  pushes in  front  of the\par
+messagebox api, it  stores info  on the stack,  but you  noped out  the API\par
+itself. so the info is on the stack,  but not used. the  next program, that\par
+pops something off the stack ( info that was stored before the info for the\par
+msgbox) it gets not the info it wants, no, it gets the info for the msgbox.\par
+\par
+this causes the program to  crash, so you have  to nop the pushes  too. ok?\par
+i think everyone can understand this.\par
+\par
+there are also different messagboxes (api calls)\par
+\par
+messagebox a/w\par
+messageboxex a/w  (extra - that have the language identifier)\par
+\par
+just have a look in a winAPI help or reference. if u hear a sound when  the\par
+messagbox appears  then there  is also another api called! its messagebeep! \par
+in visual basic the thing  has another face :) . the .exe doesn' t call the\par
+API itslef. first it calls the ms visual  basic .dll and this one calls the\par
+API. but lets first have a look at the 'normal' nags.\par
+\par
+what does the code look like?\par
+-----------------------------\par
+\par
+our great  API refernce  tells us, that the messagebox api looks like this:\par
+\par
+The MessageBox function creates, displays, and operates a  message box. The\par
+message box contains an application - defined message  and title,  plus any\par
+combination of predefined icons and push buttons.\par
+\par
+int MessageBox(\par
+\par
+    HWND  hwndOwner,    // handle of owner window\par
+    LPCTSTR  lpszText,  // address of text in message box\par
+    LPCTSTR  lpszTitle, // address of title of message box  \par
+    UINT  fuStyle       // style of message box\par
+   );\par
+\par
+in assembler it looks like this:\par
+\par
+:00401A76 6A00                    push 00000000 (style)\par
+:00401A78 688C224200              push 0042228C (address of the titels)\par
+:00401A7D 68E4214200              push 004221E4 (adresse of the text)\par
+:00401A82 6A00                    push 00000000 (owner 0= no owner)\par
+:00401A84 FF15E4894200            Call dword ptr [004289E4] (that calls the\par
+                                                             -api)\par
+\par
+\par
+how we find the right code\par
+--------------------------\par
+\par
+this is normally not very complicated.first start the programm and wait for\par
+the messagebox.  write down the title and the text and search in w32dasm/ -\par
+stringrefs for the string. if u dont find the string  then try to search it\par
+with w32dasm in the menu/searc/search text. if w32dasm doesnt  find someth-\par
+ing then try to \par
+\par
+-=w32dasm debug mode=-\par
+\par
+at  first u have to disassemble the program. then (after u saved it) CTRL+L\par
+to load the  programm. F9  to let it  run . then  goto to the programm menu \par
+where the bad msgbox pops up! is the messagebox shown on the  screen,  then\par
+dont click ok (or whatever). press alt+tab to go back to w32dasm. there pr-\par
+ess F7, to get into the code. now u are there where the messagebox is call-\par
+ed from the programm. (exactlier: 1 command below!)\par
+\par
+if u are not in the programm, it can be that the messagebox  is called from\par
+a dll. then u will see in the little code window from w32dasm:\par
+\par
+code address: :00xxxxx is in module blabla.exe\par
+\par
+blabla.exe is the programm.is there eg. blabla.dll, then the programm calls\par
+the messagebox from this dll. then u have to disassemble the dll and search\par
+for the msgbox string there with help of the string references.\par
+\par
+-=SOFTICE=-\par
+\par
+if  u want to do this with softice, you first have to know which api is ca-\par
+lled from the programm to show the messagebox. normally its messageboxa  or\par
+messageboxexa. if u dont break with this breakpoints then also try message-\par
+beep, enablewindow or showwindow.\par
+\par
+so . lets say the programm uses the standart api - messagebox. so switch to\par
+sice and type bpx  messageboxa.  press f5 and go in the programm to the bad \par
+messagebox.. it brakes and now we are there where windows creates the mess-\par
+agebox. but we are not in the program we are in the kernel. but we want ba-\par
+ck to  the programm!  press F12 to get back.  click on the ok button and we \par
+are in softice again. so we can do 2 things.. we can nop the call to messa-\par
+gebox.. but if we want to do  this we also  have to nop  the pushes before.\par
+look in the api reference how many pushes the messagebox uses then nop them\par
+out.\par
+\par
+did you understand this? sure, lets go to a little walkthrough\par
+\par
+\pard\cf0\lang3079\f1\fs20\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 TARGET: The Password Thief for Win95 \par
+PROTECTION: a messagebox on startup\par
+REGISTERING: not possible (money to the author)\par
+HOOK: messageboxa API\par
+TOOL: w32dasm\par
+MUSIK: hate squad - who dares wins, change; kickback - no one gets out ali-\par
+       ve\par
+\par
+i found the tool on a - hackers best friend * DATA security CD -. it should\par
+be found at:\par
+\par
+http://ourworld.compuserve.com/homepages/esmsoftware\par
+\par
+\par
+-w32dasm-\par
+\par
+at first make a copy of the programm then load it in w32dasm. during u dis-\par
+assemble the programm start the thief.exe. at the programm startup a msgbox\par
+appears that tells us that this msgbox only appears in the unregisterd ver-\par
+sion. we  write down the text of the msgbox and quit thief.exe. press CTRL+\par
+ALT+DEL.. other ways wont work.\par
+\par
+back to w32dasm and search in the string refs for the string! "This  Compu-\par
+ter is being monitored", ah there it is. double click on it and we are bro-\par
+ught to this code:\par
+\par
+* Referenced by a CALL at Addresses:\par
+|:004018DE   , :00401A43   \par
+|\par
+:00401A60 56                      push esi\par
+:00401A61 8BF1                    mov esi, ecx\par
+:00401A63 83B9CC00000000          cmp dword ptr [ecx+000000CC], 00000000\par
+:00401A6A 7528                    jne 00401A94     <- where will this  jump\par
+                                  bring us ;) ???\par
+:00401A6C C786CC00000001000000    mov dword ptr [esi+000000CC], 00000001\par
+:00401A76 6A00                    push 00000000   <- owner\par
+\par
+* Possible StringData Ref from Data Obj ->"The Password Thief"\par
+\tab\tab\tab\tab   |\par
+:00401A78 688C224200              push 0042228C           <- address of the\par
+                                                            titel is pushed\par
+\par
+* Possible StringData Ref from Data Obj ->"This computer is being monitored\par
+\tab\tab\tab\tab\tab ->"using the demonstration version"\par
+\tab\tab\tab\tab\tab ->"of the Password Thief.  NOTE: "\par
+\tab\tab\tab\tab\tab ->"The release version of the Pass-\par
+                                        ->"word "\par
+\tab\tab\tab\tab\tab ->"Thief does not display this mes-\par
+                                        ->"sage."\par
+\tab\tab\tab\tab   |\par
+:00401A7D 68E4214200              push 004221E4  <- the text is pushed\par
+:00401A82 6A00                    push 00000000  <- style of the msg box is\par
+                                                 <- pushed\par
+\par
+* Reference To: USER32.MessageBoxA, Ord:0188h\par
+\tab\tab\tab\tab   |\par
+:00401A84 FF15E4894200            Call dword ptr [004289E4]       <- create\par
+                                                          <- the messagebox\par
+:00401A8A C786CC00000000000000    mov dword ptr [esi+000000CC], 00000000\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
+|:00401A6A(C)\par
+|\par
+:00401A94 5E                      pop esi  <- all is finished go back to\par
+                                           <- the caller\par
+:00401A95 C3                      ret\par
+\par
+\par
+i know the code  explains itself. this is the fools code, that i mentioned\par
+before some times. so what is to do?\par
+\par
+:00401A63 83B9CC00000000          cmp dword ptr [ecx+000000CC], 00000000\par
+:00401A6A 7528                    jne 00401A94     <- hmm, where will bring\par
+                                                   <- us this jump\par
+:00401A6C C786CC00000001000000    mov dword ptr [esi+000000CC], 00000001\par
+\par
+here theres something compared (are we registered or not). if yes then jump\par
+to  to "good boy" ;) no? then show the messagebox. so lets change the code!\par
+load the file into hiew!\par
+\par
+:00401A6A 7528                    jne 00401A94     \par
+better is:\par
+:00401A6A EB28                    jmp 00401A94     \par
+\par
+so now we are a kind of "registered" and the messagebox doesnt pop up anym-\par
+ore, at the start. Thanks. what now if there is no compare. then we must go\par
+back to the call. so lets do as if there were no compare.  then we  must do\par
+the following:\par
+\par
+we had to trace up till we see somthing like that:\par
+\par
+* Referenced by a CALL at Addresses:\par
+|:004018DE   , :00401A43\par
+\par
+here we see where its called.there are 2 adresses. write down both and then\par
+go to that calls. then also write down the offset for hiew. so then we only\par
+had to load the file in hiew and nop this call out! that are 5 bytes. so we\par
+need 5 nops! hmm, but  in this case  it' s better to change the cmp because\par
+that are 10 bytes that we had to change. or the last possibility  would  be\par
+to nop out the call + pushes. ok.. easy :)\par
+\par
+thats it...\par
+\par
+-heXc-\par
+\pard\cf0\lang3079\f1\fs20\par
+\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 messageboxes in VB programs\par
+-----------------------------\par
+\par
+so,  now i think u  know that VB  ExEs are no real exes. hmm what does this \par
+mean? they dont have real code, only commands, that are send to the  mother\par
+of  VB the programs  the msvbvm50.dll or other version. there, the code  is\par
+executet. so if u want to crack a messagebox of a  vb programm u have to do\par
+something other!\par
+\par
+the normal APIs wont work! we have to go another way!. also the w32dasm de-\par
+bug mode wont work. (except you get dread's kewl patch for it!) so..\par
+\par
+lets  take the api ShowWindow and set a breakpoint on it! then we start the\par
+programm. SICE pops up and we are in the msvbvm50 (or 60 or also other ver-\par
+sions as well ). now we  have to go back  to the program with F12. normally\par
+there we get back to windows and in front of us we should see the messageb-\par
+ox.  click on OK and  we get back. now press F 12 so that u get back to the \par
+programm. lets say the program name is crackme.exe.\par
+\par
+the name in sice was ______CRACKME!Code xxxx______ so.. press so often F12\par
+until the name of the programm is there.\par
+\par
+and theres a lil CALL. write down the address of this call. load this prog\par
+in w32dasm and then goto this address:\par
+\par
+:0040194A 8D45DC                  lea eax, dword ptr [ebp-24]\par
+:0040194D 56                      push esi\par
+:0040194E 50                      push eax\par
+\par
+* Reference To: MSVBVM50.rtcMsgBox, Ord:0253h\par
+\tab\tab\tab\tab   |\par
+:0040194F FF15C0304000            Call dword ptr [004030C0]\par
+:00401955 8D4DAC                  lea ecx, dword ptr [ebp-54]\par
+:00401958 8D55BC                  lea edx, dword ptr [ebp-44]\par
+:0040195B 51                      push ecx\par
+:0040195C 8D45CC                  lea eax, dword ptr [ebp-34]\par
+\par
+here  the programm calls the bad messagebox.. ;) we take the offset address\par
+and nop this call! normally we wont see it anymore! its easy if u know how.\par
+so i hope u "delete" ur thougts about VB programms that they are  "uncrack-\par
+able" (del badvbthougt.dll)\par
+\par
+so here i dont have an example.. only try!! code your own nag in VB :)\par
+\pard\cf0\lang3079\f1\fs20\par
+\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 Dialog boxes\par
+-=-=-=-=-=-=-\par
+\par
+ok, here we go. another kind of nagscreens is  the dialog  box. ok, let  us\par
+have a look  at the api  functions that is  used  to create this nagscreen.\par
+The most common one is the CreateDialogBoxParam function. API Help tells us\par
+the following about it:\par
+\par
+\par
+What does the code look like\par
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
+\par
+The DialogBoxParam function  creates a modal  dialog box from  a dialog box\par
+template resource. Before displaying the dialog box, the function passes an\par
+application-defined value to the dialog box procedure as the lParam parame-\par
+ter of the WM_INITDIALOG message. An application can use this value to ini-\par
+tialize dialog box controls. \par
+\par
+int DialogBoxParam(\par
+\par
+    HINSTANCE  hinst,\tab // handle of application instance\par
+    LPCTSTR  lpszTemplate,\tab // identifies dialog box template\par
+    HWND  hwndOwner,\tab // handle of owner window\par
+    DLGPROC  dlgprc,\tab // address of dialog box procedure  \par
+    LPARAM  lParamInit \tab // initialization value\par
+   );\par
+\par
+\par
+When we find this routine with sice it should look something like that:\par
+\par
+push XX\par
+push xx\par
+push xx\par
+push xx\par
+push xx\par
+call dialogboxparama\par
+\par
+as you learned in the previous chaptures there are always different ways to\par
+crack a protection. Here is one method that is not very beautiful, but eff-\par
+icient ;). maybe there's again a jump that you  could use to jump over  the\par
+nag or whatever. but we will grap it at its root ;) the call to the api it-\par
+self.\par
+\par
+\par
+how to find it (SICE)\par
+-=-=-=-=-=-=-=-=-=-=-\par
+\par
+to find the protection i would suggest  you use  SICE. it' s easier as with\par
+w32dasm. you change to SICE and set a breakpoint on  'bpx dialogboxparama'.\par
+run the programme and before the  dialog box appears you will get back into\par
+sice. you' ll then be in the  .dll that processes the  dialogboxparama api.\par
+hit F12 to get back into the program you want to crack. you'll be right be-\par
+low the call to the api function.\par
+\par
+\par
+patching it out\par
+-=-=-=-=-=-=-=-\par
+\par
+well, how to continue? i think you already know it, but again for those who\par
+didn't :). look at the address in front of the call. let's say it's\par
+\par
+0137:30202953\par
+\par
+write down the address and change to hiew.  try to find the address  there,\par
+but not using F5 ! scroll down till you find 30202953 or load the prog into\par
+w32dasm and click GOTO CODE LOCATION and enter the address. then have a lo-\par
+ok  to the status  line and read the @offset address. use F5 in hiew and go\par
+to the @offset adr.  there you should  see the 5 PUSHes and the call to the\par
+api function. then patch out all the 5 pushes and the call. start the  prog\par
+with the patched .exe and be proud of your work :)\par
+\par
+ok, the next lesson is a simple walkthrough. it has a time protection and a\par
+nag that appears when closing the app. first we will only remove the nag.in\par
+a further chapter we will disable the time protection, but that's not impo-\par
+rtant for now :). ok, think you understood this lesson ;)\par
+\par
+-heXc-\par
+\pard\cf0\lang3079\f1\fs20\par
+\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 reminding texts\par
+-=-=-=-=-=-=-=-\par
+\par
+very short chapter :). normally it's easy  to find texts that  are there to \par
+tell you that you are  using a demo /shareware  version. hit F7 in hiew and \par
+search for the string. but sometimes,  eg . in Visual Basic Apps. you won't\par
+find the string by normally searching for  them. that's because VB uses the\par
+win32 style. that means that theres always  a 00h between each character of\par
+the string. let's have a little example here :)\par
+\par
+the common style:\par
+\par
+ASCII: heXc\par
+HEX  : 68 65 58 63\par
+\par
+the VB-win32 (i think thats the name for it) style :\par
+\par
+ASCII: h e X c\par
+HEX  : 68 00 65 00 58 63\par
+\par
+use hiew to search for the string there you can change with TAB between\par
+ASCII and HEX.\par
+\par
+ok, that's it for this lesson i think... go and get some PRIMUS mp3s ;)\par
+\par
+that's it for this lesson...\par
+\par
+-heXc-\par
+\pard\cf0\lang3079\f1\fs20\par
+\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 DialogBoxes used as Nags\par
+-=-=-=-=-=-=-=-=-=-=-=-=-\par
+\par
+\par
+target: Konvertor v1.62\par
+prot.:  TIME/NAG\par
+music:  PRIMUS - Tommy the Cat; DMV and others...\par
+\par
+ok, try to get that version of konvertor.. maybe further versions are prot-\par
+ected the same way. as i recognized the  coders of konvertor are  very lazy\par
+when they hear that they should code a  good protection ;) ok, let's start.\par
+\par
+\par
+\par
+first  examine the prog. as you will recognize it has a time protection and\par
+the nagscreen. first we will patch out the damn nag. later the time protec.\par
+in another chapter. and  a little  text / nag we'r going to remove...  ok..\par
+have a close look at the program and  think through the process of cracking\par
+it. then read on ;)\par
+\par
+ok, quick now, we have to release the zine today and this is a lot of work!\par
+so, let's go on... start the prog, and click on the  X  in the upper  right\par
+corner (maybe you know what this means to the app ;) .. a nice nag appears!\par
+\par
+ok, start it again. change to sice and type 'bpx dialogboxparama'. ok, aga-\par
+in the same thing as before. click onto X :) and popp you are back to SICE.\par
+\par
+and you are in the user32.dll. after hitting F12 the nag appears. you click\par
+onto OK and 'poppp' you are back to sice (and the mp3 you' re playing stops\par
+too). in the konvertor.exe :) you  see some pushes. and  a call to the evil\par
+dialogboxparama.here on my comp' the first push is located at 0137:00404B16\par
+\par
+you  run hiew, and  load konvertor.exe into it... scroll down till you find\par
+00404b16. then have a look at the  pushes and the  call. should be 20 bytes\par
+to patch out. ok, do this, replace them with 90h's and you are done with t-\par
+he nag! nice, isn't it?\par
+\par
+think it wasn't too hard. let's have a look at the steps again:\par
+\par
+- examine the app\par
+- set the breakpoint on 'dialogboxparama'\par
+- hit F12\par
+- click 'OK' or whatever\par
+- write down the adress\par
+- nope the pushes and the call\par
+\par
+ok, sounds easy.. sometimes it is :)\par
+\par
+note. there are also other api functions to create a dialog  box, maybe the\par
+others work in certain circumstances :) just try it! ok, we're done for th-\par
+is example. \par
+\par
+-heXc-\par
+\pard\cf0\lang3079\f1\fs20\par
+\cf1\f0\fs16 =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\f1\par
+}
+ 

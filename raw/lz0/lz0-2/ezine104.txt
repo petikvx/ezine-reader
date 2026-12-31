@@ -1,0 +1,257 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f14\fnil\fcharset2\fprq2{\*\panose 05000000000000000000}Wingdings;}{\f17\froman\fcharset238\fprq2 Times New Roman CE;}{\f18\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f20\froman\fcharset161\fprq2 Times New Roman Greek;}
+{\f21\froman\fcharset162\fprq2 Times New Roman Tur;}{\f22\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f29\fmodern\fcharset238\fprq1 Courier New CE;}{\f30\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f32\fmodern\fcharset161\fprq1 Courier New Greek;}
+{\f33\fmodern\fcharset162\fprq1 Courier New Tur;}{\f34\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;
+\red255\green255\blue0;\red255\green255\blue255;\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{
+\nowidctlpar\widctlpar\adjustright \fs20\cgrid \snext0 Normal;}{\s1\qj\keepn\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext0 heading 1;}{\s2\keepn\nowidctlpar\widctlpar\adjustright \b\ul\cgrid \sbasedon0 \snext0 heading 2;}{
+\s3\qj\keepn\nowidctlpar\widctlpar\adjustright \b\cgrid \sbasedon0 \snext0 heading 3;}{\*\cs10 \additive Default Paragraph Font;}{\s15\qj\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext15 Body Text;}{\*\cs16 \additive \ul\cf2 \sbasedon10 
+Hyperlink;}{\s17\nowidctlpar\widctlpar\adjustright \cgrid \sbasedon0 \snext17 Body Text 2;}}{\*\listtable{\list\listtemplateid351019606\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext
+\'01-;}{\levelnumbers;}\fbias0 \fi-360\li360\jclisttab\tx360 }{\listname ;}\listid1239174138}{\list\listtemplateid-744704152\listsimple{\listlevel\levelnfc23\leveljc0\levelfollow0\levelstartat0\levelspace0\levelindent0{\leveltext\'01-;}{\levelnumbers;}
+\fbias0 \fi-720\li3600\jclisttab\tx3600 }{\listname ;}\listid1382359558}}{\*\listoverridetable{\listoverride\listid1239174138\listoverridecount0\ls1}{\listoverride\listid1382359558\listoverridecount0\ls2}}{\info{\title Hello there fellow crackers }
+{\author Preferred Customer}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy27\hr21\min45}{\revtim\yr2000\mo6\dy28\hr7\min31}{\version3}{\edmins0}{\nofpages6}{\nofwords3114}{\nofchars17750}{\*\company Micron Electronics, Inc.}{\nofcharsws21798}
+{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aendnotes\aftnstart0\hyphhotz0\aftnnar\lytprtmet\hyphcaps0\viewkind1\viewscale100\pgbrdrhead\pgbrdrfoot \fet0\sectd \linex0\headery709\footery709\colsx709\endnhere\sectdefaultcl 
+{\*\pnseclvl1\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
+\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
+{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par 
+\par window$ - tHE ultimatum - I
+\par 
+\par 
+\par Welcome ! This is my fifth tutorial and I will be dealing with reverse engineering Windows 98 (the basics ofcourse, proceeding from what I had taught in my previous tutorials). This \lquote cracking\rquote 
+ of Windows 98 will give the reader more knowledge about how this \lquote great\rquote  operating system whose makers don\rquote t provide us with the source code, works. If any of you have Windows 95 still, you\rquote 
+ll have to either install Windows 98, or read this tutorial and you will understand how to do the same in Windows 95, since this 
+is nothing complicated, and anyone should be able to do it (anyone with a good knowledge and understanding of ASM and cracking that is !!)
+\par }{\b\f2\fs16\ul\cf16 
+\par Introduction}{\b\f2\fs16\cf16  :}{\f2\fs16\cf16 \tab \tab The approach I will be using here will be a little different as you may have noticed, to the other c
+racking tutorials you might have read (except mine), because I will be going through the actual thinking process which lead me to crack this program, since that is what is most important. For example, I could easily tell you to do something and you will f
+ind the code }{\i\f2\fs16\cf16 MOV [EBP],00000001}{\f2\fs16\cf16 
+ but, what you would be thinking is "How the heck did this guy reach this code ? What gave him that idea ? How did he know about the presence of this code ?" etc. etc. So I decided to make it easy for the reader, and to preven
+t being cursed. The tutorials are made for newbies, but even intermediate crackers may read it, but if they want to know how to crack a program such as this, I dont know how they could call themselves intermediate ! I will be going step by step, repeating
+ the code in most places, so that you understand the thought process I went through while cracking this as a beginner (In my first week as a cracker). So, don\rquote 
+t be deceived by the size of the article, it is just to make you understand better and to do the crack step by step.
+\par 
+\par }{\b\f2\fs16\cf16 N}{\f2\fs16\cf16 othing much to say about the program I will be cracking. Well okay, it is an operating system\'85good enough ?
+\par 
+\par }{\b\f2\fs16\cf16 W}{\f2\fs16\cf16 hat will we be cracking here ? Well, I will be doing a simple messing around with some bitmap and icons that appear on dialog boxes, and also giving you some knowledge about the \lquote start->shutdown\rquote 
+ in windows 98/95.
+\par 
+\par }{\b\f2\fs16\ul\cf16 C}{\f2\fs16\ul\cf16 ontents :
+\par 
+\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 You will learn how to use user32 functions, in order to manipulate bitmaps and to do some simple messing around in Windows 98, like changing dialogboxes a
+nd changing what Windows is originally supposed to do, like Log Off instead of Shut Down. This is an introduction to what is to follow in later tutorials.
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\ul\cf16 
+\par The tools required are}{\f2\fs16\cf16      \tab - \tab W32Dasm(8.9 is the version I use)
+\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 -\tab SoftIce
+\par }\pard\plain \s15\fi720\li2160\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 -   \tab A hex editor (Hex WorkShop is good)
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 \tab \tab \tab \tab 
+\par {\pntext\pard\plain\f2\fs16\cf16\lang1033\cgrid \hich\af2\dbch\af0\loch\f2 -\tab}}\pard \fi-720\li3600\nowidctlpar\widctlpar\jclisttab\tx3600{\*\pn \pnlvlblt\ilvl0\ls2\pnrnot0\pnindent3600\pnhang{\pntxtb -}}\ls2\adjustright {\f2\fs16\cf16 
+A file monitor/Registry monitor would be valuable for some cracks, although not for this one. 
+\par }\pard \li2880\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 Get all these at : }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK http://soundream.esoterica.pt/crack_tools.htm }{\f2\cf16 {\*\datafield 
+00d0c9ea79f9bace118c8200aa004ba90b02000000170000002e00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d000000e0c9ea79f9ba
+ce118c8200aa004ba90b5c00000068007400740070003a002f002f0073006f0075006e0064007200650061006d002e00650073006f007400650072006900630061002e00700074002f0063007200610063006b005f0074006f006f006c0073002e00680074006d00000000000000000000}}}{\fldrslt {
+\cs16\f2\fs16\ul\cf16 http://soundream.esoterica.pt/crack_tools.htm}}}{\f2\fs16\ul\cf16 
+\par }{\f2\fs16\cf16 
+\par }{\f2\fs16\ul\cf16 Note }{\f2\fs16\cf16 \tab \tab \tab \tab -  \tab Basic knowledge in assembly is a must.
+\par 
+\par }{\b\f2\fs16\ul\cf16 Ok. Lets begin !
+\par }{\f2\fs16\cf16 
+\par You may know already that when Microsoft wrote Windows, most of the code was put into procedure libraries which programmers can access. No matter which Windows programming language you may use, (
+ e.g. Visual C++, Visual Basic etc.) you can use the windows Application Programmers Interface (API) functions to do what you want with the program.
+\par 
+\par Just to clarify that paragraph, take an .exe file for example. Do you think this .ex
+e file contains the entire code for a program to function ? No. The .exe file will have many references to .dll files, and in turn, these references will further reference a certain function which is stored in that .dll file, for example getlocaltime, get
+d
+lgitemtext, getwindowtext etc. which you already know. This is quite convenient, since a programmer can make these .dll files so that many different applications, being his own programs or someone elses, can access the same code, just like all the program
+s you have cracked till now accesses the getwindowtext/getdlgitemtext function. 
+\par 
+\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 Microsoft does a similar thing with Windows. There are many files which store the code required by Win 95/98, and three of the most important ones which you will require for n
+ow will be mentioned below.
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\cf16 user32.dll\tab -\tab controls the visible objects that you see on the screen
+\par gdi32.dll\tab -\tab home of most graphics oriented API
+\par kernel32.dll\tab -\tab provides access to low level operating system features 
+\par }{\f2\fs16\cf16 
+\par You obviously know all, if not the first and the last of those .dll files which were mentioned, since many of the functions you have set breakpoints on are stored in one of those .dll files. I will now tell you how a windows \lquote high level\rquote 
+ program may access those files and functions such as \lquote getlocaltime\rquote  in those files using Visual Basic as an example :
+\par 
+\par }{\b\f2\fs16\cf16 To send messages to a window, the code in Visual Basic would be :
+\par }{\f2\fs16\cf16 
+\par 1)\tab Declare Function SendMessage Lib \rdblquote user32\'94 Alias \rdblquote SendMessageA\'94 (ByVal hwnd As Long, ByVal wMsg As Long, ByVal wParam As Long, lPara
+\par 
+\par As you can see, the user32.dll was mentioned above in order to access the \lquote SendMessageA\rquote  function in it to send a message to the window. What follows (ByVal hwnd\'85\'85
+.) are the variables that initialize and set the conditions for the message to be sent to that window. Another example :
+\par 
+\par }{\b\f2\fs16\cf16 To get information about a file, the code would be :
+\par }{\f2\fs16\cf16 
+\par 2)\tab Declare Function GetFileAttributes Lib \rdblquote kernel32\'94 Alias \rdblquote GetFileAttributesA\'94 (ByVal lpFileName As String\'85\'85
+\par 
+\par And in this example kernel32.dll was used and the function named \lquote GetFileAttributesA\rquote  was addressed. Well, now you get the basic idea of how it works.
+\par 
+\par Now, all these things in assembly work in a similar way. The difference is that, in ASM, theGetFileAttributesA will be called after specifying the variables w
+hich are pushed on to the stack, and which are shown inside the brackets in the above examples. See below :
+\par 
+\par }{\b\f2\fs16\cf16 For 1)}{\f2\fs16\cf16  SendMessage (hwnd, wMsg, wParam\'85) are the variables mentioned (ByVal\'85As Long etc. just define the variable, but is not the name of it, there
+fore ignore it here) and the assembly which does the actual work is :
+\par 
+\par push wParam\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  wParam could be replaced by Eax etc. depending on where it is stored
+\par push wMsg\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Similarly wMsg will be replaced by a register where that value is stored
+\par push hwnd\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Same here
+\par Call [User32.SendMessage]\tab }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  The call to the procedure
+\par 
+\par You must be familiar with the above example, since I give such examples in all my tutorials. But now you know how it actually works when a high level language such as Visual Basic is involved.
+\par 
+\par 
+\par 
+\par 
+\par 
+\par }{\b\f2\fs16\ul\cf16 Comprende ? Ok, now lets really get started !
+\par 
+\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 You cannot use Wdasm when working with this tutorial, since I don\rquote 
+t know the exact file which deals with the shut down of windows 98/95. But, Wdasm is unnecessary here, since all we need is SoftIce to set the proper breakpoints on the required functions. 
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par }{\f2\fs16\ul\cf16 Let me introduce some functions to set breakpoints on then.
+\par }{\f2\fs16\cf16 
+\par In the User32.dll, there is a function called \lquote LoadImage\rquote  which is quite interesting. Similary, you\rquote ll find hundreds of such functions which does different things with icons and graphics. Mess a
+round with such functions with names you can understand, and write them down some place. You might need them later. Another one in the User.dll this time, is \lquote LoadIcon\rquote . Let\rquote s work with these two first.
+\par 
+\par Now set a breakpoint on LoadIcon, by first exiting all programs to make sure SoftIce does not pop up unnecessarily (i.e. press CTRL+D to bring up SoftIce and then bpx on LoadIcon). Now go to \lquote Start-> Shut Down\rquote , and before you see the 
+\lquote Shut Down\rquote  dialog box, Soft Ice should pop up on the \lquote LoadIcon\rquote  function
+. Now you have to get to the calling routine, and you do that by typing an F11.(Explained in previous tutorials) You will then see the code which calls the LoadIcon function :
+\par 
+\par }{\b\f2\fs16\cf16 Push AX
+\par }\pard\plain \s3\keepn\nowidctlpar\widctlpar\outlinelevel2\adjustright \b\cgrid {\f2\fs16\cf16 Push Word Ptr [BP+06]
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\cf16 Push SI 
+\par Call User!LoadIcon}{\f2\fs16\cf16  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Call to the function you set a breakpoint to.
+\par 
+\par Now, something you should know about the above function is that, the first line \lquote Push AX\rquote  pushes a value on to the stack, which is later checked inside the LoadIcon routine to see if the programme
+r wants an icon (the small computer icon you see in the \lquote Shut Down\rquote  dialog box) to be present in the \lquote Shut Down\rquote  dialog box. In my case, AX contained the value \lquote 262F\rquote 
+ in hex (I found this out by viewing the contents of the EAX register, by pressing \lquote R\rquote  in SoftIce), which meant the icon should be present in the \lquote Shut Down\rquote  dialog box (duh!!) If you put a value such as \lquote 523F\rquote 
+ (by typing \lquote r\rquote  in soft ice which enables you to change the register values) which is not equal to the value already present, then the icon will dissapear when you see the \lquote shut down\rquote 
+ dialog box ! (Note : You do not need to type \lquote A\rquote  to change the assembly code. You can if you want to, but changing the register values will be much faster and more convenient, since we are not going to do any
+ long term changes) Well, well, well, ain\rquote t that interesting. Now the second line \lquote Push Word Ptr [BP+06] must be some value again to do some function\'85but I didn\rquote 
+t find out the actual values that push should contain in order for something cute to happen to that little \lquote Shut Down\rquote  dialog box. But I did find out what \lquote Push SI\rquote  does. SI }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL
+ 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  contains the Hex value for the type of icon that should be displayed. The default icon is a small computer, but if you change the value that SI should hold during it\rquote 
+s push to something like \lquote 00A0\rquote , you will get the \lquote find\rquote  icon which you see when you go to \lquote Start-> Find-> Files or folders\rquote  ! Similarly, a value of \lquote 00A9\rquote  will put a Pn the \lquote Shut Down\rquote 
+ dialog box instead ! Well, you should remember here that, although I said \lquote 00A0\rquote  for example, you can see the registers are ESI (not SI which is used in the assembly code shown above) which can hold 8 values, so \lquote 00A0\rquote 
+ should be the last four values of the register\'85.not the first four ! (i.e. XXXX00A0, and }{\f2\fs16\ul\cf16 NOT}{\f2\fs16\cf16  00A0XXXX )
+\par 
+\par Well, you must be knowing that the \lquote LoadIcon\rquote  is not something you had to explore like I did, because the explanation can be found in a good API guide. The guide I have has only explanations of the most used API functions, and LoadIcon
+ is not mentioned. If it was, well then I could easily read it and find out what Push AX, Push SI etc. does straight away. (And maybe even what the different hex values should be). I did it this way because you have to learn to mess around with ASM and to
+ learn how it works on your own, since I learnt a lot without those advanced API guides.
+\par 
+\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 Now I\rquote ll just tell you a little about the \lquote LoadImage\rquote  I talked about earlier. This is what \rdblquote I\'94
+ and not a guide, came to conclude from my exploration of this function. *SopheCumen Opens up his cracking notes and reads out :
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par }\pard\plain \s15\nowidctlpar\widctlpar\adjustright \cgrid {\f2\fs16\cf16 Okay, I will be using the LoadImage to experiment with the dialog box you get when you go to Start->Log off in windows 98 (win 95 users, see if it is the same). If 
+you set a breakpoint on LoadImage and then go to start->log off, then softIce will break immediately. If you exit once, it will break again, and again. Three times in total. Only the last break is important, since it specifies the properties the icon (the
+ \lquote key\rquote  icon which you see in the log off dialog box) should have. So press F11 to get to the calling code on the third break of Soft Ice, and you\rquote ll see the following :
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par }{\b\f2\fs16\cf16 Push 00}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  colored bitmap. A \lquote 01\rquote  will mean black and white bitmap image/icon inside\tab \tab 
+the dialog or messagebox.
+\par }{\b\f2\fs16\cf16 Push 30}{\f2\fs16\cf16   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  length of bitmap
+\par }{\b\f2\fs16\cf16\lang1024 Push 30}{\f2\fs16\cf16\lang1024   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  breadth
+\par }{\b\f2\fs16\cf16\lang1024 Push 01}{\f2\fs16\cf16\lang1024   }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  means the bitmap will be of a fixed size, and
+ the alterations to the  above \tab \tab \tab code will not change the size of the bitmap. A test/double check perhaps ?
+\par }{\b\f2\fs16\cf16\lang1024 Push 2D}{\f2\fs16\cf16\lang1024  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024 
+ Bitmap/Icon picture. 2D= the key that appears as the picture. If you replace \tab \tab \tab 2D with 2A, you\rquote ll get a tree icon. a 2C will be a folder Icon etc. \tab \tab \tab \tab Experiment to find out more !
+\par }{\b\f2\fs16\cf16\lang1024 Push Bla bla bla }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 224 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  Not important as I figured out after my exploring }{\f2\fs16\cf16\lang1024 
+{\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024 
+\par }{\b\f2\fs16\cf16\lang1024 Call [User32.LoadImageA]}{\f2\fs16\cf16\lang1024  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16\lang1024  The call to the LoadImage function in User32.dll}{
+\f2\fs16\cf16 
+\par 
+\par Well, you can change the \lquote Push 00\rquote  in the first line to \lquote Push 01\rquote  (this time you\rquote ll have to use \lquote A address\rquote  and change the code (temporarily remember ? }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL
+ 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 ) because registers don\rquote 
+t hold the values this time, it is directly placed on the stack) and see that the bitmap will be black and white ! Change the length and breadth and make the bitmap even larger than the dialog box ! Change \lquote Push 2D\rquote  to the given val
+ues, and see what happens. In this way, you can experiment with many other things, and learn some nice things about Windows or any other software which will help you gain experience as a cracker.
+\par A question many of you might be asking right now is, \lquote Why do we not hex edit and change the code permanently ?\rquote . Well, if you don\rquote 
+t know the .exe file that is required to shut down windows, you cannot hex edit it. However, the objective of this tutorial was not to crack it, but to learn about how it works, so I will leave the cracking part for you to figure out }{
+\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+. Find the .exe / .dll file which needs to be changed, make a patch for it, and just double click on the required file to make changes to the asm code in the shut down dialog b
+ox, so that you can change the icons or alter anything you want by using a patch to make changes directly to the asm of Windows. You can do a lot in  this way, since different patches will handle different alterations you want to do to windows. If you can
+\rquote t make a patch, get a patch generator which will do it for you by comparing the actual code to the altered code in the .exe or .dll files.
+\par 
+\par }{\b\f2\fs16\ul\cf16 Well, enough lecturing, now let\rquote s have some more fun.
+\par }{\f2\fs16\cf16 
+\par You should know that \lquote messagebox\rquote  sets a breakpoint on messageboxes and similarly \lquote dialogbox\rquote  sets breakpoints to dialogboxes. But none of these breakpoints work with the start->log off \lquote dialogbox\rquote 
+. It seems that this is not a dialogbox after all, as we should have know in the first place, but the breakpoint for this has to be set on \lquote dialogboxparamA\rquote  and not \lquote messagebox\rquote  or \lquote dialogbox\rquote 
+ since it is neither. So, if you now set a breakpoint on \lquote DialogBoxParamA\rquote  and click on start->log off, soft Ice will immediately pop up. Go to the calling routine (F11) which will fir
+st show the box for logging off, and continue with the code when you click on \lquote no\rquote . Now you can see a few pushes before the call to \lquote DialogBoxParamA\rquote 
+. As you might have guessed, changing the values of some of those pushes gives this \lquote log off - box\rquote  different properties. For example, if you change the \lquote Push ESI\rquote 
+ value to anything other than the hex value shown in the register ESI, you wont get a \lquote log off \endash  box\rquote  at all ! No matter how many times you click on start->log off, you will never get a box that says \lquote log off \endash  yes/no
+\rquote . So if you change the code instead of changing the register value, you will get no box every time you try to log off windows (but it is temporary, and will work next time you switch on your PC). Another thing I noticed was that, the \lquote shu
+t down\rquote  process and the \lquote log off\rquote  process calls the same code ! i.e. all the pushes you see above the Call [user32.dialogboxparamA] is used by the \lquote Log Off\rquote  as well as the \lquote Shut Down\rquote 
+ ! The interesting thing is, when it comes to the line of code which says : \lquote ADD EAX, 00000428\rquote , the \lquote Shut Down\rquote  will always give EAX an answer of \lquote 00000428\rquote  whilst the \lquote Log Off\rquote 
+ will always give an answer of \lquote 0000042F\rquote  (which is 00000428+00000007 (in hex) = 0000042F. So in other words, the \lquote AND EAX,0000007\rquote  a few lines above i
+s the deciding point, and this means that EAX had a value when it entered this part of the code. Windows therefore stored the value of EAX depending on what function it is to perform, by using the same piece of code twice. Therefore, if we go to the 
+\lquote Shut Down\rquote  and change the register value which EAX stores, from 00000428 to 0000042F, then, instead of the \lquote Shut Down-Box\rquote  you get the \lquote Log Off Yes/No \endash Box\rquote 
+ ! So, if you try it the other way around, i.e. go to the \lquote Log Off \endash  Box\rquote  and change the value 0000042F t
+o 00000428, (note : These are the values in my PC, it might not be the same in yours. You just have to check what the values are in your registers, although 42F and 428 are those in my EAX register) you will get the \lquote Shut Down\rquote 
+ screen alright, but you get many extra functions as well, like \lquote Hibernate\rquote , \lquote Log Off\rquote , \lquote Stand By (With wakeup events disabled)\rquote  }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 223 \\f "Wingdings"
+ \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  what the heck is that ??!? This may be because we just changed the value from 42F to 428, but did not check the other values in other \lquote Push\rquote  instructions that are used by the \lquote 
+DialogBoxParamA\rquote  function. So, if we put the proper values there as well, we have a switch from \lquote Log Off\rquote  to \lquote Shut Down\rquote  and vice versa.
+\par 
+\par Well, I guess that explains how dialogboxes etc. go about doing there job. Just a few notes on other such functions. If you set a breakpoint on some DialogBox function, you can change the pushes so that, for example, if the dialog box had an \lquote Ok
+\rquote  button only, it will get an extra \lquote Cancel\rquote  button, or even a \lquote No\rquote  button 
+for example. All you have to do is to change the inputs (or pushes) to the function, or the variables that are passed on to the function which is denoted by a \lquote Push\rquote  in assembly. \lquote CreateDialogIndirectParamA\rquote 
+ is another interesting function I came across wh
+ilst messing around with Microsoft Imager which comes along with Win 98 (win95 too ?) This function is to call that flash screen which appears. If you mess around with some Pushes, (there are only a few), you can get rid of that flash screen completely, a
+nd even hex edit and make a patch for it. \lquote ShowWindow\rquote 
+ is the flash screen for Ms. Outlook, so you can experiment with those in your free time as well. It is easy to find these functions out. All you have to do is to set a breakpoint on a function you know will occur, like for example, \lquote LoadImage
+\rquote  etc. (Note: Don\rquote t take some of these functions too literally, they could have multiple uses), and then keep pressing your finger on F10 until the flash occurs, and then you can easily go up and see what caused that
+ flash. Set a few breakpoints if you\rquote re not sure where exactly that flash screen function was called, and then you can get to the exact routine that called the flash screen, and thus you have found yourself a new function to set a breakpoint on ! }
+{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Keep me informed about your explorations and discoveries }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt
+\f14\fs16}}}{\f2\fs16\cf16 
+\par 
+\par Well then, there is nothing more to write. I have taught you about basic windows dialog/message boxes and icons and how they work in Windows9
+8/95 and how API functions are used to do such graphical user interfaces, and how the ASM fits into the picture when dealing with API functions. I hope you have learnt something from this tutorial, since I did some learning while writing it as well ! }{
+\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16  Always explore and you\rquote 
+ll get more experience, than if you simply read the answer in a guide. The thinking process is much more important than the final answer. Hope to hear from you guys on anything interesting you come across 
+whilst doing things like the stuff I did in this tutorial }{\f2\fs16\cf16\lang1024 {\field{\*\fldinst SYMBOL 74 \\f "Wingdings" \\s 8}{\fldrslt\f14\fs16}}}{\f2\fs16\cf16 
+\par }{\caps\f2\fs16\cf16 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par 
+\par }\pard\plain \s1\keepn\nowidctlpar\widctlpar\outlinelevel0\adjustright \cgrid {\b\f2\fs16\ul\cf16 ACKNOWLEDGEMENTS
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par I want to thank some of the people who have written tutorials on API functions and Windows programming using Visual Basic. I got most of the API information from these tutorials. One such person\rquote s e-mail is }{\field\flddirty{\*\fldinst {
+\f2\fs16\cf16  HYPERLINK mailto:gbeene@airmail.net }{\f2\cf16 {\*\datafield 
+00d0c9ea79f9bace118c8200aa004ba90b02000000170000001300000067006200650065006e00650040006100690072006d00610069006c002e006e00650074000000e0c9ea79f9bace118c8200aa004ba90b340000006d00610069006c0074006f003a0067006200650065006e00650040006100690072006d0061006900
+6c002e006e0065007400000000}}}{\fldrslt {\cs16\f2\fs16\ul\cf16 gbeene@airmail.net}}}{\f2\fs16\cf16  and the others is }{\field\flddirty{\*\fldinst {\f2\fs16\cf16  HYPERLINK mailto:md7amag@mdstud.chalmers.se }{\f2\cf16 {\*\datafield 
+00d0c9ea79f9bace118c8200aa004ba90b02000000170000001b0000006d006400370061006d006100670040006d00640073007400750064002e006300680061006c006d006500720073002e00730065000000e0c9ea79f9bace118c8200aa004ba90b440000006d00610069006c0074006f003a006d006400370061006d00
+6100670040006d00640073007400750064002e006300680061006c006d006500720073002e0073006500000000}}}{\fldrslt {\cs16\f2\fs16\ul\cf16 md7amag@mdstud.chalmers.se}}}{\f2\fs16\cf16 
+ You can e-mail them if you want help with Visual Basic APIs. Thanks guys ! I want to also thank Fravia for his very resourceful web page, which made me i
+nterested in Windows and how it works. Thanks also go out to all the people who took the trouble to put my tutorials on the web.
+\par 
+\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 COPYRIGHT NOTICE : 
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\b\f2\fs16\ul\cf16 
+\par }{\f2\fs16\cf16 This document is published free of charge on the web,  and may be copied, distributed, or even altered to suit your needs. The author (hey that\rquote 
+s me !) does not have to be contacted for any of the above. However, I do ask you to state the source of reference if this article is not published as a whole, or when the article is altered, just for the sake of loyalty towards a fellow cracker :)
+\par 
+\par }\pard\plain \s2\keepn\nowidctlpar\widctlpar\outlinelevel1\adjustright \b\ul\cgrid {\f2\fs16\cf16 NOW WHAT THE HECK ARE WE DOING ??!
+\par }\pard\plain \nowidctlpar\widctlpar\adjustright \fs20\cgrid {\f2\fs16\cf16 
+\par Please understand that cracking software is by no means legal, and by not buying the original software, or by not registering it, we are restricting the growth of the software market, and
+ restricting the development of better software. So if you do like the software, and want to crack it, please be kind enough to pay the owner of the software the registration fee. I do not crack software which  I use, since I do not use much software! The
+ 
+software I have cracked, are cracked for the purpose of gaining knowledge, and I do not use the software afterwards. If I do crack a software which I am looking forward to using, I will pay the registration fee, although that situation has not arisen yet.
+ This tutorial is only for people to understand how to crack, and perhaps become employed as a (legal) cracker in a software company someday }{\f2\fs16\cf16\lang1024 :) So we do need the knowledge. So we crack.}{\f2\fs16\cf16 
+\par 
+\par }{\b\f2\fs16\ul\cf16 CONTACT ME :
+\par }{\f2\fs16\cf16 
+\par I can be contacted at }{\cs16\f2\fs16\ul\cf16 SopheCumen@hotmail.com}{\f2\fs16\cf16  
+\par Or you may
+ see me on MIRC in the #Cracking , #Computers or #Philosophy channel on Undernet. I would like to hear about further Window$ cracks or any others, and also comments on this tutorial, being bad or good ! and weather you would like further tutorials like th
+ese, which includes the \lquote thought\rquote 
+ processes crackers go through. Any mistakes and corrections to this tutorial will be greatly appreciated. Please remember that it is by request that I make these tutorials, so if I get feedback, I will continue making them.
+\par }\pard \fi720\nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16 
+\par - SopheCumen
+\par }\pard \nowidctlpar\widctlpar\adjustright {\f2\fs16\cf16\lang1024 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par }}

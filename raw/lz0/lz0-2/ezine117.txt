@@ -1,0 +1,503 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fmodern\fprq1\fcharset238 Courier New CE;}{\f2\fnil\fcharset0 Times New Roman;}}
+{\colortbl ;\red192\green192\blue192;}
+\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+Serial Fishing\par
+==============\par
+\par
+everbody  knows the problem with w32dasm.. u change a conditional jump, run \par
+the programm and register it! cool, it shows the good messagebox.. so u end\par
+the prog. after some time you need it, start it and it's unregistered again!\par
+why? there is one possibility for this error: The program checks at its sta-\par
+rtup if the serial was the right one! so we have two ways for this  problem!\par
+we  can search for  that check that  is on startup or we search for the real \par
+serial for our name.. so the second way is that way we want to talk about. \par
+\par
+at first you have to know on what the programm breaks.. there are a few bre-\par
+akpoints we can set. there are GetWindowText(A), GetDlgItemText(A), GetDlg-\par
+Item and last but not least HmemCpy! (the A is for 32bit  applications) Get-\par
+windowTExt, Getdlgitem and Getdlgitemtext are doing the same so i only show\par
+you one example.. because u always have to search for the serial or for the \par
+loop that is calculating or comparing our fake serial with the real serial!\par
+ ;)\par
+\par
+Let's Start\par
+==========\par
+\par
+at first we will have a look at the API functions:\par
+\par
+---------------------------------------------------------------------------\par
+GetWindowText(\par
+    HWND hWnd,\tab         // handle of window or control with text\par
+    LPTSTR lpString,\tab // address of buffer for text\par
+    int nMaxCount \tab // maximum number of characters to copy\par
+ \par
+      );\tab\par
+\par
+Parameters:\par
+\par
+hWnd:     Identifies the window or control containing the text. \par
+lpString: Points to the buffer that will receive the text. \par
+nMaxCount:Specifies the maximum number of characters to copy to the buffer.\par
+          If the text exceeds this limit, it is truncated. \par
+---------------------------------------------------------------------------\par
+UINT GetDlgItemText(\par
+    HWND hDlg,\tab\tab // handle of dialog box\par
+    int nIDDlgItem,\tab // identifier of control\par
+    LPTSTR lpString,\tab // address of buffer for text\par
+    int nMaxCount \tab // maximum size of string\par
+   );\tab\par
+\par
+Parameters:\par
+\par
+hDlg:       Identifies the dialog box that contains the control.\par
+nIDDlgItem: Specifies the identifier of the control whose title or text is \par
+            to be retrieved. \par
+lpString:   Points to the buffer to receive the title or text.\par
+nMaxCount:  Specifies the maximum length, in characters, of the string to be\par
+            copied  to the buffer  pointed to by lpString. If the length of\par
+            the string exceeds the limit, the string is truncated.\par
+---------------------------------------------------------------------------\par
+HWND GetDlgItem(\par
+    HWND hDlg,\tab // handle of dialog box\par
+    int nIDDlgItem \tab // identifier of control\par
+   );\tab\par
+\par
+Parameters:\par
+\par
+hDlg:\tab     Identifies the dialog box that contains the control. \par
+nIDDlgItem: Specifies the identifier of the control to be retrieved. \par
+---------------------------------------------------------------------------\par
+\par
+so  if your  programm breaks  on one of these apis you have to know how much\par
+input boxes are there (your name, serial, email etc.).. have it?  lets  say\par
+there are a Name input box and a serial input box! so you have to switch to\par
+softice and set a breakpoint on GetWindowTextA. press F5 to get back to the\par
+programm and press the OK or REGISTER button! you will break. (if the progr-\par
+am uses that Api  function to grab the strings, if not try the other ones).\par
+so you are now in softice at ---USER32!xxxx--- so we are now in the dll for\par
+this  API and have read in the first text box (our name)!  but we also have \par
+to  read in the Serial.. so we have to press  F5. softice will  break again\par
+(if  not then go back at the first break). now press F11 to get back to the\par
+programm!  heres a lil  bit dummy code:(maybe u have to go into some calls)\par
+there 'll be some differences between this apis but its always the same way\par
+\par
+push something (our name?)\par
+push something (our serial?)\par
+Call lengh \par
+     if name is bigger then 20 or less than 1 then jump to errormessage\par
+     if serial is bigger than 12 or less than 9 then jump to errormessage\par
+     ret\par
+call calculate serial\par
+     start:\par
+       take first char\par
+       dec register (- 1 from lengh serial)\par
+       do somethign with it\par
+       if register is 0 then leave loop\par
+     jmp start\par
+     ret\par
+push name\par
+push right serial\par
+push old serial\par
+compare right serial, old serial\par
+jump if the same to good messagebox else show error message\par
+\par
+errormessage:\par
+show bad messagebox\par
+jmp normally code\par
+\par
+good messagebox:\par
+show good messagebox\par
+\par
+normally code:\par
+\par
+\par
+ok.. i know that was a  bad example but i dont want to show u the real code\par
+because there are everytime some differences in the code calculation or an-\par
+ything else ... maybe you also have to trace into more calls! try some easy\par
+programmes with serial  (winamp, startclean etc). and you will see that its\par
+sometimes better to fish  a serial  than to  crack the programme! but there\par
+is also something else. if the other breakpoints dont work you will have to\par
+set a breakpoint on HMEMCPY ... this one  normally  breaks on every sort of \par
+programs! u  will also need it for Visual Basic programs. but we talk about\par
+vb later!\par
+\par
+Hmemcpy\par
+=======\par
+\par
+there is not much  differnece  between hmemcpy and the other APIS. the only \par
+thing is you have to trace back with F12 to the programm. that can be 6- 12\par
+times! so you have to press F12 until u get back.. ok now u are in the pro-\par
+gramme. you have to step over 6 rets until you get to the "real" code where\par
+you can find the serial!\par
+\par
+Visual Basic programms\par
+======================\par
+\par
+theory about vb:\par
+\par
+as you heard in previous chapters visual basic is  not a  compiler, no it is\par
+a interpreter . what does this mean? (i hope i am right with this .. :) the \par
+.exe sends the  commands to another file and that file does the work for it \par
+then. (eg. the .exe  asks the .dll to  make a msgbox for it, gives the .dll \par
+some  information  about the  msgbox and  then the  .dll tells  windows  to\par
+make a messagebox). in visual basic the .dll friend of the .exe is the msv-\par
+bvmx0.dll (x for the version) in vb versions above 4.0. if you included the\par
+eg. msvbvm50.dll  into the SICE exports in  the winice.dat you can break on\par
+the visual basic commands.. like rtcMsgBox etc. i don't know where from you\par
+get  the names  for the functions (like rtcMsgBox). i only used w32dasm and \par
+looked the names up with it...\par
+\par
+*note  from the editor* i included this lines to the tutorial cause i found \par
+it's important to know that.. if you find any mistakes  in this lines it is\par
+my fault, not nts's :)\par
+\par
+\par
+in visual basic  programs u  will have to set a breakpoint on hmemcpy or on \par
+multibytetowidechar!  when u break at one of these two apis you have to sea-\par
+rch for the  specified vb string.. find it in my softice tutorial! so now u \par
+are  in the programm code and have searched for the string! erm. theres now\par
+something like -pattern  found at xxxx:xxxxxxxxx- set a bpm on this address\par
+thats normally the location where the real serial is stored and gets compa-\par
+red  with ours. but dont forget to disable the other breakpoint of the api! \par
+(have a look at the example: help matic pro) theres also the code shown that\par
+will appear there..\par
+\par
+\par
+other infos about serial fishing:\par
+=================================\par
+if u have found the routine where the serial is calculatet try to understand\par
+whats going on there.. write down the code and maybe u can make a keygener-\par
+ator out of it.. sometimes the serial is also stored ds:esi.. u will see a\par
+higlightet  address in  softice under the flags!  some shareware progs also \par
+use a dll for the serial calcutation.. so dont be confused if in softice is\par
+not the programname used!\par
+\par
+so i hope this has helped u to understand the problem of fishing serials.. \par
+and dont forget to have a look at the example tutorials.\par
+\par
+\pard [nosTradamus\par
+\par
+\pard\nowidctlpar\par
+Editor:         Nostradamus <Lz0NT>\par
+Programm:       Window Blinds 0.97\par
+style:          searching in registers\par
+difficult:      newbie\par
+\par
+what do we need for this crack:\par
+\tab ~windowblinds 0.97       \par
+\tab ~Softice\par
+\tab ~knowledge in asm & sice!\par
+\par
+k, start windowblinds. lets have a look at it!  oh a nagscreen pops up! how    \par
+bad for this screen.. this was the last time we see him! ;) so lets type in \par
+some fake things.. but the name must be the right one. hehe\par
+\par
+NAME: NoStrAdamuS  LiNe ZerO\par
+REG#: 7777777777\par
+\par
+are u ready? start softice and set a breakpoint on getwindowtexta!  back to\par
+the programm and press OK or Register (dont know the button exactly!,sorry)\par
+\par
+zappp; we are in sice!  go back to the programm  code (with F5 [read in 2nd \par
+textbox] & then F11 [to get out off the call]) normally you are here:\par
+\par
+\{trace with F8 to get into the calls\}\par
+___________________________________________________________________________\par
+\par
+014F:00424C21   PUSH    ESI             ;hmm ~:]\par
+014F:00424C22   MOV     ESI,ECX         ;    ~:]\par
+014F:00424C24   CALL    004247D8        ;get in this call\par
+\tab\tab\tab\tab\tab ;1 calculation!\par
+014F:00424C29   MOV     EAX,[ESP+08]    ;why did we trace this call?\par
+014F:00424C2D   CMP     EAX,-01         ;because here all is done and\par
+014F:00424C30   JNZ     00424C3A        ;we dont get a serial anymore\par
+\par
+___________________________________________________________________________\par
+\par
+\par
+this call from the inside looks like this:\par
+\par
+___________________________________________________________________________\par
+\par
+014F:00424C21   PUSH    ESI             \par
+014F:00424C21   MOV     ESI,ECX         \par
+014F:00424C21   CALL    004247D8        ;also trace this call, the last 1\par
+014F:00424C21   MOV     EAX,[ESP+08]\par
+014F:00424C21   CMP     EAX,-01\par
+014F:00424C21   JNZ     00424C3A\par
+\par
+___________________________________________________________________________\par
+\par
+this was the last call you have to step into to find the right serial.\par
+look at the register where your fake code is in!\par
+___________________________________________________________________________\par
+\par
+014F:004247D8   PUSH    ESI                     ;dont need it\par
+014F:004247D8   PUSH    ESI                     ;dont need it\par
+014F:004247D8   MOV     EDI,ECX                 ;dont need it\par
+014F:004247D8   MOV     ESI,[EDI]       ;type here "d esi", our code\par
+\tab\tab\tab\tab\tab ;scroll in the data some lines\par
+\tab\tab\tab\tab\tab ;down.. huch, the right code!\par
+\tab\tab\tab\tab\tab ;write it down!\par
+\par
+014F:004247D8   CMP     DWORD PTR [EDI-0C],01 ;heres the same as above\par
+014F:004247D8   JLE     00424803\par
+\par
+___________________________________________________________________________\par
+\par
+hmm, so now you have your serial! this trick doesnt work always but someti-\par
+mes it workZ! & and try it if other ways dont work!\par
+\par
+thats mine:\par
+Name:   NoStrAdAmuS  LiNe ZerO\par
+Serial: WB-2jiboab\par
+\par
+i hope u have learned something from it, and i hope you can use it at other\par
+programmes.\par
+\par
+\par
+\f1 N\'f8\f0 Str@d@muS <Lz0NT> `99\par
+\pard\par
+\par
+\pard\nowidctlpar How to find a valid serial number for DLL Show 3.3\par
+\par
+\par
+I'm back with another tutor for the newbies... How to fish a serial nu-\par
+mber...\par
+\par
+TOOLS YOU NEED : Softice 3.x (WWW.Crackstore.COM)\par
+\par
+I don't have the URL where you can download the proggie, but you can search\par
+for it.\par
+\par
+Go to Register menu and enter your favourite name, company and serial numb.\par
+I entered: UzziEST as name, Lz0 as company and 12333 as serial #. Then thi-\par
+nk about how to break into SoftIce  when the programme  get  the  strings ?\par
+There are some WinApi functions like : GetWindowText(a),  GetDlgItemtext(a)\par
+etc. Now  enter sice (CTRL+D) and put a breakpoint to this  functions : bpx \par
+getwindowtexta and bpx getdlgitemtexta. Leave sice (CTRL+D) and press Regi-\par
+ster button. BoomBack! You are now into sice in the begining of GetdlgItem-\par
+TextA. So, the program uses this function to get the strings. Now press F11\par
+to go wherever this function it's called. You will see:\par
+\par
+\par
+\par
+:0040B724           mov ebx, dword ptr [esp+00000114] ; get the handle\par
+:0040B72B           push 00000032 ;                max length\par
+:0040B72D           push esi ;              the buffer for the user name\par
+\par
+* Reference To: USER32.GetDlgItemTextA, Ord:00F5h\par
+                                  |\par
+:0040B72E 8B2D2CB74200            mov ebp, dword ptr [0042B72C]\par
+\par
+* Possible Reference to Dialog: DialogID_0FA0, CONTROL_ID:0065, ""\par
+                                  |\par
+:0040B734 6A65                push 00000065 ;          id control\par
+:0040B736 8D7E32              lea edi, dword ptr [esi+32]\par
+:0040B739 53                  push ebx ;               the handle\par
+:0040B73A FFD5                call ebp ; get user name\par
+:0040B73C 6A32                push 00000032 ; max length <-you are here\par
+:0040B73E 57                  push edi;  the buffer for the company name\par
+\par
+* Possible Reference to Dialog: DialogID_0FA0, CONTROL_ID:0066, ""\par
+                                  |\par
+:0040B73F 6A66                    push 00000066 ; id control\par
+:0040B741 53                      push ebx\par
+:0040B742 FFD5                    call ebp\par
+:0040B744 8D442410                lea eax, dword ptr [esp+10]\par
+:0040B748 6800010000              push 00000100\par
+:0040B74D 50                      push eax ;   the buffer for serial #      \par
+:0040B74E 6A67                    push 00000067\par
+:0040B750 53                      push ebx\par
+:0040B751 FFD5                    call ebp\par
+:0040B753 8D442410                lea eax, dword ptr [esp+10]\par
+:0040B757 50                      push eax\par
+:0040B758 E853730000              call 00412AB0\par
+:0040B75D 83C404                  add esp, 00000004\par
+:0040B760 8BE8                    mov ebp, eax\par
+\par
+* Possible StringData Ref from Data Obj ->"Gregory Braun"\par
+                                  |\par
+:0040B762 68ECE94100              push 0041E9EC\par
+:0040B767 56                      push esi ;   user serial #\par
+\par
+* Reference To: KERNEL32.lstrcmpA, Ord:0290h\par
+                                  |\par
+:0040B768 FF1568B64200            Call dword ptr [0042B668]\par
+:0040B76E 85C0                    test eax, eax\par
+:0040B770 7524                    jne 0040B796\par
+ \par
+   \par
+\par
+First, let's take a look on GetDlgItemTextA function:\par
+\par
+int GetDlgItemTextA (hwnd, idControl, lpsz, cbMax)\par
+    \par
+where :\par
+    hwnd - handle of dialog box that contains the control\par
+            \par
+    idControl - the id of the control\par
+\par
+    lpsz - the buffer where the text will be stored\par
+\par
+    cbMax - maximum length of string to be copyed in the buffer\par
+\par
+    Returns leght of text.\par
+\par
+    The arguments are pushed in reverse order.\par
+\par
+\par
+-Type d esi to see your name (i.e. UzziEST). Then press F5.\par
+-sice stop now when the proggie get the company name. Again F5 and\par
+-you will lend where it take the fake serial # (12333).\par
+\par
+\par
+Trace  3 lines.  You see that  the fake serial # is pushed on the stack and \par
+then is called a function :    call 00412AB0. This function turn the serial\par
+# (decimal) into hexazecimal. Look at eax : 302D. Type ? eax : it's the se-\par
+rial number you entered. After this you can see that 2 arguments are pushed\par
+in the stack and is called  lstrcmpA function.  This code check if username\par
+you' ve entered is Gregory Braun. The return of lstrcmpA is eax=1 which me-\par
+ans the name are not the same. Now trace trace the jne 0040B796 and you fi-\par
+nd this:\par
+\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Addresses:\par
+|:0040B770(C), :0040B780(C), :0040B788(C)\par
+|\par
+:0040B796 57                      push edi ; push the user name\par
+:0040B797 56                      push esi ; & company name\par
+:0040B798 E863600000              call 00411800\par
+:0040B79D 83C408                  add esp, 00000008 ; correct the stack\par
+:0040B7A0 3BC5                    cmp eax, ebp ; comapare the corect serial \par
+                                                  # with the fake one\par
+:0040B7A2 741E                    je 0040B7C2 ;   if they are the same then \par
+                                                  user is registered\par
+\par
+\par
+  If you type d edi and d esi you  see that the user  and company name that \par
+you provided are pushed in  the  stack and  then is  called the function on \par
+00411800. What does this function with your name and company ? Guess ! Gen-\par
+erates the real serial number(returned in eax in hexadecimal) How do i know\par
+?Simply !I traced this call (press t when the bar is on call and then F10).\par
+Now the real serial # is  compared with the  fake one. In order  to get the \par
+valid serial  number  convert  eax  in decimal : ? eax.  My  serial # was : \par
+3704480641.  Hey, don't use it! It's mine! Go ahead and get your own serial \par
+number !\par
+\par
+\par
+I hope you  understood this tutor ... I'm not a native English speaker, so, \par
+sorry for any gramatical mistake.\par
+\par
+Don't forget : IF YOU LIKE THE PROGRAM, GO AHEAD AND BUY IT!\par
+\par
+\par
+  Greetz goes to:    \par
+\par
+\par
+        '~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'\par
+        jackie - you r a great coder, keep VX-ing ;).\par
+        HexCrasher - the CD will gr0W ? I'm waiting for........\par
+        Nostradamus - your page is pretty, 10nx for SmartCheck.\par
+        3D iDA - you r one of the best graphix man i can see...\par
+        oRIon - maybe u 2 he, he, he...........................\par
+        FlashKid - 10nx for the script.........................\par
+        -------Special-greetz----------------------------------\par
+        +ORC,fravia+ (u have the best site 'bout cracking), tKC\par
+        Tuturor crackerilor romani - contactati-ma\par
+        Everyone inside #lz0, #cracking (undernet)\par
+        -------------------------------------------------------\par
+        '~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'~'\par
+\par
+\par
+If you have any question about this tut mail to me at \par
+uzziest@yahoo.com or catch me in #lz0 or #cracking (undernet).\par
+\par
+\par
+See you on the neXt tutor!\par
+\par
+_uzzi_\par
+\pard\cf0\lang3079\f2\fs20\par
+\pard\nowidctlpar\cf1\lang1031\f0\fs16 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
+ripping a key out off a VB prog\par
+-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-\par
+\par
+hey  all. here is an example of ripping a key out off a prog, coded in visu-\par
+al basic. you read about visual basic in previous lessons, so i suppose  you\par
+already know how programs written in visual basic work. the trick i will sh-\par
+ow you here doesn't always work :(. but sometimes it works.. well.. often it\par
+works ;). so if you can register a VB  program with a key .. try this method\par
+before you try another tactic.\par
+\par
+you read about the msvbvmx0.dll. so, the ones that coded that .dll wanted it\par
+to be as fast and efficient as possible.. so they only put some places in it\par
+where  it can compare two strings. ok,  now, let's go to the example now and \par
+try to get the key out off some app.\par
+\par
+target: \tab Ripit 2K v1.47\par
+url:\tab\tab http://pages.ripco.net/~swb/\par
+protection:\tab serial\par
+\par
+install and run it. a nice logo will pop up. on its bottom you can read that\par
+it is unregistered bla bla. go to help/Register... . there you will see that\par
+the program doesn't allow you to enter your name. no, it gives you your com-\par
+puter name and wants a serial for that name... well, shouldn't be a problem.\par
+\par
+in my case the name is 'GOLDSTEIN'. i enter a serialnumber below. i use:\par
+'2366623'. ok..fine. then CTRL+D to get into softice and set a breakpoint on\par
+HMEMCPY. (bpx hmemcpy ;). CTRL+D again to get back to the program and there\par
+click on  'OK'. good, SICE  will pop up again.  then disable that breakpoint\par
+and search for the hexadecimal code of the compare routine in the VisualBas-\par
+ic .dll (msvbvm50.dll in  this case). maybe you already  have the command in\par
+your winice.dat under F4 or ALT+F4. the command itself would be:\par
+\par
+s 0 l fffffffff 56,57,8B,7C,24,10,8B,74,24,0C,8B,4C,24,14,33,C0,F3,66,A7\par
+\par
+you will find some address with that search. something like 013F:0F00D9EA or\par
+smth. just set a breakpoint on that address. i set the breakpoint like that:\par
+(bpx 013F:0F00D9EA). set the breakpoint on the address SICE gives YOU. ok...\par
+now we are nearly at our goal. HIT CTRL+D again to  let the program  proceed\par
+with its work... and, POP... we are back in SICE at  the breakpoint  (if you \par
+didn't disable the breakpoint on hmemcpy you  will have to  press some  more \par
+times CTRL+D.). ok, but let's say you are at the breakpoint...  what can you\par
+see there?\par
+\par
+:0F00D9EA 56                      push esi\par
+:0F00D9EB 57                      push edi\par
+:0F00D9EC 8B7C2410                mov edi, dword ptr [esp+10]\par
+:0F00D9F0 8B74240C                mov esi, dword ptr [esp+0C]\par
+:0F00D9F4 8B4C2414                mov ecx, dword ptr [esp+14]\par
+:0F00D9F8 33C0                    xor eax, eax\par
+:0F00D9FA F3                      repz\par
+:0F00D9FB 66A7                    cmpsw\par
+:0F00D9FD 7405                    je 0F00DA04\par
+:0F00D9FF 1BC0                    sbb eax, eax\par
+:0F00DA01 83D8FF                  sbb eax, FFFFFFFF\par
+\par
+yes. your BP is on 0F00D9EA. ok.. now step ahead till you reach the line\par
+\par
+:0F00D9F8 33C0                    xor eax, eax\par
+\par
+stay   there and type: 'D esi'. you will  see your serial  in the DATA window\par
+in the  wide  format... eg. my serial was 2366623 and i see 2.3.6.6.6.2.3 ok,\par
+but  you know  the visual basic storry ;). then type 'D EDI'. and so la la...\par
+what can you see now in the data window??? well, i can see\par
+\par
+7.F.7.D.7.D.7.4.6.6.6.5.7.4.7.B.7.9 ... hm ... looks like  a serial :) try it\par
+yourself..  but don' t forget to type the serial exactly as the program gives\par
+it to you. this means  D, not d. ok.. that' s it for this lesson.. looks easy\par
+eh? but it's not always so easy... \par
+\par
+try my crackme  for an example. it  uses the same method as ripit 2k does. it\par
+is on our page.. but.. hm... i don' t know where our page is atm... maybe you\par
+try  www.coderz.net/linezer0 .. or you try LineZer0.cjb.net .. i don't know..\par
+or  just get  some visual basic application and try it there.. example: help-\par
+matic pro .. it  uses  the same  way to check the entered serial.. ok, have a\par
+nice day ;)\par
+\par
+-heXc-\par
+\pard\cf0\lang3079\f2\fs20\par
+\cf1\f0\fs16 =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\cf0\f2\fs20\par
+}
+ 

@@ -1,0 +1,357 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}}
+{\colortbl ;\red192\green192\blue192;}
+\viewkind4\uc1\pard\cf1\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+                       ********************************\par
+                       *                              *\par
+                       *   Short introduction to EPO. *\par
+                       *                              *\par
+                       *   By DoxtorL. /[T.I]         * \par
+                       ********************************\par
+\par
+\par
+\par
+\par
+Here is a short introduction to E.P.O.\par
+To learn something you have to know basics of Portable Executable Layout.\par
+\par
+\par
+\par
+\par
+EPO stands for Entry Point Obscured .\par
+\par
+\par
+\par
+What does it mean? \par
+------------------\par
+\par
+A normal program contains a lots of Api calls\par
+\par
+for example:\par
+\par
+              push 0\par
+Source:\par
+              call ExitProcess          \par
+\par
+if we replace this "Api call" by a virus call we have got an example of\par
+what is E.P.O\par
+\par
+But the Api call has to be executed\par
+\par
+look at the next diagram:\par
+\par
+                                  \par
+                      Call (Api call before infection)\par
+                Source -----------------------------> Aim (go to Api address)\par
+                 |                                     ^\par
+                 |                                     |\par
+                 |                                     |\par
+                 | Call (after infection)              |Jump\par
+                 |                                     |\par
+                 |                                     |\par
+                 |                                     |  \par
+                 V                                     |\par
+              BeginningOfVirus                      EndOfVirus\par
+\par
+\par
+The call is performed from Source address. \par
+in the host the called address is Aim\par
+We change the called address.Now, it's BeginningOfVirus address.\par
+\par
+When the virus has terminated its job, it performs a jump to the \par
+"Aim" address in the host program.\par
+\par
+Now, the programs looks like:\par
+\par
+      \par
+         push 0\par
+Source:\par
+\par
+         call BeginningOfVirus\par
+       \par
+         [...]\par
+\par
+BeginningOfVirus:\par
+         \par
+         pusha             ;save registers        \par
+         \par
+         < Virus Code >\par
+\par
+         popa              ;restore registers \par
+\par
+         jmp Aim           ;go to the inital place\par
+\par
+\par
+We need to know a little bit more about the opcodes of some instructions,\par
+performing a jump or a call\par
+\par
+Especially those ones:\par
+\par
+\par
+I) \par
+*****\par
+\par
+Source:\par
+\par
+jmp Aim\par
+\par
+[...]\par
+\par
+Aim:\par
+\par
+\par
+\par
+%% coded as  : db 0e9h\par
+               dd offset Aim - offset Source - 5\par
+\par
+\par
+(there exist others direct jmp, but no needed for our purposes)\par
+\par
+It doesn't matter if Source address is greater than Aim one, the code works too.\par
+\par
+\par
+\par
+\par
+\par
+\par
+II)\par
+*****\par
+\par
+source:\par
+\par
+jmp [Aim]  ;jmp to the address contained in dword Aim\par
+\par
+[...]\par
+\par
+Aim:\par
+dd X\par
+\par
+\par
+\par
+%% coded as:  db 0ffh,25h\par
+              dd offset Aim \par
+\par
+\par
+\par
+\par
+\par
+III)\par
+*****\par
+\par
+source:\par
+\par
+call Aim\par
+\par
+\par
+\par
+%% coded as:  db 0e8h\par
+              dd offset Aim - offset Source - 5\par
+\par
+\par
+In fact, only the last two instructions are used in the apis call process per-\par
+formed by Windows.\par
+But the direct (far) jump opcode is needed in what is following.\par
+\par
+\par
+\par
+How does a simple EPO technic works?\par
+------------------------------------\par
+\par
+\par
+First we search for byte e8h,\par
+\par
+its surely the beginning of "Call Aim" instruction. (that is, db 0e8h following\par
+by a dword X)\par
+\par
+\par
+We need to do that, to find a file pointer ,pointing to the entry point of\par
+program.\par
+\par
+\par
+In the different headers of a Portable Executable (PE for short) we can\par
+find the virtual address (VA for short) of entry point of program\par
+and VA of code section (we need the first VA to find this one, because\par
+code section isn't necessary the first section)\par
+\par
+We can get the  PointerToRawData of code section. (it is located in\par
+section code header). It's a file pointer.\par
+\par
+\par
+VA isn't a file pointer, a VA + ImageBase value gives you a memory address.\par
+\par
+A file pointer to entry point is got from the formula:\par
+\par
+\par
+%%% Entry Point Pointer=   PointerToRawdata of Code Section\par
+                     \par
+                         + (VA of Entry Point - VA of Code Section)\par
+\par
+\par
+Using this pointer ( a dword), we can scan the section code to find\par
+e8h byte.\par
+\par
+\par
+Are we sure the byte e8h (we just find) the first byte of a call?\par
+No we aren't!\par
+\par
+Here is the correct layout of an Api call:\par
+\par
+\par
+Instructions:              opcodes:\par
+\par
+\par
+call Aim                   db 0e8 \par
+                           dd x\par
+\par
+[...]\par
+\par
+Aim:\par
+\par
+jmp [YYYY]                 dw 0ff25h\par
+                           dd "YYYY"\par
+\par
+\par
+\par
+"Aim" isn't an Api address at all!\par
+\par
+However, we have a method to check if a call is an api call or not.\par
+We have just to check if the word ff25h is at the address "Aim"!\par
+\par
+\par
+First, we need to compute the VA of "Aim"\par
+\par
+VA Aim -  VA of "0e8h" byte -5=X\par
+\par
+then we've got :\par
+\par
+                   VA Aim= X+ VA of "0e8h"+5\par
+\par
+The VA of Aim is knew. We need to get a file pointer for the VA of Aim.\par
+There is no information in the different headers of the PE file to know dir-\par
+ctly where is "jmp [YYYY]" :(\par
+\par
+\par
+The VA of Aim is used to know in wich section we can find it.\par
+\par
+(Sometime, this VA isn't in the mapped PE file.\par
+The reason is quite simple, the e8 byte wasn't an opcode for a Call at all!)\par
+\par
+\par
+However, most of the time it's in code section itself.\par
+\par
+Let's assume it. We 've got the formula:\par
+\par
+Pointer to Aim = PointerToRawdata of Code Section\par
+                 +(VA of Aim - VA of Code Section)\par
+\par
+\par
+\par
+Let's assume this value (a dword) is in EAX register\par
+and we have mapped the PE target in memory:\par
+\par
+               add eax,BaseAddressOfMapping\par
+               cmp dword ptr [eax],25ffh \par
+               jnz NoJmpHere                \par
+\par
+do the test we need.               \par
+\par
+(before to perform this test, we have to be sure the address in eax is in\par
+the file itself, else fault protection page will surely occure!)\par
+\par
+\par
+\par
+\par
+\par
+Now ,we build the new "call" to replace the previous one.\par
+\par
+We want:\par
+\par
+Instructions:                     opcodes:\par
+\par
+Source:\par
+call Beginning of virus           db 0e8h\par
+                                  dd Y\par
+\par
+\par
+Since ,\par
+VA of beginning of virus- VA of Source =Y - 5\par
+\par
+Then :\par
+\par
+         Y=VA of Beginning of Virus - VA of Source + 5\par
+\par
+\par
+Let's assume VA of the end of virus code is EndOfVirus\par
+\par
+We want to jump to real aim of the Api call\par
+\par
+We Want :\par
+\par
+\par
+Instructions:             Opcodes:\par
+\par
+EndOfVirus:                \par
+            \par
+jmp Aim                   db 0e9h\par
+                          dd Z\par
+\par
+We compute the needed dword appearing in jump instruction: db 09eh,dd Z\par
+(Z is the unknown dword we are searching for).\par
+\par
+Once more we have:\par
+\par
+VA Aim- VA of EndOfVirus=Z-5\par
+\par
+then:\par
+\par
+            Z=VA Aim -VA EndOfVirus+5\par
+\par
+\par
+Example of code obtained:\par
+\par
+\par
+before infection:\par
+\par
+Source:\par
+db 0e8h        ;\par
+dd offset Aim  ;Call Aim\par
+\par
+[...]\par
+\par
+Aim:\par
+\par
+\par
+\par
+\par
+After infection:\par
+\par
+\par
+db 0e8h                                       ;\par
+dd  offset BeginningOfVirus -offset Source+5  ;call BeginningOfVirus\par
+\par
+[...]\par
+\par
+Aim:\par
+\par
+[...]\par
+\par
+BeginningOfVirus:\par
+\par
+[...]\par
+\par
+EndOfVirus:\par
+db 0e9h \par
+dd offset Aim-Offset EndOfVirus+5\par
+\par
+\par
+\par
+I hope this tutorial will help you to understand a basic EPO technic.\par
+Up to now, antiviruses scanners seems to have a bad trip to detect infected\par
+files by a virus using EPO. However this article can be used for AV use too!\par
+So this basic technic will be outdated soon , i suppose.\par
+But there is two things you can do, to make the job of AV more harder.\par
+Think by yourself...answers are included in this article ;)\par
+\par
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+}
+ 

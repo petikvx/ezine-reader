@@ -1,0 +1,798 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang3079{\fonttbl{\f0\fmodern\fprq1\fcharset0 Courier New;}{\f1\fnil\fcharset0 Times New Roman;}}
+{\colortbl ;\red192\green192\blue192;}
+\viewkind4\uc1\pard\nowidctlpar\cf1\lang1031\f0\fs16 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\par
+-=-=-=-=-=-=-=-=-\par
+time protections\par
+-=-=-=-=-=-=-=-=-\par
+\par
+this here is SopheCumens tutorial # 4. i took it out off his section in the\par
+zine and put it here in the newbie tutorial. why that? because i thought it\par
+really is an article that describes exactly what goes on and what  you sho-\par
+uld think when cracking this kind of protections. for sure i asked him  be-\par
+fore  i did this :). ok, thanks SopheCumen for the tutor. So, now go on and\par
+have a lot of fun with this article! \par
+\par
+-heXc-\par
+\par
+\par
+THE 'TIME' BOMB \par
+\par
+Hawdi there strangers ! This is my fourth tutorial,  and  I will be using a \par
+program I had used in my  previous  tutorial - FastCD personal edition. ( I \par
+only found 2 websites which had this program, but none of them were working\par
+. E-mail me if you cant  find this program on  the web, I will send you the \par
+program) This program will be used to mess around with the time limit of 90\par
+days, and I'll teach you a few tips and tricks as well.\par
+\par
+Introduction :\tab You should know by now that the approach I will be using in\par
+all my tutorials  will be a little different to the other cracking tutoria-\par
+ls you might have read, because I will be going through the actual thinking\par
+process  which lead me  to  crack  this program, since that is what is most \par
+important. For example, I could easily tell you to do something and you wi-\par
+ll find the code MOV [EBP],00000001 but, what you would be thinking is "How\par
+the heck did this guy  reach this  code ? What gave him that idea ? How did \par
+he know about the  presence of this  code ?" etc. etc. So I decided to make \par
+it easy for the reader, and to prevent being cursed. The tutorials are made\par
+ for newbies, but even intermediate  crackers may read it, but if they want \par
+to know how to  crack a  program such as  this, I dont  know how they could \par
+call themselves intermediate ! I will be going step by  step, repeating the \par
+code in most places, so that you understand the thought process I went thr-\par
+ough while cracking this as a beginner (In my first week as a cracker). So,\par
+ don't be deceived by the size of the article, it is just to make you unde-\par
+rstand better and to do the crack step by step.\par
+\par
+\par
+A  little something  about the program - "FastCD personal edition makes CD-\par
+ROM applications  faster, more portable, and easier to use. It accomplishes\par
+this  by turning your CD-ROM data into hard disk data in a FastCD container\par
+file, also referred to simply as a FastCD."\par
+\par
+\par
+\par
+\par
+Contents :\tab\par
+\par
+An introduction to Time Limit protections. You will be lea-\par
+rning the most used API function (GetLocalTime). You learn how the date is \par
+obtained  in the code after the GetLocalTime function and how it is manipu-\par
+lated to a certain degree. You will also learn how to change the code comp-\par
+letely (unlike simply changing a 'jz' to a 'jnz' like in the previous tuto-\par
+rials) by translating the changed asm code into hex values which is requir-\par
+ed in your hex editor. This is a gradual progression from my previous tuto-\par
+rials, and is the first tutorial in the series dealing with Time limit pro-\par
+tections.\par
+\par
+\par
+The tools required are     \tab\par
+- \tab W32Dasm(8.9 is the version I use)\par
+-\tab SoftIce\par
+-   \tab A hex editor (Hex WorkShop is good)\par
+\tab\tab\tab\tab\par
+- A file monitor/Registry monitor would be valuable for some cracks, altho-\par
+  ugh not for this one. \par
+\par
+Get all these at : http://soundream.esoterica.pt/crack_tools.htm\par
+\par
+Note \tab\tab\tab\tab\par
+-  \tab Basic knowledge in assembly is a must.\par
+\par
+\par
+Ok.  As you know by now, there are different types of cracks. Some programs \par
+you  can crack using the patching method, or you can make a keygen. You can\par
+get rid of nag screens, flash screens, or you can get rid of the time limit\par
+or enable  'save' in some  demo programs, dongle protections etc. I will be\par
+discussing  'time limits' and will be giving you a thorough introduction to \par
+this method of cracking.\par
+\par
+You  should read my previous tutorial, or atleast refer to it in some parts \par
+of this  tutorial, since I don't like repeating unnecessarily ;)\par
+\par
+A  time limit in a program, is basically when a shareware program is given \par
+for free under the condition that you can use it for a pre-determined numb-\par
+er  of  days, after which  it will most of the time, stop functioning or do \par
+different things in different  programs. This program FastCd can be cracked \par
+as I had told you in my previous tutorial, but I will be using it here aga-\par
+in to show you how the time limit works, although this is not a proper 'cr-\par
+ack' for the program.\par
+\par
+Let  me tell you something about the API function we will be using to set a \par
+breakpoint on in this  program. Well, the GetLocalTime is the function that \par
+is going to be used. Why ? Because, this function is used along with GetSy-\par
+stemTime function (notice and remember  that there is not  GetLocalTimeA or \par
+GetSystemTimeA). You might have noticed a SetTimer API function (along with\par
+ KillTimer) which is used in some  programs. These API  functions  are most \par
+likely used in 30 minute/1 hour (or any number of minutes/hours rather than\par
+ month(s) )limit  programs, where  the program de-activates after 1 hour of \par
+usage. This is  not like our  FastCd which you can use as long as you want, \par
+but for 90 days, after which it does not work anymore. (We fixed this prob-\par
+lem in my previous tutorial however).\par
+\par
+My  API  guide  ('Api.hlp' which  you can get from the net, or e-mail me, I \par
+will send it to  you since I cant  remember/find where I got it from) tells \par
+me this about the GetLocalTime and GetSystemTime :\par
+\par
+"The GetLocalTime function retrieves the current local date and time. \par
+\par
+VOID GetLocalTime( \par
+LPSYSTEMTIME lpSystemTime // address of system time structure \par
+); \par
+Parameters\par
+\par
+lpSystemTime \par
+\par
+Points to a  SYSTEMTIME structure to receive the current local date and ti-\par
+me. \par
+\par
+Return Values\par
+\par
+This function does not return a value. "\par
+\par
+So, as you can see, there is only one thing this API function does. That is\par
+, to receive  the current local date and time. Similarly, the GetSystemTime \par
+function :\par
+\par
+"VOID GetSystemTime( \par
+LPSYSTEMTIME lpSystemTime  // address of system time structure \par
+); \par
+\par
+Parameters\par
+\par
+lpSystemTime \par
+\par
+Points to a SYSTEMTIME structure to receive the current system date and ti-\par
+me. \par
+\par
+Return Values\par
+\par
+This function does not return a value."\par
+\par
+Basically the same. However what actually happens is that GetLocalTime gets\par
+the  variables and passes it to a SystemTime (not GetSystemTime) structure. \par
+Therefore GetLocalTime and GetSystemTime does the same things, and we shou-\par
+ld set a breakpoint on both just to be on the safe side.\par
+\par
+When  should the  breakpoint be placed and why ? Well....we have to set the \par
+breakpoint on GetLocalTime because, when this program is started up, it ch-\par
+ecks the current  system time  and date,  which is compared to the date and \par
+time the program was installed. If the difference is greater than 90, which\par
+ is the allowed number of days for the program to be evaluated, you will be\par
+ shown a screen where you can only  purchase the software, or exit, but not \par
+use it anymore.Quite irritating if you ask me. We have to therefore set the\par
+ breakpoint on GetLocalTime before  we double click on the fastcd.exe icon, \par
+because it is after we double click it that the system date is checked. Ho-\par
+wever, note that  when you set a  breakpoint on GetLocalTime, Soft Ice will \par
+break a few times even if the program is not running, because the operating\par
+system (Win 95/98)  keeps checking  the time, or even  a program running on \par
+the background could be checking the time occasionally. So just press F5 to\par
+ get out of these unnecessary breaks.\par
+\par
+Before we set the breakpoint, lets use Wdasm to just get a feel of the pro-\par
+gram. (Note: Wdasm is not required  AT  ALL for this  time limit crack, but \par
+I'm using it just to give you a few more pointers. )\par
+\par
+\par
++++++++++++++++++++ IMPORTED FUNCTIONS ++++++++++++++++++\par
+Number of Imported Modules =   12 (decimal)\par
+\par
+   Import Module 001: tlock32.dll    <-- Remember this from the last \par
+                                         tutorial ? :)\par
+   Import Module 002: KERNEL32.dll   <-- For the GetLocalTime functions\par
+   Import Module 003: USER32.dll\par
+   Import Module 004: GDI32.dll\par
+   Import Module 005: comdlg32.dll\par
+   Import Module 006: WINSPOOL.DRV\par
+   Import Module 007: ADVAPI32.dll\par
+   Import Module 008: SHELL32.dll\par
+   Import Module 009: COMCTL32.dll\par
+   Import Module 010: oledlg.dll\par
+   Import Module 011: ole32.dll\par
+   Import Module 012: OLEAUT32.dll\par
+\par
+\par
++++++++++++++++++++ IMPORT MODULE DETAILS +++++++++++++++\par
+\par
+   Import Module 001: tlock32.dll\par
+\par
+ Addr:00055D54 hint(0000) Name: _checkTimeLock32@20\par
+ Addr:00055D6A hint(0001) Name: _shutDown@0\par
+\par
+   Import Module 002: KERNEL32.dll\par
+\par
+ Addr:00056414 hint(0098) Name: GetCPInfo\par
+ Addr:0005642A hint(00F6) Name: GetOEMCP\par
+ Addr:00056436 hint(015C) Name: HeapReAlloc\par
+ Addr:00056444 hint(015D) Name: HeapSize\par
+.\par
+.\par
+.\par
+.\par
+Addr:00056572 hint(0133) Name: GetTimeZoneInformation <-- Hmmrzzzz....\par
+.\par
+.\par
+.\par
+.\par
+Addr:0005636A hint(0180) Name: LocalFileTimeToFileTime <-- Time functions !\par
+Addr:00056384 hint(021B) Name: SystemTimeToFileTime <-- Some more !\par
+\par
+Well, I got all this (and there are more) in Wdasm by simply doing a search\par
+for the string 'Time'. But I can assure you, that for maybe 90% of the cra-\par
+cks similar to the one I am about to do on FastCdPe, only GetLocalTime/Get-\par
+SystemTime  API functions  are  required. All the rest are required only at \par
+quite an advanced stage in cracking, when the obvious crack is not what you\par
+are looking for.\par
+\par
+RENEWING THE TIME LIMIT (FROM LAST TUTORIAL)\par
+\par
+Well, what we  can do next is to set the system clock ahead by over 90 days \par
+to see what happens. Well, we get that screen saying that we can either pu-\par
+rchase (by entering  the serial number) or exit. (How rude !) Well, now try \par
+setting the clock back to what it was,  in  my case, 14th August 1999. And, \par
+as can be expected, the same screen appears, saying you can purchase or ex-\par
+it. This is because, although we set the clock back to what it was earlier,\par
+the program has recorded somewhere that the  time has already expired, per-\par
+haps in a file, or maybe in the registry. Even if you uninstall the softwa-\par
+re, and re-install it, the same screen stating that the application has ex-\par
+pired will be shown again. Well, we have already found what that file is by\par
+using  Filemon.exe in  my  previous tutorial.  The file has an extension of \par
+.tdk (you can do a search for this in your PC) and it stores the registrat-\par
+ion code and the date as  well,  in encrypted  form (atleast that's what it \par
+looked like, since I couldn't figure out anything from that .tdk file which\par
+was only about 2/3 lines long) So what do you do next ? Decrypt it ? Well..\par
+..I DON'T think so ! I had told you in my previous tutorial that there is a\par
+way you can renew our trial period. Heres what I wrote in my previous tuto-\par
+rial (for those who are too lazy to find it yourself ;) ) :\par
+\par
+"Now  to the interesting part of it. I will tell you a little bit about how \par
+this program  actaully  works,  and how our fake code is used in many other \par
+areas of the program to see, for example, if the code we entered is the co-\par
+de required to renew the 90 day trial  period. (Yes there is something like \par
+that too). \par
+\par
+After you enter the code,name and company, and set a bpx on 'GetWindowTextA\par
+', and  do the same thing you did before, you will get to the test eax, eax \par
+and the  'jz' (assuming you hadnt changed any of this. I.e. it should be as \par
+it was originally) When you  get  to 'jz'  and make the jump, there will be \par
+another test a few lines later and a 'jz'  again.  That  test was to see if \par
+your fake code entered was the  code required  for your  trial period to be \par
+renewed, since there  is  that  option in this prog. By making this 'jz' to \par
+'jnz', and type 'x'  to  exit SoftIce  a few times (it will keep popping up \par
+because of the breakpoints you set),  you  will get the message 'Your trial \par
+period has been renewed'. Just for  your  information, this also happens by \par
+using that same tlock.dll used earlier, so  you can even alter this .dll to \par
+renew the trial period, if you don't feel like people should have the crac-\par
+ks for it. Well, just an idea :)."\par
+\par
+Well, this is what you should do now, since you cannot re-install the prog-\par
+ram to regain the 90 day trial. We need the 90 day trial to do a proper cr-\par
+ack on this program (although you can crack it even if the program has tim-\par
+ed out without  a serial number patch, which I will be telling you later in \par
+this tutorial)\par
+\par
+Ok, now you have got your 90 day trial period back. Now lets start cracking\par
+:)\par
+\par
+\par
+\par
+THE CRACK BEGINS\par
+\par
+Set a  bpx  GetLocalTime  and  GetSystemTime before you double click on the \par
+FastCdPe.exe icon. SoftIce will break immediately on GetLocalTime. Now pre-\par
+ss F11 to get back to the calling  code.  This is what you will see : (Note \par
+: GetSystemTime is never used, so you can  clear that particular breakpoint \par
+if you want)\par
+\par
+\par
+\par
+\par
+CALL [Kernel32!GetLocalTime]  \tab <-- Soft-Ice breaks here\par
+MOVZX EAX, WORD PTR [EBP-10]\par
+MOV CX, [EBP-02]\par
+SUB EAX, 0000076C\par
+MOV [ESI+04], CX\par
+MOV [EBP-20], EAX   \par
+\par
+The following code stores TODAY'S day, month and year !\par
+\par
+MOVZX ECX, WORD PTR [EBP-0A] <-- The day is stored in Ecx !\par
+MOVZX EAX, WORD PTR [EBP-0E] <-- The month is stored in Eax !\par
+MOVZX EDX, WORD PTR [EBP-06] <-- Some crap, not useful.\par
+(How do I know ? Well, in soft-ice type  '?Ecx' and you'll see the contents\par
+of the 'Ecx' register)\par
+\par
+But where is the year stored ? Hmmmmrzzz....couldn't find it here, so where\par
+could it be?\par
+\par
+Well,  what I did next was, I went hunting for the year, searching all over \par
+the place to see where it had stored it. But wait ! Soft-Ice breaks again !\par
+! I pressed F5  to return to the program, but Soft-Ice breaks again on Get-\par
+LocalTime ! Oh no !  It is being called twice :( So, what I did next was p-\par
+anicked....hehe..kidding.  Actually,  I was trying to figure out why it was \par
+being called twice. Double check ? Two  different  parts  of the program is \par
+calling perhaps for two different reasons ? It could be  anything. But what \par
+we want is to find  the part of the program  that is checking to see if the \par
+time period of 90 days has run out. Then I looked at the bottom of the code\par
+window after pressing F11 at the first soft-ice break, and I saw that I was\par
+not in FastCdPe code,  but in some MSVCRT20! module. I decided to check out \par
+the second break on GetLocalTime, and saw that this time,  GetLocalTime was \par
+being called by our good old  Tlock32.dll which we got aquainted with in my \par
+previous  tutorial ! (If you  have not read it, I strongly recommend you to \par
+do so now to get head or tail of what I am talking about) Well, I could not\par
+say whether the Tlock32.dll is calling to check if the time has run out, or\par
+if MSVCRT20  was calling, or if both were calling or what exactly was going \par
+on with this  double  check. So I  checked out this Tlock32.dll and saw the \par
+code shown below :\par
+\par
+CALL DWORD PTR [Kernel32!GetLocalTime] <-- Second break here\par
+MOV EAX, DWORD PTR [ESP+0C]\par
+AND EAX, 0000FFFF\par
+PUSH EAX\par
+XOR EAX, EAX\par
+MOV AX, WORD PTR [ESP+0E]\par
+PUSH EAX\par
+ MOV EAX, DWORD PTR [ESP+10]\par
+AND EAX, 0000FFFF\par
+PUSH EAX\par
+XOR EAX, EAX\par
+MOV AX, WORD PTR [ESP+12]  <-- Day stored here\par
+PUSH EAX\tab\tab <-- Pushed onto stack here\par
+XOR EAX, EAX\par
+MOV AX, WORD PTR [ESP+12] <-- Month stored here \par
+PUSH EAX\tab <-- Pushed onto stack here\par
+MOV EAX, DWORD PTR [ESP+14] <-- Year in encrypted form\par
+AND EAX, 0000FFFF\tab <-- Decrypted here by a logical AND\par
+PUSH EAX\tab\tab <-- Pushed onto stack here\par
+CALL 100058C0\tab <-- Probably compares todays date with the installation \par
+date, who knows, didn't check since I don't need it in this crack. We know \par
+the important stuff :)\par
+\par
+Well, we can see that today's date is stored and pushed on to stack. Now if\par
+we increase th date, as we did in the start of this tutorial, to a day that\par
+makes the program run out of its time limit, those dates will also be chec-\par
+ked and manipulated in the above code. Whatever today's date is, it is loa-\par
+ded  and used in the above code. So, what should we do ? Well, the most ob-\par
+vious thing you can do is to replace the 'MOV EAX, DWORD PTR [ESP+14]' with\par
+'MOV EAX,  required_day_of_month' i.e. 'MOV EAX, 0D'  in my case, since the \par
+day I installed it is on the fourteenth of  the month, and I am  putting 0D \par
+(hex for 14) so that today's  day according  to the code will always be the \par
+14th of the month, i.e. the day I actually installed the program ! \par
+\par
+Next you\par
+have to put the month, and I installed it on August, the 8th month, theref-\par
+ore you have to replace 'MOV EAX, DWORD PTR [ESP+14]' with 'MOV EAX, requi-\par
+red_month'. Actually, you can put any day, and any month as long as it does\par
+not  jump the  90 day time limit, so that every time the program starts up, \par
+it will check the day and month, and as long as the month is not over 3 mo-\par
+nths passed the  installation  date, or the day combined with the month has \par
+not exceeded 90 days, (i.e. it could be 2 months and 29 days not necessari-\par
+ly 3 months, since 1 month will  be  30 days, and the next will be 31 days, \par
+adding up to 61 and having 29 days  left to make it 90  days being the last \par
+day you can use the program). You can even put the month as '10' (being Oc-\par
+tober) and the program will still have around a  month to go. Therefore the \par
+program will start up, and seeing it has  not  expired, continue to run. In \par
+fact, the program will start up and, will have the same day everyday ! The-\par
+refore, as long as  the day  and  month you have used has not passed the 90 \par
+day limit, the  program will run for the rest of the year. Why ? Because we \par
+have to change the year too ! The program also checks the year. For example\par
+, if I install this program on the 1st of December 1999, the program should\par
+run till nearly  march, and checking the year which has changed to 2000, is \par
+not necessary, since as long as the month changes from December to January,\par
+the program should be able to calculate the proper number of months, witho-\par
+ut the use of the year. However, this program does have an year check, whi-\par
+ch will not enable us to use the program after the year changes, even if we\par
+were smart  enough to make  the day and month  static, so we have to change \par
+the 'PUSH EAX' to 'PUSH  current_year'  and  in my  case, since the year is \par
+1999, I have to push the hex value of 1999 being 7CF. (You can get all the-\par
+se hex values using the calculator provided in accessories in windows, whe-\par
+re you can convert from decimal to hex and vice versa). Another way of doi-\par
+ng it is  by  replacing the 'AND EAX, 0000FFFF' with 'MOV EAX, 000007CF' so \par
+that 1999 will always be pushed to the stack, and even  if the year becomes \par
+2004, where the program should have been 5 years expired,  the program will \par
+always be reading the year as 1999, and will prevent the program from expi-\par
+ring ! \par
+\par
+(Note : When I did all these changes in Soft-Ice, for example, 'MOV \par
+EAX, DWORD PTR [ESP+14] with  'MOV EAX, 0D', this altering of the code del-\par
+eted  the  code that was below the 'MOV EAX, DWORD PTR [ESP+14]'. But a MOV \par
+EAX, 0D should take up less bytes than a MOV EAX, DWORD PTR [ESP+14]. Howe-\par
+ver, when  I actually checked the number of bytes in Wdasm, the MOV EAX, 0D \par
+did take less  bytes....so how can it delete a line of code unless it takes \par
+more bytes than  the MOV  EAX, DWORD  PTR [ESP+14] ?? All I can say at this \par
+point is that in  soft-ice, maybe  because of some CRC check, this tempoary \par
+change using 'A address' is not possible. You can ofcourse do the permanent\par
+change (making a backup of your original .dll or .exe) in a hexeditor which\par
+will work fine.\par
+\par
+REMEMBER THE TIME ?\par
+\par
+Hey !! Can you guys remember the first break at GetLocalTime ? Well...it is\par
+of no use ! I actually changed that as well in a similar manner to the code\par
+I told you how to change after the second break on GetLocalTime, but it was\par
+of  no use ! It seems that the first  call to GetLocalTime was not to check \par
+if the program has expired. Maybe it was, but maybe the second call was wh-\par
+at was actually used to do  something  useful. Whatever it is, changing the \par
+code after  the first  call,  and searching for the place where the year is \par
+manipulated  is of no use at all, but nothing happens even if you do change \par
+that code.\par
+\par
+Important Note : Please note that in a HexEditor when you change these MOVs\par
+to  hold the  dates you  want, the number of bytes taken up for the new MOV \par
+may be less than the previous move which had an [ESP+12] for example There-\par
+fore you should be  able  compensate  for the  remaining number of bytes by \par
+NOPing the rest of them. For example, suppose when you changed the 'AND EAX\par
+, 0000FFFF' to 'MOV EAX, 000007CF', there were 2 bytes left, then you shou-\par
+ld fill up the remaining two bytes using two NOP (i.e. putting to 90's whi-\par
+ch is the hex value for a NOP. It should look like this '9090') However, if\par
+the new code requires more bytes than the previous line of code, you CANNOT\par
+alter the code into the new code, because it will  result in a deletion and \par
+change in the following code leading to a General Protection Fault.\par
+\par
+Now, as you may have  noticed,  you have come across a point where you have \par
+to actually put some new code into the program. Not simply change a jz to a\par
+jnz as you did in my previous tutorials for serial number patching. So, how \par
+are you going to get the hex  values for this new code you are about to use \par
+? Well, the  fastest  method  I  found was to use Wdasm, and search for the \par
+code you want to use. For  example, to replace a MOV EAX, WORD PTR [ESP+14] \par
+with MOV  EAX, 0D .... I  simply searched for a 'mov eax,' as the string in \par
+Wdasm with a similar format  to MOV  EAX, 0000000D  and came up with this :\par
+\par
+:10003C38 B8904F0010              mov eax, 10004F90\par
+\par
+well,  you  can  come  up with hundreds of mov eax, bla_bla's but, you just \par
+need to see the format. Well,  the  mov  instruction  has a 'B8' as the hex \par
+value, and the rest is the hex value. You should know  how the hex value is \par
+translated into the hex values you see on your left, just after the memory \par
+address in Wdasm :\par
+\par
+10004F90 --> last  two digits first : 90 : then comes the second third last \par
+and fourth last :  4F  :   then the  fifth last and sixth last : 00  : then \par
+comes the first two : 10. So the  '10004F90'  becomes '904F0010'. Combined, \par
+this will become 'B8904F0010' which is what is shown above. So, what is the\par
+translation of MOV EAX, 0000000D ? It is 'B80D000000' done in the same man-\par
+ner as '904F0010' in the above example.\par
+\par
+Now, MOV EAX, WORD PTR [ESP+14] is shown below in Wdasm :\par
+\par
+:10003E64 668B442412              mov ax, word ptr [esp+12]\par
+\par
+So,  in  the  hex  editor, we have to replace the '668B442412' shown above, \par
+with 'B80D000000' ,and, as we  can see,  it is a  perfect match, since they \par
+both have 10 characters, and no space is left out or required. However, you\par
+could have replaced  'MOV EAX, WORD PTR [ESP+14]' with 'MOV AL, 0D' instead\par
+of 'MOV EAX, 0000000D',  which I used  just to make  it a perfect match. In \par
+the former case, you'll see that MOV AL, OD will only take up 2 bytes or so\par
+leaving 3 bytes remaining ! In this case, you have to put 3 NOPs to fill in\par
+the rest of the  bytes,  otherwise you'll get a General Protection Fault in \par
+the  program.  ('B8904F0010' = 5 bytes, i.e. 10/2 since each byte will take \par
+up two  characters. A NOP  in hex = 90, therefore  each NOP is 1 byte long, \par
+since 2 characters of the nop make 1 byte)\par
+\par
+Well, now all you have to do  is translate the rest into proper Hex format, \par
+and replace it in your favourite hex editor, and you've got yourself a cra-\par
+ck !\par
+\par
+You must have noticed that I didn't go into the trouble of finding the com-\par
+parison  routine and patching it simply with changing for example a jz into \par
+a jnz. The  comparison  routine where the installation date for example, is \par
+compared with today's  date will  require  some fishing around for, and now \par
+that you can understand how this works, I'll  leave that to you. This was a \par
+basic thorough introduction on how the time limit function GetLocalTime wo-\par
+rks, and the code after this GetLocalTime  function is what makes the crac-\par
+ker loose his head trying to understand, since every programmer can use di-\par
+fferent types of code to confuse the cracker and to make the protection ea-\par
+sier to understand. So don't expect the same code in every program you see,\par
+since the date could even be encrypted and well hidden, to make our task of\par
+cracking the time limit much  more time consuming and competitive. However, \par
+I will be writing more about time limits, so that you will be able to unde-\par
+rstand deeper  into how a  time limit protection goes about doing it's task \par
+of confusing the cracker :)\par
+\par
+SOME INFO :\par
+\par
+I found that, when the program has expired, and after you renew the program\par
+to have 90 days trial again as I had told you earlier, the GetLocalTime was\par
+ called a few times ! ( 3-5 times, I cant remember  how many exactly). This \par
+means that every time you  renew the 90 day trial  period, that date may be \par
+stored as the 'installation date' although you havent installed the program\par
+but renewed the 90 day trial  period which would usually be possible if you \par
+have the proper serial number. (That is ofcourse the legal way of renewing)\par
+\par
+\par
+Note : If  you want to make a patch for this, I recommend finding the place \par
+where you can change a Jz to a Jnz for example, since storing the installa-\par
+tion date, and replacing that date with the current date instead of assign-\par
+ing a static  variable  (Such as the 14th day, 8th month) will be much more \par
+difficult, unless you have some experience making good patches. This tutor-\par
+ial was a  mere  introduction,  however, finding that 'jz' to change into a \par
+'jnz' should be attainable if  you followed my previous tutorials on serial \par
+number patching.\par
+\par
+ACKNOWLEDGEMENTS\par
+\par
+Thanks go out  to Sandman  for his  tutorials, from which I learnt my first \par
+few lessons and Fravia for his page  of reverse engineering. Thanks also go \par
+out to Muttkid, and on Undernet Mirc, and for having a look at the tutorial\par
+and for giving their opinion on it ;) A big thank you goes out to heXc from\par
+LineZero, for publishing these tutorials on his web page, and for his enco-\par
+uragement and support which enabled me to actually accelerate the amount of\par
+tutorials I wrote in a given period of time.\par
+\par
+COPYRIGHT NOTICE : \par
+\par
+This document is  published free of  charge on the web,  and may be copied, \par
+distributed, or even altered to suit  your needs. The author (hey that's me \par
+!) does not have to be contacted for any  of the  above. However,  I do ask \par
+you to state the source of reference if this article is not  published as a \par
+whole, or when the article is altered, just for the sake of loyalty towards\par
+a fellow cracker :)\par
+\par
+Errrr...WHAT THE HELL ARE WE DOING ???!!\par
+\par
+Please  understand that  cracking software is by no means legal, and by not \par
+buying the original  software, or by not registering it, we are restricting \par
+the growth of the software market, and restricting the development of bett-\par
+er software. So if you do like the  software,  and want to crack it, please \par
+be kind enough to pay the  owner of the software the registration fee. I do \par
+not crack software which  I use, since I do not use much software! The sof-\par
+tware I have cracked, are cracked for the purpose of gaining knowledge, and\par
+I do not use the  software  afterwards. If I do crack a software which I am \par
+looking forward  to  using, I will  pay the registration fee, although that \par
+situation has not arisen yet. This tutorial is only for people to understa-\par
+nd how to crack, and perhaps become employed as a (legal) cracker in a sof-\par
+tware company someday :) So we do need the knowledge. So we crack.\par
+\par
+\par
+CONTACT ME :\par
+\par
+I can be contacted at SopheCumen@hotmail.com \par
+Or you  may see me on MIRC in the #Cracking or #Computers channel on Under-\par
+net. I would like to hear about further cracks to this program or any othe-\par
+rs, and also comments on this tutorial, being bad or good ! And weather you\par
+would like further tutorials like this, which includes the 'thought' proce-\par
+sses crackers  go  through.  Any  mistakes and corrections to this tutorial \par
+will be greatly appreciated.  Please remember  that it is by request that I \par
+make these tutorials, so if I get feedback, I will continue making them.\par
+\par
+\par
+- SopheCumen - \par
+\par
+\par
+-=-=-=-=-=-=-=-=-\par
+time protections\par
+-=-=-=-=-=-=-=-=-\par
+\par
+\par
+target: Konvertor v1.62\par
+url:    http://pro.wanadoo.fr/chass\par
+prot:   simple time-protection / nag\par
+music:  soundgarden - spoonman, black hole sun; primus - DMV, mr. knowitall\par
+\par
+in the previous text SopheCumen shew you how time protections work in gene-\par
+ral. with this tutorial i will show you how easy it sometimes can be to cr-\par
+ack these protections. you should try to crack it yourself, before you read\par
+this tutorial. just try to do it, as if you only wanted to  remove the nag,\par
+it works :).\par
+\par
+ok, let's go...\par
+\par
+install  konvertor and run  it. it will remind you that it's only shareware\par
+etc. close the piece, turn the system-date ahead (about 1 year or whatever)\par
+and run it again. *bah! you know, i am ill. and being ill i always fall ba-\par
+ck to the 'baby-age' ;) my mother brought me some medicine bah! i hate it;)\par
+ok, but let's continue ;).*\par
+\par
+running the piece again after setting  ahead the system time you  get a bad\par
+message box. it says something like: 'The evaluation period  is finished...\par
+blah blah, you can register by...'. ok,  let's disassemble the  piece using\par
+w32dasm and search for the text of the msgBox in the String/Refs. yep, it's\par
+there. after doubleclicking i land here:\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
+|:00416925(C)\par
+|\par
+\par
+* Possible StringData Ref from Data Obj ->"The evaluation period is \par
+                                          finished."\par
+                                  |\par
+:00416933 68F8634300              push 004363F8\par
+\par
+* Possible StringData Ref from Data Obj ->"%s"\par
+                                  |\par
+:00416938 6840164300              push 00431640\par
+\par
+\par
+fine. doubleclick again.. nep, no changes, there's only one possible locat-\par
+ion. so, let's examine the code here a bit. here is the code that surrounds\par
+this location:\par
+\par
+\par
+* Possible Reference to String Resource ID=00001: "Conversion de fichiers \par
+                                   pour Windows 9x et Windows NT\par
+Version"\par
+                                  |\par
+:0041690F 6A01                    push 00000001\par
+:00416911 68E09B4300              push 00439BE0\par
+:00416916 F3                      repz\par
+:00416917 AB                      stosd\par
+:00416918 E8035B0000              call 0041C420\par
+:0041691D 83C408                  add esp, 00000008\par
+:00416920 48                      dec eax\par
+:00416921 5F                      pop edi\par
+:00416922 7440                    je 00416964\par
+:00416924 48                      dec eax\par
+:00416925 740C                    je 00416933\par
+:00416927 6A00                    push 00000000\par
+:00416929 E862FAFEFF              call 00406390\par
+:0041692E 33C0                    xor eax, eax\par
+:00416930 C21000                  ret 0010\par
+\par
+\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
+|:00416925(C)\par
+|\par
+\par
+* Possible StringData Ref from Data Obj ->"The evaluation period is finish-\par
+                                           ed."\par
+                                  |\par
+:00416933 68F8634300              push 004363F8\par
+\par
+* Possible StringData Ref from Data Obj ->"%s"\par
+                                  |\par
+:00416938 6840164300              push 00431640\par
+:0041693D 68A0A94300              push 0043A9A0\par
+\par
+* Reference To: USER32.wsprintfA, Ord:02B2h\par
+                                  |\par
+:00416942 FF1540B34200            Call dword ptr [0042B340]\par
+:00416948 83C40C                  add esp, 0000000C\par
+:0041694B 6A40                    push 00000040\par
+\par
+* Possible StringData Ref from Data Obj ->"Konvertor"\par
+                                  |\par
+:0041694D 685C214300              push 0043215C\par
+:00416952 68A0A94300              push 0043A9A0\par
+:00416957 6A00                    push 00000000\par
+\par
+* Reference To: USER32.MessageBoxA, Ord:01C3h\par
+                                  |\par
+:00416959 FF1524B34200            Call dword ptr [0042B324]\par
+:0041695F 33C0                    xor eax, eax\par
+:00416961 C21000                  ret 0010\par
+\par
+\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
+|:00416922(C)\par
+|\par
+\par
+* Possible Reference to String Resource ID=00016: "Konvertor settings"\par
+                                  |\par
+:00416964 6A10                    push 00000010\par
+\par
+* Possible StringData Ref from Data Obj ->"Konvertor"\par
+                                  |\par
+:00416966 685C214300              push 0043215C\par
+\par
+* Possible  StringData Ref from Data Obj ->"Konvertor is not correctly ins-\par
+                                          talled..."\par
+                                  |\par
+:0041696B 68AC634300              push 004363AC\par
+:00416970 6A00                    push 00000000\par
+\par
+* Reference To: USER32.MessageBoxA, Ord:01C3h\par
+                                  |\par
+:00416972 FF1524B34200            Call dword ptr [0042B324]\par
+\par
+* Referenced by a (U)nconditional or (C)onditional Jump at Address:\par
+|:004168F7(C)\par
+|\par
+:00416978 33C0                    xor eax, eax\par
+:0041697A C21000                  ret 0010\par
+\par
+\par
+well now.. let's think about the protection's structure. what could it look\par
+like? \par
+\par
+good code\par
+cmp\par
+je ---------.\par
+            |\par
+bad code    |\par
+            |\par
+good code <-*\par
+\par
+could it look like that? let's check it out. we see that the BAD code we're\par
+in at the moment (we are there, where the evil nag is called) is called fr-\par
+om 00416925. what can we see at this location? it is above the BAD code:\par
+\par
+:00416922 7440                    je 00416964\par
+:00416924 48                      dec eax\par
+:00416925 740C                    je 00416933  ; here it jumps to the bad\par
+:00416927 6A00                    push 00000000  ;code\par
+:00416929 E862FAFEFF              call 00406390\par
+\par
+it looks, as if the je 00416964 jumps over the bad code.  this could be the\par
+protection scheme, described above. let's check out, where we would land if\par
+we jumped with the je 00416964 :\par
+\par
+\par
+* Possible Reference to String Resource ID=00016: "Konvertor settings"\par
+                                  |\par
+:00416964 6A10                    push 00000010\par
+\par
+* Possible StringData Ref from Data Obj ->"Konvertor"\par
+                                  |\par
+:00416966 685C214300              push 0043215C\par
+\par
+* Possible StringData Ref from Data Obj ->"Konvertor is not correctly inst-\par
+                                           alled..."\par
+                                  |\par
+:0041696B 68AC634300              push 004363AC\par
+:00416970 6A00                    push 00000000\par
+\par
+* Reference To: USER32.MessageBoxA, Ord:01C3h\par
+                                  |\par
+:00416972 FF1524B34200            Call dword ptr [0042B324]\par
+\par
+it looks good... konvertor settings etc. but what's there? 'Konvertor is n-\par
+ot correctly installed... ;(. so we would get an error message if we jumped\par
+with  the je 00416964.  hm... if you don't  believe me, just try it out. so\par
+what are we going to do. let's have a look at the above jumps again and th-\par
+ink about another possible structure:\par
+\par
+\par
+:00416922 7440                    je 00416964  ; jumps to some bad code\par
+:00416924 48                      dec eax\par
+:00416925 740C                    je 00416933 ; jumps to the eval over code\par
+:00416927 6A00                    push 00000000  ; also very bad ;)\par
+:00416929 E862FAFEFF              call 00406390\par
+:0041692E 33C0                    xor eax, eax\par
+:00416930 C21000                  ret 0010   ; and this one here?\par
+\par
+\par
+hm, what could the protection scheme look like?\par
+\par
+good code\par
+good code\par
+call code that checks if time is over\par
+good code\par
+good code                <--------*\par
+                                  |\par
+bad code                          |\par
+check if the installation is ok   |\par
+if not end                        |\par
+check if time is ok               |\par
+if not end                        |\par
+return to good code  -------------*\par
+\par
+good code\par
+good code\par
+\par
+can you imagine  what this means? yes  of course you can. we  saw that both\par
+jumps bring us to some bad code. one tells us that the time is over and the\par
+other one tells us that the installation is  incorrect. so the only way out\par
+is to go over these two jumps and return as if there were no jumps ;)\par
+\par
+so just take the lines:\par
+\par
+:00416922 7440                    je 00416964\par
+:00416925 740C                    je 00416933\par
+\par
+and nop  them out.  run the program again and??? yep,  it works! :) not too \par
+difficult  i think. you learned  how to patch the nags and stuff out of the\par
+program in a previous chapter (nagscreens). ok, now have fun with your full\par
+licensed copy of this prog ;). and don't forget really to pay for this pro-\par
+gram if you like it. ;].\par
+\par
+ok.. now lean back and listen to -Mr. Knowitall- (Primus).\par
+\par
+have a nice day\par
+\par
+-heXc-\par
+\par
+\par
+=-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=\par
+\pard\cf0\lang3079\f1\fs20\par
+}
+ 

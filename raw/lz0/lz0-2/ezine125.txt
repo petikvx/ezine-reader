@@ -1,0 +1,211 @@
+{\rtf1\ansi\deff0\deftab720{\fonttbl{\f0\fswiss MS Sans Serif;}{\f1\froman\fcharset2 Symbol;}{\f2\fmodern\fprq1\fcharset238 Courier New;}{\f3\fnil Courier Neu;}}
+{\colortbl\red0\green0\blue0;\red192\green192\blue192;}
+\deflang1031\pard\plain\f2\fs16\cf1 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par 
+\par                       Your First Interrupt Handler
+\par                            By BSL4 of the [3C]
+\par 
+\par 
+\par     Interrupts are the most frequently used tools for accessing DOS service
+\par Although they are numbered from 0 to 256,  MS-DOS has more than 256 service
+\par functions. This is because every interrupt handler uses the information you
+\par pass to it to determine a function to be performed. So, one handler can
+\par perform several functions.
+\par 
+\par     The IBM PC and its compatibles  generate hardware  interrupts  whenever
+\par the system detects activity on the keyboard,  disk drive, or any other com-
+\par ponent.  The micro-processor has an instruction for  passing control to the
+\par interrupt handler. The syntax of this instruction is:
+\par \tab 
+\par \tab \tab INT interrupt - number
+\par 
+\par     Where interrupt-number is the number of the interrupt you want to call.
+\par This can be a constant or a variable in the range 0-255 ( 0h-0FFh ).  Let's
+\par assume the following example: one of the most popular and universal DOS in-
+\par terrupts is the interrupt 33 (21h in the hexadecimal system), through which
+\par we can  access the  function 4Ch.  This particular function  terminates the
+\par current  process and passes  a return code to  DOS or back to  the original
+\par calling program.  Referring to return code we mean usually a certain value,
+\par either 0 or non-zero.  In our case,  a return value of zero would mean that
+\par the program  has finished successfully,  while  a value of  1 means that an
+\par error was detected while running the program.
+\par 
+\par 
+\par Using the interrupt looks like this:
+\par \tab \tab 
+\par                 MOV AL, 00h             ;Return code into AL
+\par                 MOV AH, 4Ch             ;Function number into AH
+\par                 INT 21h                 ;Interrupt Call
+\par 
+\par Alternatively, the first two lines can be also combined into one statement:
+\par \tab 
+\par                 MOV AX, 4C00h           ;Function number and return code
+\par                                         ;into AX
+\par                 INT 21h                 ;Interrupt call
+\par 
+\par     The advantage of writing them separately is that you can alter the ret-
+\par urn code without repeating the full fragment of code.
+\par 
+\par 
+\par -How the INT Instruction Works-
+\par 
+\par     The interrupt vector  routine for  the keyboard  for example,  or other
+\par system  resources is  simply an  address. This address  tells the  computer
+\par where the code to handle this particular interrupt is stored in memory.  By
+\par changing the  keyboard interrupt  vector address, your program can redirect
+\par this interrupt  to its own service handler to determine if a certain action
+\par is in process ( like read/write to a file ), and therefore intercept it and
+\par add another function to it ( copy the virus to the file as well ).  At this
+\par point you might be wondering why, if the interrupt handler is just another
+\par program,  we don't use  the CALL instruction  to run it,  and we have to go
+\par through a special INT routine?  Well, although it is possible  and feasible
+\par to use the  CALL  instruction to invoke interrupt handlers, it involves ad-
+\par ditional work.
+\par 
+\par     The INT instruction starts by pushing the flags and registers CS and IP
+\par onto the stack. It then clears the trap and interrupt flags before finally
+\par jumping to the interrupt handler. This jump means that the next instruction
+\par to  be performed  will be the instruction  whose segment:offset  address is
+\par contained in  the  interrupt  vector, and  declares  the  interrupt_number.
+\par Furthermore, the INT instruction replaces the last two instructions,  PUSHF
+\par and CALL, and since there are only 256 interrupts, it only needs 1 byte for
+\par data.
+\par 
+\par 
+\par -Some Rules to follow when implementing handler interrupts-
+\par 
+\par     When writing your  own interrupt handlers,  it is vital that  you start
+\par and finish the corresponding routine or program correctly.  It is important
+\par to remember that when attempting to call the original routine of the inter-
+\par rupt  you are trying  to intercept,  this must be done  by a far CALL.  The
+\par original routine will then perform a far return  with the IRET instruction.
+\par The IRET instruction pops an offset and segment address and a flag register
+\par from the stack. This is done because the new interrupt service routine that
+\par performs a far CALL pushes a segment and offset address onto the stack, and
+\par these addresses  with the flag  must be removed to  keep the stack properly
+\par managed.  Do not do this the correct way,  and you will see  the whole Uni-
+\par verse crashing in flames!
+\par 
+\par 
+\par -Writing your own interrupt handlers-
+\par 
+\par     Now lets have a look at how you can install your own handler to provide
+\par additional services. Initially, an interrupt must be treated as a procedure
+\par in your virus program,  but nevertheless, you must install a handler before
+\par using it.  Since it would be wiser to let lil DOS  do the hard work for us,
+\par we can use function 25h of interrupt 21h to do this.  To use this function,
+\par perform these simple steps:
+\par 
+\par     1. Put the segment address of the new address into DS
+\par     2. Put the offset address of the new handler into DX
+\par     3. Put the value of 25h into AH
+\par     4. Put the number of the interrupt you want to intercept into AL
+\par     5. Call the interrupt 21h
+\par 
+\par The following snippet of code does exactly what we just describe.
+\par 
+\par 
+\par  Push ds                                ;save DS
+\par  Mov ax, seg Handler                    ;segment address of handler into AX
+\par  Mov ds,ax                              ;copy it into DS
+\par  Mov dx,offset Handler                  ;offset address of handler
+\par  Mov ah,25h                             ;function 25h - Set new handler
+\par  Mov al,13h                             ;Number of interrupt hooked
+\par  Int 21h                                ;DOS service call
+\par  Pop ds
+\par  
+\par  \'85\'85\'85\'85.
+\par  Handler proc
+\par  \'85\'85\'85\'85.
+\par 
+\par  Iret
+\par  Handler endp
+\par 
+\par 
+\par     Remember to finish with the iret instruction rather then ret. To optim-
+\par ize the above code one could do the following as well:
+\par 
+\par     Instead of:     mov ah,25h
+\par                     mov al,13h
+\par                     Int 21h
+\par 
+\par     You could:      mov ax,2513h
+\par                     Int 21h
+\par 
+\par     Before you replace  the standard  interrupt make  sure that you restore
+\par the old one amigo!  In order to do that save  its vector using the function
+\par 35h of interrupt 21h before installing the new handler.  Who is that skinny
+\par guy at the back crying?  What?  You need an example? O.K. relax I will give
+\par you one. Here it goes:
+\par 
+\par 
+\par  \'85\'85\'85.
+\par  Oldoffset      dw ?
+\par  Oldsegment     dw ?
+\par  \'85\'85\'85.
+\par  
+\par  ;saving the old interrupt vector
+\par 
+\par  mov ah,35h                             ;function 35h -get INT vector
+\par  mov al,1Ch                             ;number of INT (1Ch)
+\par  int 21h
+\par  mov oldoffset,bx                       ;save original offset 
+\par  mov oldsegment, es                     ;save original segment
+\par  \'85\'85\'85
+\par  ;installing the new handler  yay!!!!
+\par 
+\par  mov es, segment Newhand                ;segment address of handler
+\par  mov bx, offset Newhand                 ;offset address of handler
+\par  mov ah,25h                             ;function 25h -set INT vector
+\par  mov al, 1Ch                            ;number of int we want to fuck up
+\par  int 21h                                ;dos do it!!
+\par  \'85\'85\'85.
+\par  Newhand proc
+\par  \'85\'85.
+\par 
+\par  Iret                           ;don't forget the IRET !!!
+\par  Newhand endp                   ;u can omit that
+\par 
+\par 
+\par Here is another way to perform a similar action:
+\par 
+\par 
+\par  mov ah, 35h                            ;get interrupt vector address
+\par  mov al,9                               ;for int 09h (keyboard)\tab 
+\par  int 21h                                ;call lil DOS\tab 
+\par  mov  old_interrupt, bx\tab                 ;save offset address
+\par  mov old_interrupt[2],es                ;save segment address
+\par  mov ah,25h                             ;set interrupt vector address
+\par  mov al,9                               ;for int 09h
+\par  lea dx, trapmeh                        ;to our routine
+\par  int 21h                                ;call lil DOS 
+\par 
+\par 
+\par     Baah!  This is the end of this tutorial.  I hope that for all of us new
+\par aspiring  authors out there,  I made things sound a lil bit more clear.  As
+\par far  as  those virus  authors that  already know  these things  as a second
+\par nature,  I hope you will  appreciate our  efforts and  give some help to us
+\par newbies, whenever possible. 
+\par 
+\par -Credits-
+\par 
+\par  All ze people in #virus, #vir and #3c of the Undernet server, Darkman,
+\par  members of my group (Yozak, Photek, Javas, Higuita, PhreakX), Evul,
+\par  CyberYoda, Knowdeth, Roadkil, Spyda, Rhape79, Tally, Metalkid, and so many
+\par  more that I seem to forget now!
+\par 
+\par -Bibliography-
+\par 
+\par  Abrash Michael's  book Zen of Assembly Language: Volume 1, Knowledge 
+\par  Addison Wesley's book Undocumented DOS
+\par  Maljugin Vitaly's  book Guide to Assembly Language
+\par 
+\par 
+\par     This tutorial  has been written  by BSL4, and  remains an  intellectual
+\par property of the author.  Distribute this tutorial freely, and make correct-
+\par ions and  additions if you  will,  provided that  you assign credit  to the
+\par original writer.
+\par 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par }
+ 

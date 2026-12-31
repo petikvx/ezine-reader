@@ -1,0 +1,60 @@
+{\rtf1\ansi\ansicpg1252\uc1 \deff0\deflang1033\deflangfe1031{\fonttbl{\f0\froman\fcharset0\fprq2{\*\panose 02020603050405020304}Times New Roman;}{\f2\fmodern\fcharset0\fprq1{\*\panose 02070309020205020404}Courier New;}
+{\f18\froman\fcharset238\fprq2 Times New Roman CE;}{\f19\froman\fcharset204\fprq2 Times New Roman Cyr;}{\f21\froman\fcharset161\fprq2 Times New Roman Greek;}{\f22\froman\fcharset162\fprq2 Times New Roman Tur;}
+{\f23\froman\fcharset186\fprq2 Times New Roman Baltic;}{\f30\fmodern\fcharset238\fprq1 Courier New CE;}{\f31\fmodern\fcharset204\fprq1 Courier New Cyr;}{\f33\fmodern\fcharset161\fprq1 Courier New Greek;}{\f34\fmodern\fcharset162\fprq1 Courier New Tur;}
+{\f35\fmodern\fcharset186\fprq1 Courier New Baltic;}}{\colortbl;\red0\green0\blue0;\red0\green0\blue255;\red0\green255\blue255;\red0\green255\blue0;\red255\green0\blue255;\red255\green0\blue0;\red255\green255\blue0;\red255\green255\blue255;
+\red0\green0\blue128;\red0\green128\blue128;\red0\green128\blue0;\red128\green0\blue128;\red128\green0\blue0;\red128\green128\blue0;\red128\green128\blue128;\red192\green192\blue192;}{\stylesheet{\nowidctlpar\widctlpar\adjustright \fs20\lang1031\cgrid 
+\snext0 Normal;}{\*\cs10 \additive Default Paragraph Font;}}{\info{\author Multivitaminsaft}{\operator Multivitaminsaft}{\creatim\yr2000\mo6\dy28\hr7\min38}{\revtim\yr2000\mo6\dy28\hr7\min38}{\version2}{\edmins0}{\nofpages1}{\nofwords401}{\nofchars2289}
+{\*\company  }{\nofcharsws2811}{\vern73}}\margl1417\margr1417\margt1417\margb1134 \widowctrl\ftnbj\aenddoc\hyphhotz425\hyphcaps0\viewkind4\viewscale100 \fet0\sectd \linex0\headery709\footery709\colsx709\sectdefaultcl {\*\pnseclvl1
+\pnucrm\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl2\pnucltr\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl3\pndec\pnstart1\pnindent720\pnhang{\pntxta .}}{\*\pnseclvl4\pnlcltr\pnstart1\pnindent720\pnhang{\pntxta )}}{\*\pnseclvl5
+\pndec\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl6\pnlcltr\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl7\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}{\*\pnseclvl8\pnlcltr\pnstart1\pnindent720\pnhang
+{\pntxtb (}{\pntxta )}}{\*\pnseclvl9\pnlcrm\pnstart1\pnindent720\pnhang{\pntxtb (}{\pntxta )}}\pard\plain \nowidctlpar\adjustright \fs20\lang1031\cgrid {\f2\fs16\cf16\cgrid0 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+
+\par 
+\par INTRODUCTION
+\par 
+\par hey, dear reader!
+\par 
+\par i was only able to learn the art of cracking, because some people were so
+\par kind and wrote articles and tutorials about cracking. a newbys problem is
+\par that he doesn't know other crackers or  doesn't know where to find  other
+\par crackers.  hm... maybe you don't have that problem, but if you have it, i
+\par think this article might help you a bit to find your way. the next probl-
+\par em for  me was to find a general  introduction. an introduction that sho-
+\par wed me different protections and how to crack each protection.now i think
+\par (or better hope) that i have some understanding of cracking and thougt it
+\par would be a good idea to write such an article myself. a tutorial that gi-
+\par ves you some understanding of  cracking. when you read through  the whole
+\par article, you aren't done. but i think (and hope) the article gives  you a
+\par 'knowledge-base'. it should help you to understand certain protection sh-
+\par emes  and should make  you able to  crack simple stuff yourself. the next
+\par thing is that it should give you enough background information,  that you
+\par can understand other peoples tutorials.
+\par 
+\par well,  i didn't write  this article  alone. i got help from good friends.
+\par and  here's the time to say 'THANK  YOU BROS'! many parts of this article
+\par are  written by nTs. thank you bro! an  article about DONGLE  CRACKING is
+\par from my master haez. well, i think  i have to give him  the BIGGEST thank
+\par you: haez my bro... i would never  have reached, what i  reached, without
+\par your help. you didn't only help me alone, no, you helped the whole group
+\par and so  here comes a BIG BIG thank you MASTER :). ok.. when  i started to
+\par write this article, i was trial member of ODDITY. walhalla took me in the
+\par group , and he coded  a viewer for  this article, long time before it was
+\par finished. i won't use the viewer, because this  article is now a part  of
+\par the eZine#2. but thank you very much walhalla! ok, thanks to all the other
+\par people who helped me. thanks to the people who inspired me! thanks to the
+\par people who made all this possible. and finally thanks to the one that ma-
+\par kes the eZine possible. THANKS JACKIE my bro! let's rock!
+\par 
+\par ok, now i said everything  i wanted to say. i  hope you enjoy our  little
+\par (210K +) article  about the wonderful world  of cracking. if you  find it
+\par worth to contact  me, nts or haez.  come to #cracking on undernet or #lz0
+\par on efnet and undernet. one of us will be there :)
+\par 
+\par btw.  most of the  articles are written by newbys, so there might be some
+\par mistakes in the articles... plz tell us if you  find any and don' t bitch
+\par about us.. we are trying to do our best... have a lot of fun!
+\par 
+\par -heXc-
+\par 
+\par =-=[EOF]=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=[LineZer0 Network 99]=-=
+\par }}
