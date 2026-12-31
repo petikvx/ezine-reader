@@ -1372,6 +1372,7 @@ ezines = [
     {'id':'valhalla','name':'Valhalla'},
     {'id':'tmpout','name':'tmp.0ut'},
 ]
+ezines.sort(key=lambda e: [int(x) if x.isdigit() else x.lower() for x in re.split(r'(\d+)', e['name'])])
 json.dump({'ezines': ezines, 'issues': issues}, open(os.path.join(OUT,'catalog.json'),'w'), separators=(',',':'), ensure_ascii=False)
 issue_ez = {iss['id']: iss['ezine'] for iss in issues}
 search_by_ez = {ez['id']: [] for ez in ezines}
