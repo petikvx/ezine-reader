@@ -40,6 +40,11 @@ CVC = os.path.join(ROOT, 'cvc')
 VBB = os.path.join(ROOT, 'vbb')
 HEXFILE = os.path.join(ROOT, 'hexfile')
 SOK = os.path.join(ROOT, 'sok')
+DVL = os.path.join(ROOT, 'dvl')
+DARKCODES = os.path.join(ROOT, 'darkcodes')
+MITOSIS = os.path.join(ROOT, 'mitosis')
+BCVGE = os.path.join(ROOT, 'bcvge')
+NIGHTFALL = os.path.join(ROOT, 'nightfall')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -96,7 +101,8 @@ EXTRA_DIRS = (
     ('codebrk/', CODEBRK), ('moonbug/', MOONBUG), ('vxtasy1/', VXTASY1),
     ('nomercy/', NOMERCY), ('lz0/', LZ0), ('asterix/', ASTERIX), ('b8/', B8),
     ('coderz/', CODERZ), ('pvw/', PVW), ('cvc/', CVC), ('vbb/', VBB),
-    ('hexfile/', HEXFILE), ('sok/', SOK),
+    ('hexfile/', HEXFILE), ('sok/', SOK), ('dvl/', DVL), ('darkcodes/', DARKCODES),
+    ('mitosis/', MITOSIS), ('bcvge/', BCVGE), ('nightfall/', NIGHTFALL),
 )
 def rel(p):
     for prefix, base in EXTRA_DIRS:
@@ -1258,6 +1264,16 @@ for root_d, ez_id, pref, title, yr in (
     add_simple_ezine(root_d, ez_id, pref, title, simple_banner(title).splitlines(), yr,
                      lambda e, t=title: f'{t} #{re.sub(r"[^0-9]", "", e) or e}')
 
+for root_d, ez_id, pref, title, yr in (
+    (DVL,       'dvl',       'dvl', 'DVL',       '2003'),
+    (DARKCODES, 'darkcodes', 'dc',  'Darkcodes', '2009'),
+    (MITOSIS,   'mitosis',   'mit', 'Mitosis',   '2003'),
+    (BCVGE,     'bcvge',     'bcv', 'BCVGE',     '2004'),
+    (NIGHTFALL, 'nightfall', 'nf',  'Nightfall', '2006'),
+):
+    add_simple_ezine(root_d, ez_id, pref, title, simple_banner(title).splitlines(), yr,
+                     lambda e, t=title: f'{t} #{re.sub(r"[^0-9]", "", e) or e}')
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
@@ -1290,6 +1306,11 @@ ezines = [
     {'id':'cdc','name':'Cult of the Dead Cow'},
     {'id':'phrack','name':'Phrack'},
     {'id':'rrlf','name':'rRlf'},
+    {'id':'dvl','name':'DVL'},
+    {'id':'mitosis','name':'Mitosis'},
+    {'id':'bcvge','name':'BCVGE'},
+    {'id':'nightfall','name':'Nightfall'},
+    {'id':'darkcodes','name':'Darkcodes'},
     {'id':'eof','name':'EOF'},
     {'id':'valhalla','name':'Valhalla'},
     {'id':'tmpout','name':'tmp.0ut'},
