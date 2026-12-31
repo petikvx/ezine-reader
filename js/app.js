@@ -177,7 +177,7 @@ async function pageLibrary() {
     class: "chip", type: "button",
     onclick: () => { S.libView = S.libView === "compact" ? "cards" : "compact"; localStorage.libView = S.libView; pageLibrary(); },
   }, S.libView === "compact" ? t("compactView") : t("cardsView"));
-  const allOpen = cat.ezines.every(ez => hasSavedOpen ? openMap[ez.id] !== false : ez.id !== "phrack");
+  const allOpen = cat.ezines.every(ez => hasSavedOpen ? openMap[ez.id] !== false : !["phrack", "crypt"].includes(ez.id));
   const foldBtn = h("button", {
     class: "chip", type: "button",
     onclick: () => {
@@ -232,11 +232,11 @@ async function pageLibrary() {
         saveFavs(favs); pageLibrary();
       },
     }, isFav ? "★" : "☆");
-    const defaultOpen = isFavSection || fq || S.libEra || (hasSavedOpen ? openMap[ez.id] !== false : ez.id !== "phrack");
+    const defaultOpen = isFavSection || fq || S.libEra || (hasSavedOpen ? openMap[ez.id] !== false : !["phrack", "crypt"].includes(ez.id));
     const det = h("details", { class: "ezsec", id: isFavSection ? undefined : "ez-" + ez.id, ontoggle: e => {
       if (isFavSection || fq || S.libEra) return;
       const cur = getEzOpen() || {};
-      cat.ezines.forEach(x => { if (cur[x.id] === undefined) cur[x.id] = x.id !== "phrack"; });
+      cat.ezines.forEach(x => { if (cur[x.id] === undefined) cur[x.id] = !["phrack", "crypt"].includes(x.id); });
       cur[ez.id] = e.target.open; saveEzOpen(cur);
     } },
       h("summary", { class: "ezsum" },

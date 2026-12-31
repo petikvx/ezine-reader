@@ -1,6 +1,6 @@
 # Ezine reader (static)
 
-Retro DOS/BBS-style web reader for virus-writing & low-level ezines: **29A** (1–8, 4s), **MATRiX** (1–3), **iKX Xine** (1–5), **VLAD** (2–7), **40Hex** (1–14), **Phrack** (1–60), **rRlf** (1–7), **EOF** (1–3), **Valhalla** (1–4) and **tmp.0ut** (1–5). 100% static, EN/FR UI, read-only: nothing is ever executed.
+Retro DOS/BBS-style web reader for virus-writing & low-level ezines: **29A** (1–8, 4s), **MATRiX** (1–3), **iKX Xine** (1–5), **VLAD** (2–7), **40Hex** (1–14), **NuKE** (5–8), **SLAM** (1, 2, 4), **Insane Reality** (1–8), **Phrack** (1–60), **rRlf** (1–7), **EOF** (1–3), **Valhalla** (1–4) and **tmp.0ut** (1–5). 100% static, EN/FR UI, read-only: nothing is ever executed.
 
 **Live demo:** https://petikvx.github.io/ezine-reader/
 

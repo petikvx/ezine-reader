@@ -16,6 +16,12 @@ PHRACK = os.path.join(ROOT, 'phrack')
 RRLF = os.path.join(ROOT, 'rrlf')
 EOF_Z = os.path.join(ROOT, 'eof')
 VALHALLA = os.path.join(ROOT, 'valhalla')
+NUKE = os.path.join(ROOT, 'nuke')
+SLAM = os.path.join(ROOT, 'slam')
+IR = os.path.join(ROOT, 'ir')
+CRYPT = os.path.join(ROOT, 'crypt')
+DDT = os.path.join(ROOT, 'ddt-1')
+LOD = os.path.join(ROOT, 'lod')
 APP = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 TEXT_EXT = {'txt','doc','diz','asm','inc','c','h','bat','cpp','pas','htm','html','nfo','ini','ans','cmd','vbs','js','pl','php','sh','mac','def','lst','mak','rc','s','bas','reg','cfg','ion','1st','inf','scr','hlp_','md','py','rs','go','java','nix','xml','css','yml','yaml','toml','json','svg'}
@@ -64,11 +70,11 @@ def parse_idx(path):
     return secs
 
 def rel(p):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD)):
         if p == base or p.startswith(base + os.sep): return prefix + os.path.relpath(p, base).replace(os.sep, '/')
     return '29a/' + os.path.relpath(p, RAW).replace(os.sep, '/')
 def absp(r):
-    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA)):
+    for prefix, base in (('MATRiX/', MATRIX), ('tmpout/', TMPOUT), ('xine/', XINE), ('vlad/', VLAD), ('40hex/', HEX40), ('phrack/', PHRACK), ('rrlf/', RRLF), ('eof/', EOF_Z), ('valhalla/', VALHALLA), ('nuke/', NUKE), ('slam/', SLAM), ('ir/', IR), ('crypt/', CRYPT), ('ddt-1/', DDT), ('lod/', LOD)):
         if r.startswith(prefix): return os.path.join(base, r[len(prefix):])
     return os.path.join(RAW, r[4:])
 
@@ -856,12 +862,177 @@ if os.path.isdir(VALHALLA):
         json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
         index_issue_search(iid, secs)
 
+# --- NuKE InfoJournal ---
+NUKE_ART = [
+    " _   _       _  _______ ",
+    "| \\ | |_   _| |/ / ____|",
+    "|  \\| | | | | ' /|  _|  ",
+    "| |\\  | |_| | . \\| |___ ",
+    "|_| \\_|\\__,_|_|\\_\\_____|",
+]
+NUKE_ISSUES = [('nk5',5,'1993'),('nk6',6,'1993'),('nk7',7,'1993'),('nk8',8,'1994')]
+if os.path.isdir(NUKE):
+    for iid, n, year in NUKE_ISSUES:
+        base = os.path.join(NUKE, f'nuke{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        txts = sorted((f for f in files if os.path.dirname(f) == base and is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: os.path.basename(x).lower())
+        editorial, articles = [], []
+        for fp in txts:
+            it = mk_item(fp, guess_title(fp))
+            if os.path.basename(fp).upper().endswith('.000'): editorial.append(it)
+            else: articles.append(it)
+        secs = []
+        if editorial: secs.append({'key':'editorial','name':'Editorial','items':editorial})
+        if articles: secs.append({'key':'articles','name':'Articles','items':articles})
+        diz = read_diz(base, '\n'.join(NUKE_ART) + f'\n\n  [ NuKE InfoJournal #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'nuke', 'name': f'NuKE #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- SLAM ---
+SLAM_ART = [
+    " ____  _        _    __  __ ",
+    "/ ___|| |      / \\  |  \\/  |",
+    "\\___ \\| |     / _ \\ | |\\/| |",
+    " ___) | |___ / ___ \\| |  | |",
+    "|____/|_____/_/   \\_\\_|  |_|",
+]
+SLAM_ISSUES = [('sl1',1,'1996'),('sl2',2,'1997'),('sl4',4,'1998')]
+if os.path.isdir(SLAM):
+    for iid, n, year in SLAM_ISSUES:
+        base = os.path.join(SLAM, f'slam{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        txts = sorted((f for f in files if os.path.dirname(f) == base and re.fullmatch(r'slam\.\d{3}', os.path.basename(f), re.I)), key=lambda x: os.path.basename(x).lower())
+        editorial, articles = [], []
+        for fp in txts:
+            it = mk_item(fp, guess_title(fp))
+            if os.path.basename(fp).upper().endswith('.000'): editorial.append(it)
+            else: articles.append(it)
+        secs = []
+        if editorial: secs.append({'key':'editorial','name':'Editorial','items':editorial})
+        if articles: secs.append({'key':'articles','name':'Articles','items':articles})
+        diz = read_diz(base, '\n'.join(SLAM_ART) + f'\n\n  [ SLAM magazine #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'slam', 'name': f'SLAM #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- Immortal Riot / Genesis (IR) ---
+IR_ART = [
+    " ___ ____  ",
+    "|_ _|  _ \\ ",
+    " | || |_) |",
+    " | ||  _ < ",
+    "|___|_| \\_\\",
+]
+IR_ISSUES = [('ir1',1,'1993'),('ir2',2,'1993'),('ir3',3,'1994'),('ir4',4,'1994'),('ir5',5,'1994'),('ir6',6,'1995'),('ir7',7,'1996'),('ir8',8,'1997')]
+if os.path.isdir(IR):
+    for iid, n, year in IR_ISSUES:
+        base = os.path.join(IR, f'ir{n}')
+        if not os.path.isdir(base): continue
+        files = walk_files(base)
+        txts = sorted((f for f in files if os.path.dirname(f) == base and is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: os.path.basename(x).lower())
+        articles = [mk_item(fp, guess_title(fp)) for fp in txts]
+        secs = [{'key':'articles','name':'Articles','items':articles}] if articles else []
+        diz = read_diz(base, '\n'.join(IR_ART) + f'\n\n  [ Insane Reality #{n} - {year} ]')
+        issues.append({'id': iid, 'ezine': 'ir', 'name': f'IR #{n}', 'year': year, 'folder': rel(base), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+        json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- Crypt Newsletter ---
+CRYPT_ART = [
+    "  ____                  _   ",
+    " / ___|_ __ _   _ _ __ | |_ ",
+    "| |   | '__| | | | '_ \\| __|",
+    "| |___| |  | |_| | |_) | |_ ",
+    " \\____|_|   \\__, | .__/ \\__|",
+    "            |___/|_|        ",
+]
+if os.path.isdir(CRYPT):
+    centries = []
+    for name in os.listdir(CRYPT):
+        m = re.match(r'^crypt(\d+)(?:\.(?:txt|html?))?$', name, re.I)
+        if not m: continue
+        centries.append((int(m.group(1)), name, os.path.join(CRYPT, name)))
+    for n, name, full in sorted(centries, key=lambda x: x[0]):
+        iid = f'cr{n}'
+        if os.path.isdir(full):
+            files = walk_files(full)
+            if not files: continue
+            txts = sorted((f for f in files if is_text(f) and os.path.basename(f).upper() not in ('FILE_ID.DIZ','README.1ST')), key=lambda x: os.path.basename(x).lower())
+            items = [mk_item(fp, smart_title(fp)) for fp in txts]
+            secs = [{'key':'articles','name':'Articles','items':items}] if items else []
+            flat = [[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files]
+            folder = rel(full)
+        else:
+            if not is_text(full): continue
+            secs = [{'key':'articles','name':'Issue','items':[mk_item(full, f'Crypt Newsletter #{n}')]}]
+            flat = [[rel(full), os.path.getsize(full), 't']]
+            folder = 'crypt'
+        if not secs: continue
+        year = '1992' if n <= 10 else ('1993' if n <= 19 else ('1994' if n <= 28 else ('1995' if n <= 35 else ('1996' if n <= 40 else '1997'))))
+        diz = '\n'.join(CRYPT_ART) + f'\n\n  [ Crypt Newsletter #{n} - {year} ]'
+        issues.append({'id': iid, 'ezine': 'crypt', 'name': f'Crypt #{n}', 'year': year, 'folder': folder, 'diz': diz, 'sections': secs, 'fileCount': len(flat)})
+        json.dump(flat, open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
+# --- DDT #1 ---
+DDT_ART = [
+    " ____  ____ _____ ",
+    "|  _ \\|  _ \\_   _|",
+    "| | | | | | || |  ",
+    "| |_| | |_| || |  ",
+    "|____/|____/ |_|  ",
+]
+if os.path.isdir(DDT):
+    files = walk_files(DDT)
+    groups = {}
+    for fp in files:
+        m = re.match(r'^DDT#1\.(\d)_', os.path.basename(fp), re.I)
+        if m: groups.setdefault(m.group(1), []).append(fp)
+    sec_map = {'1':('editorial','Editorial'),'2':('articles','Articles'),'3':('utilities','Utilities'),'4':('viruses','Viruses')}
+    secs = []
+    for k in sorted(groups):
+        key, name = sec_map.get(k, ('articles', f'Section {k}'))
+        items = [mk_item(fp, guess_title(fp)) for fp in sorted(groups[k], key=lambda x: os.path.basename(x).lower())]
+        if items: secs.append({'key':key,'name':name,'items':items})
+    diz = read_diz(DDT, '\n'.join(DDT_ART) + '\n\n  [ DDT issue #1 - 1998 ]')
+    issues.append({'id': 'ddt1', 'ezine': 'ddt', 'name': 'DDT #1', 'year': '1998', 'folder': rel(DDT), 'diz': diz, 'sections': secs, 'fileCount': len(files)})
+    json.dump([[rel(f), os.path.getsize(f), 't' if is_text(f) else 'b'] for f in files], open(os.path.join(OUT, 'files-ddt1.json'),'w'), separators=(',',':'))
+    index_issue_search('ddt1', secs)
+
+# --- LOD/H Technical Journal ---
+LOD_ART = [
+    " _     ___  ____    ___ _   ",
+    "| |   / _ \\|  _ \\  / / | |  ",
+    "| |  | | | | | | |/ /| |_| |",
+    "| |__| |_| | |_| / / |  _  |",
+    "|_____\\___/|____/_/  |_| |_|",
+]
+LOD_ISSUES = [('lod1',1,'1987'),('lod2',2,'1987'),('lod3',3,'1988'),('lod4',4,'1990'),('lod5',5,'1993')]
+if os.path.isdir(LOD):
+    for iid, n, year in LOD_ISSUES:
+        fp = os.path.join(LOD, f'lod-{n}.txt')
+        if not os.path.isfile(fp): continue
+        secs = [{'key':'articles','name':'Issue','items':[mk_item(fp, f'LOD/H Technical Journal #{n} (full issue)', 'Legion of Doom')]}]
+        diz = '\n'.join(LOD_ART) + f'\n\n  [ LOD/H Technical Journal #{n} - {year} ]'
+        issues.append({'id': iid, 'ezine': 'lod', 'name': f'LOD/H #{n}', 'year': year, 'folder': 'lod', 'diz': diz, 'sections': secs, 'fileCount': 1})
+        json.dump([[rel(fp), os.path.getsize(fp), 't']], open(os.path.join(OUT, f'files-{iid}.json'),'w'), separators=(',',':'))
+        index_issue_search(iid, secs)
+
 ezines = [
     {'id':'29a','name':'29A'},
     {'id':'matrix','name':'MATRiX'},
     {'id':'xine','name':'iKX Xine'},
     {'id':'vlad','name':'VLAD'},
     {'id':'40hex','name':'40Hex'},
+    {'id':'crypt','name':'Crypt Newsletter'},
+    {'id':'nuke','name':'NuKE'},
+    {'id':'slam','name':'SLAM'},
+    {'id':'ir','name':'Insane Reality'},
+    {'id':'ddt','name':'DDT'},
+    {'id':'lod','name':'LOD/H'},
     {'id':'phrack','name':'Phrack'},
     {'id':'rrlf','name':'rRlf'},
     {'id':'eof','name':'EOF'},
